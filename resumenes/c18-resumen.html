@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumen · Clase 18 · Servicios propios y timers de systemd</title>
+<meta name="claude:search" content="resumen clase c18 Servicios propios y timers de systemd Crear un unit file .service Timers de systemd vs cron logrotate Reporte diario del sistema por script">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--u:#f25f7a;--txt:#1d1e26;--txt2:#555a66;--linea:#d9d6cf;--papel:#fffdf8;--gris:#f1efe9}
+*{box-sizing:border-box}
+html{background:#e9e6df}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);font-size:14.5px;line-height:1.5;font-variant-ligatures:none}
+.barra{position:sticky;top:0;z-index:5;background:#191a23;color:#e9e6df;padding:10px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.barra a{color:#ffb545;text-decoration:none}.barra .sp{flex:1}
+.barra button{background:#ffb545;color:#191a23;border:0;border-radius:8px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.hoja{max-width:820px;margin:24px auto;background:var(--papel);padding:40px 52px 36px;box-shadow:0 4px 30px rgba(0,0,0,.12)}
+header.cab{border-top:8px solid var(--u);padding-top:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:start}
+.kicker{font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.num{grid-row:1/4;grid-column:2;font:800 40px/1 'JetBrains Mono',monospace;color:var(--u);-webkit-text-stroke:1px #191a2233}
+h1{font-size:25px;line-height:1.15;margin:4px 0 2px;font-weight:800}
+.sub{color:var(--txt2);font-size:13px}
+.esencial{background:#191a23;color:#f3f1ea;border-radius:12px;padding:13px 18px;margin:14px 0 6px;font-size:15px;break-inside:avoid}
+.esencial b.t{display:block;font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--u);margin-bottom:4px}
+.esencial code{background:#ffffff1a;color:#fff}
+.mapa{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;padding:0;list-style:none;counter-reset:m}
+.mapa li{font-size:12.5px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:2px 10px 2px 4px;counter-increment:m}
+.mapa li::before{content:counter(m);display:inline-block;min-width:18px;text-align:center;font:700 11px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:999px;margin-right:6px}
+h2{font-size:17px;margin:20px 0 6px;display:flex;gap:9px;align-items:baseline;break-after:avoid}
+h2 .n{font:800 12px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:6px;padding:2px 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:22px}li{margin:2px 0}
+code{font:12.5px 'JetBrains Mono',monospace;background:#f1eee6;border:1px solid #e4e0d6;border-radius:4px;padding:0 4px;white-space:nowrap}
+pre{font:12.3px/1.45 'JetBrains Mono',monospace;background:#1e1f29;color:#e9e6df;border-left:4px solid var(--u);border-radius:6px;padding:9px 12px;margin:8px 0;white-space:pre-wrap;break-inside:avoid}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.2px;break-inside:avoid}
+th,td{border:1px solid #ddd8cc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f1efe9;font-size:12.3px}
+td:first-child{font-weight:600}
+td code{white-space:normal}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.caja{border:1px solid var(--linea);border-radius:12px;padding:10px 14px;background:#fff;break-inside:avoid}
+.caja h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:3px 10px;font-size:13px}
+dt{font-weight:700}dd{margin:0}
+.caja ul{font-size:13px;padding-left:18px}
+.check{margin-top:16px;background:var(--gris);border-radius:12px;padding:10px 16px;break-inside:avoid}
+.check h3{margin:0 0 4px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.check ol{margin:4px 0;padding-left:22px;font-size:13.5px}.check li{margin:4px 0}
+.mas{margin-top:14px;font-size:12.5px;color:var(--txt2);border-top:1px solid var(--linea);padding-top:8px}
+.mas a{color:var(--txt)}
+@page{size:A4;margin:13mm 13mm 14mm}
+@media print{html,body{background:#fff}.barra{display:none}.hoja{box-shadow:none;margin:0;max-width:none;padding:0;background:#fff}
+ pre,.esencial,h2 .n,.mapa li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:700px){.hoja{padding:22px 16px;margin:0}.dos{grid-template-columns:1fr}dl{grid-template-columns:1fr}header.cab{grid-template-columns:1fr}.num{display:none}}
+</style></head>
+<body>
+<div class="barra"><a href="index.html">← Resúmenes</a><a href="../index.html">Portal</a><span>/</span><span>U4 · Automatización de tareas</span><span class="sp"></span><a href="c18-resumen.pdf" download>Descargar PDF</a><button type="button" onclick="try{window.print()}catch(_){}">Imprimir</button></div>
+<main class="hoja">
+<header class="cab"><div class="kicker">Resumen para estudiantes · U4 · Automatización de tareas · PI: entrega parcial 1 (scripts de administración)</div>
+<div class="num">C18</div>
+<h1>Servicios propios y timers de systemd</h1>
+<div class="sub">Clase 18 · Administración de Sistemas Operativos · 3.º BT TI Bilingüe · 2027</div></header>
+<div class="esencial"><b class="t">Lo esencial</b>systemd también sirve para automatizar: podés crear tus propios servicios y programarlos con <b>timers</b>, que tienen ventajas sobre cron (registros en el journal, recuperación de ejecuciones perdidas). Además viste <code>logrotate</code>, que evita que los registros llenen el disco, y armaste un reporte diario. Hoy se cierra la entrega parcial 1 del proyecto.</div>
+<ul class="mapa"><li>Crear un unit file .service</li><li>Timers de systemd vs cron</li><li>logrotate</li><li>Reporte diario del sistema</li></ul>
+<h2><span class="n">1</span>Crear un unit file .service</h2><pre># /etc/systemd/system/backup.service
+[Unit]
+Description=Respaldo del sitio web
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/backup.sh</pre><pre>sudo systemctl daemon-reload     # releer unidades nuevas o cambiadas
+sudo systemctl start backup.service
+systemctl status backup.service
+journalctl -u backup.service</pre><p><code>Type=oneshot</code> es para tareas que terminan; un servicio que queda corriendo usa <code>Type=simple</code> y en <code>[Install]</code> lleva <code>WantedBy=multi-user.target</code> para poder habilitarlo.</p><h2><span class="n">2</span>Timers de systemd vs cron</h2><pre># /etc/systemd/system/backup.timer
+[Unit]
+Description=Respaldo diario
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target</pre><pre>sudo systemctl daemon-reload
+sudo systemctl enable --now backup.timer
+systemctl list-timers</pre><table><thead><tr><th></th><th>cron</th><th>timer de systemd</th></tr></thead><tbody><tr><td>Sintaxis</td><td>5 campos</td><td>OnCalendar legible</td></tr><tr><td>Registros</td><td>hay que redirigir a mano</td><td>en journalctl automáticamente</td></tr><tr><td>Si la máquina estaba apagada</td><td>se pierde la ejecución</td><td>Persistent=true la hace al arrancar</td></tr><tr><td>Dependencias</td><td>no</td><td>puede esperar a la red u otros servicios</td></tr></tbody></table><h2><span class="n">3</span>logrotate</h2><p>logrotate rota los registros: los renombra, comprime los viejos y borra los muy antiguos. Se configura en <code>/etc/logrotate.d/</code>:</p><pre># /etc/logrotate.d/backup
+/var/log/backup.log {
+    weekly
+    rotate 4
+    compress
+    missingok
+    notifempty
+}</pre><p>Se prueba con <code>sudo logrotate -d /etc/logrotate.d/backup</code> (modo prueba, no cambia nada).</p><h2><span class="n">4</span>Reporte diario del sistema</h2><pre>#!/bin/bash
+# reporte.sh
+{
+  echo &quot;== Reporte de $(hostname) – $(date &#x27;+%F %T&#x27;) ==&quot;
+  echo &quot;Encendido: $(uptime -p)&quot;
+  echo; df -h /
+  echo; free -h
+  echo; echo &quot;Servicios caídos:&quot;; systemctl --failed --no-legend
+} &gt; &quot;/var/log/reporte_$(date +%F).txt&quot;</pre>
+<div class="dos"><div class="caja"><h3>Glosario</h3><dl><dt>Unit file</dt><dd>archivo que describe una unidad de systemd.</dd><dt>daemon-reload</dt><dd>orden para que systemd relea sus archivos de unidades.</dd><dt>Timer</dt><dd>unidad que activa un servicio en un momento o intervalo.</dd><dt>logrotate</dt><dd>herramienta que rota y comprime registros.</dd></dl></div>
+<div class="caja"><h3>Errores frecuentes</h3><ul><li>Olvidar <code>daemon-reload</code> después de crear o editar una unidad.</li><li>Habilitar el <code>.service</code> en lugar del <code>.timer</code>.</li><li>Que el .service y el .timer no tengan el mismo nombre base (backup.service / backup.timer).</li></ul></div></div>
+<div class="check"><h3>Comprobá lo que aprendiste</h3><ol><li>¿En qué carpeta se crean las unidades propias?</li><li>¿Qué ventaja da <code>Persistent=true</code>?</li><li>¿Qué comando muestra cuándo se ejecuta cada timer?</li><li>¿Qué hacen <code>rotate 4</code> y <code>compress</code> en logrotate?</li></ol></div>
+<div class="mas">Para profundizar: <a href="../u4/clases/c18-servicios-propios-y-timers-de-systemd.html">presentación de la clase</a> · <a href="../u4/manual-teorico.html">manual teórico de la unidad</a> · <a href="../u4/videos.html#c18">videotutoriales de esta clase</a>. Resumen redactado por el docente para el curso 2027 · Prof. Andrés del Valle · UTU.</div>
+</main>
+</body></html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esquema · Clase 05 · Redirecciones, tuberías y filtros</title>
+<meta name="claude:search" content="Esquema conceptual para copiar en el pizarrón de la clase «Redirecciones, tuberías y filtros» (Administración de Sistemas Operativos 2027): concepto central, ramas con palabras clave y comandos, secuencia e idea clave. Imprimible en una hoja A4 y proyectable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--tiza:#f4f1e8;--tiza2:#c9c4b5;--amar:#ffe27a;--cel:#9fe3ff;--rosa:#ffb3c7;--verde:#a8f0b4;--linea:rgba(244,241,232,.55);
+ --fondo:#1f3329;--marco:#5b3b22;--f:'Inter',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#14231c;color:var(--tiza);font:16px/1.35 var(--f);min-height:100vh}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:#0f1a15;border-bottom:1px solid #2c4236;font-size:14px;position:sticky;top:0;z-index:5}
+.barra a,.barra button{color:var(--tiza);text-decoration:none;background:#1f3329;border:1px solid #3d5a4a;border-radius:8px;padding:7px 12px;font:600 14px var(--f);cursor:pointer;min-height:36px;display:inline-flex;align-items:center}
+.barra a:hover,.barra button:hover{border-color:var(--amar);color:var(--amar)}
+.barra .sp{flex:1}.barra .ayuda{color:var(--tiza2);font-size:12px}
+.hoja{max-width:1280px;margin:18px auto 40px;background:var(--fondo);border:14px solid var(--marco);border-radius:6px;padding:22px 26px 18px;
+ box-shadow:inset 0 0 80px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.5);background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:4px 4px}
+.cab{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:2px dashed var(--linea);padding-bottom:8px;margin-bottom:14px}
+.cab .k{font:700 .8em var(--m);color:var(--tiza2);letter-spacing:.04em}
+.cab h1{font-size:1.15em;margin:2px 0 0;font-weight:600;color:var(--tiza2)}
+.cab .preg{font-style:italic;color:var(--amar);font-size:1.05em;text-align:right;max-width:48%}
+.arbol{display:flex;flex-direction:column;align-items:center}
+.centro{border:3px solid var(--rosa);color:var(--rosa);border-radius:14px;padding:10px 28px;font-size:1.9em;font-weight:800;text-align:center;letter-spacing:.01em;position:relative;margin-bottom:24px}
+.centro::after{content:"";position:absolute;left:50%;bottom:-26px;height:24px;border-left:3px solid var(--linea)}
+.ramas{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:100%;gap:0}
+.rama{position:relative;padding:22px 8px 0}
+.rama::before{content:"";position:absolute;top:0;left:50%;height:20px;border-left:3px solid var(--linea)}
+.rama::after{content:"";position:absolute;top:0;left:0;right:0;border-top:3px solid var(--linea)}
+.rama:first-child::after{left:50%}.rama:last-child::after{right:50%}.rama:only-child::after{display:none}
+.rama h2{margin:0 0 6px;font-size:1.12em;color:var(--amar);text-align:center;border-bottom:2px solid var(--amar);padding-bottom:4px;display:flex;gap:8px;align-items:center;justify-content:center}
+.rama h2 .n{font:700 .72em var(--m);border:2px solid var(--amar);border-radius:50%;width:1.7em;height:1.7em;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.rama ul{list-style:none;margin:0;padding:0}
+.rama li{padding:3px 0 3px 1.05em;position:relative;font-size:.98em}
+.rama li::before{content:"–";position:absolute;left:0;color:var(--tiza2)}
+.cmds{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+.cmds code,.rama li code{font:600 .86em var(--m);color:var(--cel)}
+.cmds code{border:1.5px dashed rgba(159,227,255,.6);border-radius:6px;padding:2px 6px;overflow-wrap:anywhere}
+.fl{color:var(--verde);font-weight:800}
+strong{color:#fff}
+.flujo{margin:18px 0 0;padding-top:12px;border-top:2px dashed var(--linea);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.flujo .et{font:700 .78em var(--m);color:var(--tiza2);margin-right:6px;text-transform:uppercase}
+.flujo .p{border:2px solid var(--verde);color:var(--verde);border-radius:999px;padding:3px 12px;font-weight:600;font-size:.95em}
+.flujo .a{color:var(--verde);font-weight:800;font-size:1.2em}
+.clave{margin-top:14px;border:3px double var(--amar);border-radius:10px;padding:8px 14px;font-size:1.08em;display:flex;gap:12px;align-items:baseline}
+.clave b{font:700 .75em var(--m);color:var(--amar);text-transform:uppercase;white-space:nowrap}
+.pie{margin-top:10px;display:flex;justify-content:space-between;font-size:.72em;color:var(--tiza2)}
+/* modo proyectar: pantalla completa, letra grande */
+body.proy{background:var(--fondo)}body.proy .barra{display:none}
+body.proy .hoja{max-width:none;min-height:100vh;margin:0;border-width:10px;font-size:clamp(14px,1.3vw,34px);display:flex;flex-direction:column;justify-content:center}
+/* modo papel en pantalla */
+body.papel{background:#ddd}
+body.papel .hoja,.papel-forzado .hoja{--tiza:#1b1b1b;--tiza2:#555;--amar:#8a5a00;--cel:#0b5c87;--rosa:#a3184a;--verde:#1d6b32;--linea:#444;
+ background:#fff;border:1px solid #bbb;box-shadow:none;background-image:none;color:#1b1b1b}
+body.papel strong{color:#000}
+@page{size:A4 landscape;margin:9mm}
+@media print{
+ body{background:#fff!important;font-size:10.5pt}.barra{display:none!important}
+ .hoja{--tiza:#1b1b1b;--tiza2:#555;--amar:#8a5a00;--cel:#0b5c87;--rosa:#a3184a;--verde:#1d6b32;--linea:#444;
+  max-width:none;margin:0;border:0;box-shadow:none;background:#fff;background-image:none;color:#1b1b1b;padding:0;
+  break-after:page;page-break-after:always;break-inside:avoid;font-size:13pt}
+ .hoja:last-of-type{break-after:auto;page-break-after:auto}
+ strong{color:#000}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media screen and (max-width:820px){.ramas{grid-template-columns:1fr}.rama::after{display:none}.rama::before{display:none}.cab{flex-direction:column}.cab .preg{text-align:left;max-width:none}}
+/* índice */
+.indice{max-width:1100px;margin:20px auto 50px;padding:0 18px}
+.indice h1{color:var(--amar);margin:10px 0 4px}.indice p{color:var(--tiza2);max-width:80ch}
+.indice h2{margin:26px 0 8px;font-size:1.1em;color:var(--c,var(--amar))}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.lista a{display:block;padding:10px 14px;border-radius:10px;background:var(--fondo);border:1px solid #3d5a4a;color:var(--tiza);text-decoration:none}
+.lista a:hover{border-color:var(--amar)}.lista a .k{font:700 12px var(--m);color:var(--tiza2);display:block}
+.lista a .c{color:var(--rosa);font-size:13px;display:block;margin-top:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.btns a{color:#14231c;background:var(--amar);border-radius:8px;padding:9px 14px;font-weight:700;text-decoration:none}
+.btns a.s{background:transparent;color:var(--amar);border:1px solid var(--amar)}
+</style></head>
+<body>
+<nav class="barra"><a href="../index.html">← Portal</a><a href="index.html">Todos los esquemas</a><a href="c04.html">‹ Anterior</a><a href="c06.html">Siguiente ›</a><a href="../u1/clases/c05-redirecciones-tuberias-y-filtros.html">Presentación de la clase</a><span class="sp"></span><span class="ayuda">F proyectar · P imprimir · ← → otra clase</span><button type="button" onclick="papel()">Pizarra / papel</button><button type="button" onclick="proyectar()">Proyectar</button><button type="button" onclick="try{print()}catch(_){}">Imprimir</button></nav>
+<section class="hoja" id="c05">
+<div class="cab"><div><div class="k">Clase 05 · U1 · La terminal bash</div><h1>Redirecciones, tuberías y filtros</h1></div><div class="preg">¿Cómo resuelvo un problema encadenando comandos chicos?</div></div>
+<div class="arbol"><div class="centro">Redirecciones y tuberías</div>
+<div class="ramas" style="--n:5"><div class="rama"><h2><span class="n">1</span>Flujos</h2><ul><li>0 <strong>stdin</strong> (teclado)</li><li>1 <strong>stdout</strong> (pantalla)</li><li>2 <strong>stderr</strong> (errores)</li></ul></div><div class="rama"><h2><span class="n">2</span>Redirigir</h2><ul><li><code>&gt;</code> pisa · <code>&gt;&gt;</code> agrega</li><li><code>2&gt;</code> errores</li><li><code>&amp;&gt;</code> todo</li><li><code>&lt;</code> entrada desde archivo</li></ul><div class="cmds"><code>ls &gt; lista.txt</code><code>cmd 2&gt; /dev/null</code></div></div><div class="rama"><h2><span class="n">3</span>Tubería |</h2><ul><li>salida de uno <span class="fl">→</span> entrada del otro</li><li>filosofía Unix: herramientas chicas</li></ul><div class="cmds"><code>cut -d: -f1 /etc/passwd | sort</code></div></div><div class="rama"><h2><span class="n">4</span>Filtros</h2><ul><li>ordenar · únicos</li><li>cortar columnas</li><li>traducir caracteres</li><li>ver y guardar · pasar como argumentos</li></ul><div class="cmds"><code>sort</code><code>uniq -c</code><code>cut</code><code>tr</code><code>tee</code><code>xargs</code></div></div><div class="rama"><h2><span class="n">5</span>Entorno</h2><ul><li>variables de entorno</li><li>PATH = dónde busca comandos</li><li>alias</li><li><code>~/.bashrc</code> se carga al abrir</li></ul><div class="cmds"><code>echo $PATH</code><code>export</code><code>alias ll='ls -l'</code></div></div></div></div>
+<div class="flujo"><span class="et">En orden</span><span class="p"><code>cut -d: -f7 /etc/passwd</code></span><span class="a">→</span><span class="p"><code>| sort</code></span><span class="a">→</span><span class="p"><code>| uniq -c</code></span><span class="a">→</span><span class="p"><code>&gt; shells.txt</code></span></div>
+<div class="clave"><b>Para el cuaderno</b><span>&gt; guarda, | conecta: la salida de un comando es la entrada del siguiente.</span></div>
+<div class="pie"><span>Esquema para el pizarrón · dibujar el centro, después las ramas en orden 1→5 y cerrar con la idea clave</span><span>Prof. Andrés del Valle · UTU · 3.º BT TI Bilingüe · 2027</span></div>
+</section>
+<script>const PREV="c04.html",NEXT="c06.html";
+const b=document.body;
+function proyectar(){b.classList.toggle('proy');if(b.classList.contains('proy')){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});}else if(document.fullscreenElement){document.exitFullscreen();}}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)b.classList.remove('proy')});
+function papel(){b.classList.toggle('papel');try{localStorage.setItem('esq-papel',b.classList.contains('papel')?'1':'')}catch(_){}}
+try{if(localStorage.getItem('esq-papel'))b.classList.add('papel')}catch(_){}
+document.addEventListener('keydown',ev=>{if(ev.altKey||ev.ctrlKey||ev.metaKey)return;const k=ev.key.toLowerCase();
+ if(k==='f')proyectar();else if(k==='p'){try{print()}catch(_){}}else if(k==='arrowleft'&&PREV)location.href=PREV;else if(k==='arrowright'&&NEXT)location.href=NEXT;else if(k==='escape'&&b.classList.contains('proy'))proyectar();});
+</script>
+</body></html>

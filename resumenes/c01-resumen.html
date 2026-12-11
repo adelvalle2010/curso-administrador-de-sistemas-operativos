@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumen · Clase 01 · Bienvenida: ¿qué hace un administrador de sistemas?</title>
+<meta name="claude:search" content="resumen clase c01 Bienvenida: ¿qué hace un administrador de sistemas? Presentación del curso, programa y evaluación Evaluación diagnóstica (formulario + práctica en terminal) Rol del sysadmin y del DevOps Armado del laboratorio: VM Debian 12/13 o WSL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--u:#9d9a92;--txt:#1d1e26;--txt2:#555a66;--linea:#d9d6cf;--papel:#fffdf8;--gris:#f1efe9}
+*{box-sizing:border-box}
+html{background:#e9e6df}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);font-size:14.5px;line-height:1.5;font-variant-ligatures:none}
+.barra{position:sticky;top:0;z-index:5;background:#191a23;color:#e9e6df;padding:10px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.barra a{color:#ffb545;text-decoration:none}.barra .sp{flex:1}
+.barra button{background:#ffb545;color:#191a23;border:0;border-radius:8px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.hoja{max-width:820px;margin:24px auto;background:var(--papel);padding:40px 52px 36px;box-shadow:0 4px 30px rgba(0,0,0,.12)}
+header.cab{border-top:8px solid var(--u);padding-top:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:start}
+.kicker{font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.num{grid-row:1/4;grid-column:2;font:800 40px/1 'JetBrains Mono',monospace;color:var(--u);-webkit-text-stroke:1px #191a2233}
+h1{font-size:25px;line-height:1.15;margin:4px 0 2px;font-weight:800}
+.sub{color:var(--txt2);font-size:13px}
+.esencial{background:#191a23;color:#f3f1ea;border-radius:12px;padding:13px 18px;margin:14px 0 6px;font-size:15px;break-inside:avoid}
+.esencial b.t{display:block;font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--u);margin-bottom:4px}
+.esencial code{background:#ffffff1a;color:#fff}
+.mapa{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;padding:0;list-style:none;counter-reset:m}
+.mapa li{font-size:12.5px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:2px 10px 2px 4px;counter-increment:m}
+.mapa li::before{content:counter(m);display:inline-block;min-width:18px;text-align:center;font:700 11px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:999px;margin-right:6px}
+h2{font-size:17px;margin:20px 0 6px;display:flex;gap:9px;align-items:baseline;break-after:avoid}
+h2 .n{font:800 12px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:6px;padding:2px 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:22px}li{margin:2px 0}
+code{font:12.5px 'JetBrains Mono',monospace;background:#f1eee6;border:1px solid #e4e0d6;border-radius:4px;padding:0 4px;white-space:nowrap}
+pre{font:12.3px/1.45 'JetBrains Mono',monospace;background:#1e1f29;color:#e9e6df;border-left:4px solid var(--u);border-radius:6px;padding:9px 12px;margin:8px 0;white-space:pre-wrap;break-inside:avoid}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.2px;break-inside:avoid}
+th,td{border:1px solid #ddd8cc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f1efe9;font-size:12.3px}
+td:first-child{font-weight:600}
+td code{white-space:normal}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.caja{border:1px solid var(--linea);border-radius:12px;padding:10px 14px;background:#fff;break-inside:avoid}
+.caja h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:3px 10px;font-size:13px}
+dt{font-weight:700}dd{margin:0}
+.caja ul{font-size:13px;padding-left:18px}
+.check{margin-top:16px;background:var(--gris);border-radius:12px;padding:10px 16px;break-inside:avoid}
+.check h3{margin:0 0 4px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.check ol{margin:4px 0;padding-left:22px;font-size:13.5px}.check li{margin:4px 0}
+.mas{margin-top:14px;font-size:12.5px;color:var(--txt2);border-top:1px solid var(--linea);padding-top:8px}
+.mas a{color:var(--txt)}
+@page{size:A4;margin:13mm 13mm 14mm}
+@media print{html,body{background:#fff}.barra{display:none}.hoja{box-shadow:none;margin:0;max-width:none;padding:0;background:#fff}
+ pre,.esencial,h2 .n,.mapa li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:700px){.hoja{padding:22px 16px;margin:0}.dos{grid-template-columns:1fr}dl{grid-template-columns:1fr}header.cab{grid-template-columns:1fr}.num{display:none}}
+</style></head>
+<body>
+<div class="barra"><a href="index.html">← Resúmenes</a><a href="../index.html">Portal</a><span>/</span><span>U0 · Puesta en marcha</span><span class="sp"></span><a href="c01-resumen.pdf" download>Descargar PDF</a><button type="button" onclick="try{window.print()}catch(_){}">Imprimir</button></div>
+<main class="hoja">
+<header class="cab"><div class="kicker">Resumen para estudiantes · U0 · Puesta en marcha</div>
+<div class="num">C01</div>
+<h1>Bienvenida: ¿qué hace un administrador de sistemas?</h1>
+<div class="sub">Clase 01 · Administración de Sistemas Operativos · 3.º BT TI Bilingüe · 2027</div></header>
+<div class="esencial"><b class="t">Lo esencial</b>Un administrador de sistemas mantiene funcionando los servidores de los que dependen otras personas: los instala, los vigila, los asegura y automatiza lo repetitivo. Este año vas a aprender ese oficio sobre tu propia máquina virtual con Debian, desde la primera línea de bash hasta desplegar aplicaciones en contenedores.</div>
+<ul class="mapa"><li>El curso, el programa y la evaluación</li><li>La evaluación diagnóstica</li><li>El rol del sysadmin y del DevOps</li><li>El laboratorio: Debian en una VM o en WSL</li></ul>
+<h2><span class="n">1</span>El curso, el programa y la evaluación</h2><p>El curso sigue el programa de ANEP–DGETP (Plan EMS 2023) y tiene dos ejes: <b>CET1</b>, servicios del sistema operativo con bash (terminal, scripts, servicios, automatización, seguridad), y <b>CET2</b>, virtualización (máquinas virtuales, contenedores, despliegue y escalabilidad).</p><ul><li>Hay <b>un escrito por mes</b> sobre lo trabajado en clase.</li><li>El <b>proyecto integrador</b> se hace en equipo durante todo el año: tres entregas parciales y una defensa grupal e individual en noviembre.</li><li>Se observa siempre el trabajo en clase: la bitácora, la colaboración y la autonomía para buscar y probar.</li></ul><h2><span class="n">2</span>La evaluación diagnóstica</h2><p>La primera clase incluye un formulario y una práctica corta en la terminal. <b>No lleva nota</b>: sirve para saber desde dónde arranca cada estudiante y armar grupos equilibrados. Respondela sin buscar en internet; un «no sé» honesto es más útil que una respuesta copiada.</p><h2><span class="n">3</span>El rol del sysadmin y del DevOps</h2><p>Ante un problema real (por ejemplo, la web de la escuela no responde un viernes de noche) el método es siempre parecido:</p><ul><li>Entrar al servidor de forma remota con <code>ssh</code>.</li><li>Ver qué servicio falla: <code>systemctl status</code>.</li><li>Leer los registros: <code>journalctl -u nginx</code>.</li><li>Arreglar, reiniciar y <b>automatizar</b> para que no vuelva a pasar.</li></ul><p>La <b>administración de sistemas</b> se ocupa de servidores, usuarios, permisos, respaldos y seguridad. <b>DevOps</b> automatiza el camino del código hasta producción: contenedores, despliegues y escalado. Son dos caras del mismo trabajo.</p><h2><span class="n">4</span>El laboratorio: Debian en una VM o en WSL</h2><p>Vamos a trabajar sobre un sistema propio donde se puede romper y volver a empezar sin miedo. Hay dos caminos:</p><table><thead><tr><th>Opción</th><th>Cuándo conviene</th></tr></thead><tbody><tr><td>VM con VirtualBox + Debian 12/13</td><td>Lo recomendado: sistema completo, con systemd, red e instantáneas.</td></tr><tr><td>WSL (Windows Subsystem for Linux)</td><td>Si la computadora no aguanta una VM; sirve para la terminal y los scripts.</td></tr></tbody></table><p>Para la VM alcanzan 2 GB de RAM, 2 CPU y 20 GB de disco. Instalá <b>sin entorno gráfico</b> y con el <b>servidor SSH</b>; creá tu usuario y anotá la contraseña. Al terminar, sacá una <b>instantánea</b> («recién instalada») para poder volver a ese punto.</p><pre>whoami        # con qué usuario entré
+hostname      # cómo se llama la máquina
+ip a          # qué dirección IP tiene
+sudo apt update   # ¿hay red y repositorios?</pre>
+<div class="dos"><div class="caja"><h3>Glosario</h3><dl><dt>Sysadmin</dt><dd>persona que administra sistemas: instala, configura, asegura y mantiene servidores.</dd><dt>DevOps</dt><dd>forma de trabajo que une desarrollo y operación automatizando pruebas, despliegues y monitoreo.</dd><dt>Máquina virtual (VM)</dt><dd>computadora simulada por software dentro de otra computadora real.</dd><dt>Instantánea (snapshot)</dt><dd>foto del estado de una VM a la que se puede volver.</dd><dt>Bitácora</dt><dd>registro propio de lo que hiciste, con comandos y resultados; se usa todo el año.</dd></dl></div>
+<div class="caja"><h3>Errores frecuentes</h3><ul><li>Instalar Debian con escritorio gráfico: consume recursos y no es lo que se usa en un servidor.</li><li>No anotar el usuario y la contraseña elegidos en la instalación.</li><li>No sacar una instantánea antes de experimentar.</li></ul></div></div>
+<div class="check"><h3>Comprobá lo que aprendiste</h3><ol><li>¿Qué diferencia hay entre el trabajo de un sysadmin y el de DevOps?</li><li>¿Cuáles son los cuatro pasos para atender un servicio caído?</li><li>¿Por qué conviene trabajar en una VM y no directamente en tu computadora?</li><li>¿Para qué sirve una instantánea?</li></ol></div>
+<div class="mas">Para profundizar: <a href="../u0/clases/c01-bienvenida-que-hace-un-administrador-de-sistemas.html">presentación de la clase</a> · <a href="../u0/guia-laboratorio.html">material de la unidad</a> · <a href="../u0/videos.html#c01">videotutoriales de esta clase</a>. Resumen redactado por el docente para el curso 2027 · Prof. Andrés del Valle · UTU.</div>
+</main>
+</body></html>

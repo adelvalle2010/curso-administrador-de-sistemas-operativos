@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumen · Taller (clase comodín) · Taller y repaso lúdico de scripting</title>
+<meta name="claude:search" content="resumen clase k1 Taller y repaso lúdico de scripting Ronda de desafíos por equipos Corrección colectiva de scripts Recuperación para quienes van atrasados">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--u:#ff9f45;--txt:#1d1e26;--txt2:#555a66;--linea:#d9d6cf;--papel:#fffdf8;--gris:#f1efe9}
+*{box-sizing:border-box}
+html{background:#e9e6df}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);font-size:14.5px;line-height:1.5;font-variant-ligatures:none}
+.barra{position:sticky;top:0;z-index:5;background:#191a23;color:#e9e6df;padding:10px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.barra a{color:#ffb545;text-decoration:none}.barra .sp{flex:1}
+.barra button{background:#ffb545;color:#191a23;border:0;border-radius:8px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.hoja{max-width:820px;margin:24px auto;background:var(--papel);padding:40px 52px 36px;box-shadow:0 4px 30px rgba(0,0,0,.12)}
+header.cab{border-top:8px solid var(--u);padding-top:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:start}
+.kicker{font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.num{grid-row:1/4;grid-column:2;font:800 40px/1 'JetBrains Mono',monospace;color:var(--u);-webkit-text-stroke:1px #191a2233}
+h1{font-size:25px;line-height:1.15;margin:4px 0 2px;font-weight:800}
+.sub{color:var(--txt2);font-size:13px}
+.esencial{background:#191a23;color:#f3f1ea;border-radius:12px;padding:13px 18px;margin:14px 0 6px;font-size:15px;break-inside:avoid}
+.esencial b.t{display:block;font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--u);margin-bottom:4px}
+.esencial code{background:#ffffff1a;color:#fff}
+.mapa{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;padding:0;list-style:none;counter-reset:m}
+.mapa li{font-size:12.5px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:2px 10px 2px 4px;counter-increment:m}
+.mapa li::before{content:counter(m);display:inline-block;min-width:18px;text-align:center;font:700 11px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:999px;margin-right:6px}
+h2{font-size:17px;margin:20px 0 6px;display:flex;gap:9px;align-items:baseline;break-after:avoid}
+h2 .n{font:800 12px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:6px;padding:2px 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:22px}li{margin:2px 0}
+code{font:12.5px 'JetBrains Mono',monospace;background:#f1eee6;border:1px solid #e4e0d6;border-radius:4px;padding:0 4px;white-space:nowrap}
+pre{font:12.3px/1.45 'JetBrains Mono',monospace;background:#1e1f29;color:#e9e6df;border-left:4px solid var(--u);border-radius:6px;padding:9px 12px;margin:8px 0;white-space:pre-wrap;break-inside:avoid}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.2px;break-inside:avoid}
+th,td{border:1px solid #ddd8cc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f1efe9;font-size:12.3px}
+td:first-child{font-weight:600}
+td code{white-space:normal}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.caja{border:1px solid var(--linea);border-radius:12px;padding:10px 14px;background:#fff;break-inside:avoid}
+.caja h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:3px 10px;font-size:13px}
+dt{font-weight:700}dd{margin:0}
+.caja ul{font-size:13px;padding-left:18px}
+.check{margin-top:16px;background:var(--gris);border-radius:12px;padding:10px 16px;break-inside:avoid}
+.check h3{margin:0 0 4px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.check ol{margin:4px 0;padding-left:22px;font-size:13.5px}.check li{margin:4px 0}
+.mas{margin-top:14px;font-size:12.5px;color:var(--txt2);border-top:1px solid var(--linea);padding-top:8px}
+.mas a{color:var(--txt)}
+@page{size:A4;margin:13mm 13mm 14mm}
+@media print{html,body{background:#fff}.barra{display:none}.hoja{box-shadow:none;margin:0;max-width:none;padding:0;background:#fff}
+ pre,.esencial,h2 .n,.mapa li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:700px){.hoja{padding:22px 16px;margin:0}.dos{grid-template-columns:1fr}dl{grid-template-columns:1fr}header.cab{grid-template-columns:1fr}.num{display:none}}
+</style></head>
+<body>
+<div class="barra"><a href="index.html">← Resúmenes</a><a href="../index.html">Portal</a><span>/</span><span>U2 · Scripting y estructuras de control</span><span class="sp"></span><a href="k1-resumen.pdf" download>Descargar PDF</a><button type="button" onclick="try{window.print()}catch(_){}">Imprimir</button></div>
+<main class="hoja">
+<header class="cab"><div class="kicker">Resumen para estudiantes · U2 · Scripting y estructuras de control</div>
+<div class="num">K1</div>
+<h1>Taller y repaso lúdico de scripting</h1>
+<div class="sub">Taller (clase comodín) · Administración de Sistemas Operativos · 3.º BT TI Bilingüe · 2027</div></header>
+<div class="esencial"><b class="t">Lo esencial</b>Taller de repaso de toda la unidad de scripting: un torneo por equipos (Bash Battle), corrección colectiva de scripts y tiempo para ponerse al día. Este resumen junta lo que hay que dominar de U2 antes del escrito y de la primera entrega del proyecto.</div>
+<ul class="mapa"><li>Ronda de desafíos: lo que tenés que saber hacer</li><li>Corrección colectiva: checklist de un buen script</li><li>Recuperación: cómo ponerse al día</li></ul>
+<h2><span class="n">1</span>Ronda de desafíos: lo que tenés que saber hacer</h2><table><thead><tr><th>Tema</th><th>Recordatorio rápido</th></tr></thead><tbody><tr><td>Variables y comillas</td><td><code>v=&quot;x&quot;</code> sin espacios; <code>&quot;$v&quot;</code> expande, <code>&#x27;$v&#x27;</code> no</td></tr><tr><td>Parámetros</td><td>$1…$9, $#, $@, $0, $?</td></tr><tr><td>Aritmética</td><td>$(( a + b )); solo enteros</td></tr><tr><td>Condiciones</td><td>[ -f x ], [ $n -gt 3 ], [[ $s == *.sh ]]</td></tr><tr><td>case</td><td>patrón) … ;;  y *) al final</td></tr><tr><td>Bucles</td><td>for x in lista; while read; until</td></tr><tr><td>Funciones</td><td>f() { local a=&quot;$1&quot;; … }; return para códigos, echo para datos</td></tr></tbody></table><h2><span class="n">2</span>Corrección colectiva: checklist de un buen script</h2><ul><li>Tiene shebang <code>#!/bin/bash</code> y un comentario que dice qué hace y cómo se usa.</li><li>Valida la cantidad y el formato de los parámetros y muestra un mensaje de uso.</li><li>Pone comillas en todas las variables.</li><li>Manda los errores a stderr (<code>&gt;&amp;2</code>) y termina con <code>exit</code> distinto de 0 si falla.</li><li>Usa funciones para no repetir código y nombres de variables que se entienden.</li><li>Pasa <code>shellcheck</code> sin avisos.</li></ul><h2><span class="n">3</span>Recuperación: cómo ponerse al día</h2><ul><li>Rehacé los ejercicios admUserInfo y admGroupInfo sin mirar la solución.</li><li>Hacé la autoevaluación de U2 en el portal hasta superar el 80 %.</li><li>Usá el manual interactivo: tiene una terminal simulada para practicar sin la VM.</li><li>Si un script falla, ejecutalo con <code>bash -x</code> antes de preguntar.</li></ul>
+<div class="dos"><div class="caja"><h3>Glosario</h3><dl><dt>ShellCheck</dt><dd>analizador que detecta errores comunes en scripts de bash.</dd><dt>stderr</dt><dd>salida de errores (descriptor 2).</dd><dt>Mensaje de uso</dt><dd>texto que explica cómo llamar al script (Uso: $0 …).</dd></dl></div>
+<div class="caja"><h3>Errores frecuentes</h3><ul><li>Confiar en que el usuario siempre pasa bien los parámetros.</li><li>Copiar un script sin entender cada línea: en la defensa te van a preguntar por ellas.</li></ul></div></div>
+<div class="check"><h3>Comprobá lo que aprendiste</h3><ol><li>¿Qué cinco cosas revisás antes de entregar un script?</li><li>Escribí un script que reciba un nombre de archivo y diga si existe, si es carpeta o si es un archivo común.</li><li>Escribí una función <code>es_numero</code> que devuelva 0 si su argumento es un entero.</li></ol></div>
+<div class="mas">Para profundizar: <a href="../u2/clases/k1-taller-y-repaso-ludico-de-scripting.html">presentación de la clase</a> · <a href="../u2/manual-teorico.html">manual teórico de la unidad</a>. Resumen redactado por el docente para el curso 2027 · Prof. Andrés del Valle · UTU.</div>
+</main>
+</body></html>

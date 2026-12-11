@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumen · Clase 29 · Estrategias de despliegue</title>
+<meta name="claude:search" content="resumen clase c29 Estrategias de despliegue Recreate, rolling update, blue-green y canary Versionado de imágenes y rollback Script de despliegue (deploy.sh) Nociones de CI/CD">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--u:#3cc8d8;--txt:#1d1e26;--txt2:#555a66;--linea:#d9d6cf;--papel:#fffdf8;--gris:#f1efe9}
+*{box-sizing:border-box}
+html{background:#e9e6df}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);font-size:14.5px;line-height:1.5;font-variant-ligatures:none}
+.barra{position:sticky;top:0;z-index:5;background:#191a23;color:#e9e6df;padding:10px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.barra a{color:#ffb545;text-decoration:none}.barra .sp{flex:1}
+.barra button{background:#ffb545;color:#191a23;border:0;border-radius:8px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.hoja{max-width:820px;margin:24px auto;background:var(--papel);padding:40px 52px 36px;box-shadow:0 4px 30px rgba(0,0,0,.12)}
+header.cab{border-top:8px solid var(--u);padding-top:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:start}
+.kicker{font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.num{grid-row:1/4;grid-column:2;font:800 40px/1 'JetBrains Mono',monospace;color:var(--u);-webkit-text-stroke:1px #191a2233}
+h1{font-size:25px;line-height:1.15;margin:4px 0 2px;font-weight:800}
+.sub{color:var(--txt2);font-size:13px}
+.esencial{background:#191a23;color:#f3f1ea;border-radius:12px;padding:13px 18px;margin:14px 0 6px;font-size:15px;break-inside:avoid}
+.esencial b.t{display:block;font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--u);margin-bottom:4px}
+.esencial code{background:#ffffff1a;color:#fff}
+.mapa{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;padding:0;list-style:none;counter-reset:m}
+.mapa li{font-size:12.5px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:2px 10px 2px 4px;counter-increment:m}
+.mapa li::before{content:counter(m);display:inline-block;min-width:18px;text-align:center;font:700 11px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:999px;margin-right:6px}
+h2{font-size:17px;margin:20px 0 6px;display:flex;gap:9px;align-items:baseline;break-after:avoid}
+h2 .n{font:800 12px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:6px;padding:2px 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:22px}li{margin:2px 0}
+code{font:12.5px 'JetBrains Mono',monospace;background:#f1eee6;border:1px solid #e4e0d6;border-radius:4px;padding:0 4px;white-space:nowrap}
+pre{font:12.3px/1.45 'JetBrains Mono',monospace;background:#1e1f29;color:#e9e6df;border-left:4px solid var(--u);border-radius:6px;padding:9px 12px;margin:8px 0;white-space:pre-wrap;break-inside:avoid}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.2px;break-inside:avoid}
+th,td{border:1px solid #ddd8cc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f1efe9;font-size:12.3px}
+td:first-child{font-weight:600}
+td code{white-space:normal}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.caja{border:1px solid var(--linea);border-radius:12px;padding:10px 14px;background:#fff;break-inside:avoid}
+.caja h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:3px 10px;font-size:13px}
+dt{font-weight:700}dd{margin:0}
+.caja ul{font-size:13px;padding-left:18px}
+.check{margin-top:16px;background:var(--gris);border-radius:12px;padding:10px 16px;break-inside:avoid}
+.check h3{margin:0 0 4px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.check ol{margin:4px 0;padding-left:22px;font-size:13.5px}.check li{margin:4px 0}
+.mas{margin-top:14px;font-size:12.5px;color:var(--txt2);border-top:1px solid var(--linea);padding-top:8px}
+.mas a{color:var(--txt)}
+@page{size:A4;margin:13mm 13mm 14mm}
+@media print{html,body{background:#fff}.barra{display:none}.hoja{box-shadow:none;margin:0;max-width:none;padding:0;background:#fff}
+ pre,.esencial,h2 .n,.mapa li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:700px){.hoja{padding:22px 16px;margin:0}.dos{grid-template-columns:1fr}dl{grid-template-columns:1fr}header.cab{grid-template-columns:1fr}.num{display:none}}
+</style></head>
+<body>
+<div class="barra"><a href="index.html">← Resúmenes</a><a href="../index.html">Portal</a><span>/</span><span>U8 · Despliegue de aplicaciones</span><span class="sp"></span><a href="c29-resumen.pdf" download>Descargar PDF</a><button type="button" onclick="try{window.print()}catch(_){}">Imprimir</button></div>
+<main class="hoja">
+<header class="cab"><div class="kicker">Resumen para estudiantes · U8 · Despliegue de aplicaciones · PI: entrega parcial 3 (despliegue en contenedores)</div>
+<div class="num">C29</div>
+<h1>Estrategias de despliegue</h1>
+<div class="sub">Clase 29 · Administración de Sistemas Operativos · 3.º BT TI Bilingüe · 2027</div></header>
+<div class="esencial"><b class="t">Lo esencial</b>Desplegar es poner en producción una versión nueva de una aplicación. Una buena estrategia de despliegue minimiza el tiempo sin servicio y permite volver atrás rápido si algo sale mal. Hoy comparaste cuatro estrategias, versionaste imágenes, escribiste <code>deploy.sh</code> e hiciste un despliegue blue-green con nginx. Se cierra la entrega parcial 3.</div>
+<ul class="mapa"><li>Estrategias: recreate, rolling, blue-green y canary</li><li>Versionado de imágenes y rollback</li><li>Script de despliegue</li><li>Nociones de CI/CD</li></ul>
+<h2><span class="n">1</span>Estrategias: recreate, rolling, blue-green y canary</h2><table><thead><tr><th>Estrategia</th><th>Cómo funciona</th><th>Ventaja</th><th>Desventaja</th></tr></thead><tbody><tr><td>Recreate</td><td>se baja la versión vieja y se sube la nueva</td><td>simple</td><td>hay un corte de servicio</td></tr><tr><td>Rolling update</td><td>se reemplazan las réplicas de a una</td><td>sin corte</td><td>conviven dos versiones un rato</td></tr><tr><td>Blue-green</td><td>dos entornos completos; se cambia el tráfico de uno a otro</td><td>cambio y vuelta atrás instantáneos</td><td>duplica recursos</td></tr><tr><td>Canary</td><td>la versión nueva recibe primero un pequeño % del tráfico</td><td>se detectan fallas con pocos usuarios</td><td>más complejo de operar</td></tr></tbody></table><h2><span class="n">2</span>Versionado de imágenes y rollback</h2><p>Cada versión desplegable es una imagen con su etiqueta (<code>sitio:1.0</code>, <code>sitio:1.1</code>). Así, volver atrás (<b>rollback</b>) es simplemente volver a arrancar la etiqueta anterior. Se suele usar versionado semántico: MAYOR.MENOR.PARCHE.</p><pre>docker build -t equipo3/sitio:1.1 .
+# si 1.1 falla:
+docker compose down &amp;&amp; TAG=1.0 docker compose up -d   # con image: equipo3/sitio:${TAG}</pre><h2><span class="n">3</span>Script de despliegue</h2><pre>#!/bin/bash
+# deploy.sh VERSION – blue-green con nginx como conmutador
+set -euo pipefail
+v=&quot;$1&quot;
+activo=$(cat activo.txt)                  # blue o green
+nuevo=$([ &quot;$activo&quot; = blue ] &amp;&amp; echo green || echo blue)
+docker rm -f &quot;$nuevo&quot; 2&gt;/dev/null || true
+docker run -d --name &quot;$nuevo&quot; --network red_app &quot;equipo3/sitio:$v&quot;
+sleep 3
+docker exec &quot;$nuevo&quot; wget -qO- localhost &gt; /dev/null || { echo &quot;Falla la $v&quot; &gt;&amp;2; exit 1; }
+sed -i &quot;s/server .*:80;/server $nuevo:80;/&quot; nginx/upstream.conf
+docker exec proxy nginx -s reload
+echo &quot;$nuevo&quot; &gt; activo.txt
+echo &quot;Desplegada $v en $nuevo&quot;</pre><p>Lo importante: <b>verificar</b> la versión nueva antes de mandarle tráfico, y que volver atrás sea un comando.</p><h2><span class="n">4</span>Nociones de CI/CD</h2><p><b>Integración continua (CI):</b> cada cambio que se sube al repositorio se construye y se prueba automáticamente. <b>Entrega/despliegue continuo (CD):</b> si las pruebas pasan, la versión queda lista o se despliega sola. Herramientas típicas: GitHub Actions, GitLab CI, Jenkins.</p><p>El flujo: commit → build de la imagen → pruebas → publicar en el registro → desplegar.</p>
+<div class="dos"><div class="caja"><h3>Glosario</h3><dl><dt>Despliegue (deploy)</dt><dd>poner una versión de la aplicación en producción.</dd><dt>Rollback</dt><dd>volver a la versión anterior.</dd><dt>Blue-green</dt><dd>estrategia con dos entornos idénticos y cambio de tráfico.</dd><dt>Canary</dt><dd>liberar la versión nueva a un grupo pequeño primero.</dd><dt>CI/CD</dt><dd>integración y entrega/despliegue continuos.</dd></dl></div>
+<div class="caja"><h3>Errores frecuentes</h3><ul><li>Desplegar siempre con la etiqueta <code>latest</code>: no se sabe qué versión corre ni a cuál volver.</li><li>Cambiar el tráfico sin comprobar que la versión nueva responde.</li><li>Borrar la versión anterior inmediatamente después de desplegar.</li></ul></div></div>
+<div class="check"><h3>Comprobá lo que aprendiste</h3><ol><li>¿Qué estrategia elegirías si no se puede cortar el servicio ni un segundo? ¿Por qué?</li><li>¿Qué es un rollback y qué lo hace fácil?</li><li>En blue-green, ¿qué cambia en el momento del despliegue?</li><li>Describí los pasos de un pipeline de CI/CD.</li></ol></div>
+<div class="mas">Para profundizar: <a href="../u8/clases/c29-estrategias-de-despliegue.html">presentación de la clase</a> · <a href="../u8/manual-teorico.html">manual teórico de la unidad</a> · <a href="../u8/videos.html#c29">videotutoriales de esta clase</a>. Resumen redactado por el docente para el curso 2027 · Prof. Andrés del Valle · UTU.</div>
+</main>
+</body></html>

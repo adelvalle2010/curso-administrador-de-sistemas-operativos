@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumen · Clase 30 · Optimizar recursos y escalar</title>
+<meta name="claude:search" content="resumen clase c30 Optimizar recursos y escalar Límites de CPU y memoria (--cpus, --memory, deploy.resources) Monitoreo: docker stats, htop, df, free Escalado horizontal: --scale y balanceo con nginx Pruebas de carga sencillas (ab / hey)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--u:#4fd18b;--txt:#1d1e26;--txt2:#555a66;--linea:#d9d6cf;--papel:#fffdf8;--gris:#f1efe9}
+*{box-sizing:border-box}
+html{background:#e9e6df}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);font-size:14.5px;line-height:1.5;font-variant-ligatures:none}
+.barra{position:sticky;top:0;z-index:5;background:#191a23;color:#e9e6df;padding:10px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.barra a{color:#ffb545;text-decoration:none}.barra .sp{flex:1}
+.barra button{background:#ffb545;color:#191a23;border:0;border-radius:8px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.hoja{max-width:820px;margin:24px auto;background:var(--papel);padding:40px 52px 36px;box-shadow:0 4px 30px rgba(0,0,0,.12)}
+header.cab{border-top:8px solid var(--u);padding-top:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:start}
+.kicker{font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.num{grid-row:1/4;grid-column:2;font:800 40px/1 'JetBrains Mono',monospace;color:var(--u);-webkit-text-stroke:1px #191a2233}
+h1{font-size:25px;line-height:1.15;margin:4px 0 2px;font-weight:800}
+.sub{color:var(--txt2);font-size:13px}
+.esencial{background:#191a23;color:#f3f1ea;border-radius:12px;padding:13px 18px;margin:14px 0 6px;font-size:15px;break-inside:avoid}
+.esencial b.t{display:block;font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--u);margin-bottom:4px}
+.esencial code{background:#ffffff1a;color:#fff}
+.mapa{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;padding:0;list-style:none;counter-reset:m}
+.mapa li{font-size:12.5px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:2px 10px 2px 4px;counter-increment:m}
+.mapa li::before{content:counter(m);display:inline-block;min-width:18px;text-align:center;font:700 11px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:999px;margin-right:6px}
+h2{font-size:17px;margin:20px 0 6px;display:flex;gap:9px;align-items:baseline;break-after:avoid}
+h2 .n{font:800 12px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:6px;padding:2px 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:22px}li{margin:2px 0}
+code{font:12.5px 'JetBrains Mono',monospace;background:#f1eee6;border:1px solid #e4e0d6;border-radius:4px;padding:0 4px;white-space:nowrap}
+pre{font:12.3px/1.45 'JetBrains Mono',monospace;background:#1e1f29;color:#e9e6df;border-left:4px solid var(--u);border-radius:6px;padding:9px 12px;margin:8px 0;white-space:pre-wrap;break-inside:avoid}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.2px;break-inside:avoid}
+th,td{border:1px solid #ddd8cc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f1efe9;font-size:12.3px}
+td:first-child{font-weight:600}
+td code{white-space:normal}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.caja{border:1px solid var(--linea);border-radius:12px;padding:10px 14px;background:#fff;break-inside:avoid}
+.caja h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:3px 10px;font-size:13px}
+dt{font-weight:700}dd{margin:0}
+.caja ul{font-size:13px;padding-left:18px}
+.check{margin-top:16px;background:var(--gris);border-radius:12px;padding:10px 16px;break-inside:avoid}
+.check h3{margin:0 0 4px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.check ol{margin:4px 0;padding-left:22px;font-size:13.5px}.check li{margin:4px 0}
+.mas{margin-top:14px;font-size:12.5px;color:var(--txt2);border-top:1px solid var(--linea);padding-top:8px}
+.mas a{color:var(--txt)}
+@page{size:A4;margin:13mm 13mm 14mm}
+@media print{html,body{background:#fff}.barra{display:none}.hoja{box-shadow:none;margin:0;max-width:none;padding:0;background:#fff}
+ pre,.esencial,h2 .n,.mapa li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:700px){.hoja{padding:22px 16px;margin:0}.dos{grid-template-columns:1fr}dl{grid-template-columns:1fr}header.cab{grid-template-columns:1fr}.num{display:none}}
+</style></head>
+<body>
+<div class="barra"><a href="index.html">← Resúmenes</a><a href="../index.html">Portal</a><span>/</span><span>U9 · Optimización y escalabilidad</span><span class="sp"></span><a href="c30-resumen.pdf" download>Descargar PDF</a><button type="button" onclick="try{window.print()}catch(_){}">Imprimir</button></div>
+<main class="hoja">
+<header class="cab"><div class="kicker">Resumen para estudiantes · U9 · Optimización y escalabilidad</div>
+<div class="num">C30</div>
+<h1>Optimizar recursos y escalar</h1>
+<div class="sub">Clase 30 · Administración de Sistemas Operativos · 3.º BT TI Bilingüe · 2027</div></header>
+<div class="esencial"><b class="t">Lo esencial</b>Optimizar es usar bien los recursos; escalar es atender más demanda. Hoy pusiste límites de CPU y memoria a los contenedores, mediste el consumo, escalaste el servicio web a varias réplicas con un balanceador nginx adelante y lo pusiste a prueba con una carga simulada.</div>
+<ul class="mapa"><li>Límites de CPU y memoria</li><li>Monitoreo</li><li>Escalado horizontal y balanceo con nginx</li><li>Pruebas de carga sencillas</li></ul>
+<h2><span class="n">1</span>Límites de CPU y memoria</h2><pre>docker run -d --name web --cpus 0.5 --memory 256m nginx   # media CPU, 256 MB
+
+# en compose.yaml
+services:
+  web:
+    image: equipo3/sitio:1.1
+    deploy:
+      resources:
+        limits:
+          cpus: &quot;0.5&quot;
+          memory: 256M</pre><p>Los límites evitan que un contenedor «glotón» deje sin recursos a los demás. Si un contenedor supera su límite de memoria, el kernel lo termina (<b>OOM kill</b>).</p><h2><span class="n">2</span>Monitoreo</h2><pre>docker stats          # CPU, memoria, red y disco de cada contenedor, en vivo
+htop                  # procesos del anfitrión
+free -h               # memoria libre y usada
+df -h                 # espacio en disco
+docker system df      # cuánto ocupan imágenes, contenedores y volúmenes
+docker system prune   # limpiar lo que no se usa</pre><p>Medir antes y después de cada cambio: optimizar sin medir es adivinar.</p><h2><span class="n">3</span>Escalado horizontal y balanceo con nginx</h2><p><b>Escalar verticalmente</b> es darle más CPU/RAM a una máquina; <b>horizontalmente</b> es agregar más copias (réplicas) del servicio y repartir el tráfico entre ellas.</p><pre>docker compose up -d --scale web=3     # tres réplicas del servicio web
+
+# nginx.conf del balanceador
+upstream sitio {
+    server web:80;      # Docker resuelve &quot;web&quot; a las 3 réplicas
+}
+server {
+    listen 80;
+    location / { proxy_pass http://sitio; }
+}</pre><p>Para escalar con <code>--scale</code> el servicio web <b>no puede publicar un puerto fijo</b> (chocarían); solo el balanceador publica el 80.</p><h2><span class="n">4</span>Pruebas de carga sencillas</h2><pre>sudo apt install apache2-utils
+ab -n 2000 -c 50 http://localhost/     # 2000 pedidos, 50 simultáneos
+# o con hey: hey -n 2000 -c 50 http://localhost/</pre><p>Datos a mirar: <b>pedidos por segundo</b>, <b>tiempo medio de respuesta</b> y <b>pedidos fallidos</b>. Comparar con 1 y con 3 réplicas, mirando <code>docker stats</code> mientras corre la prueba.</p>
+<div class="dos"><div class="caja"><h3>Glosario</h3><dl><dt>Escalado vertical</dt><dd>aumentar los recursos de una sola máquina.</dd><dt>Escalado horizontal</dt><dd>agregar más instancias del servicio.</dd><dt>Réplica</dt><dd>copia idéntica de un servicio.</dd><dt>Balanceador de carga</dt><dd>reparte las peticiones entre varias réplicas.</dd><dt>OOM kill</dt><dd>terminación de un proceso por quedarse sin memoria.</dd></dl></div>
+<div class="caja"><h3>Errores frecuentes</h3><ul><li>Escalar con un puerto publicado en cada réplica.</li><li>Poner límites tan bajos que el servicio no arranca.</li><li>Hacer pruebas de carga contra sitios ajenos: es un ataque. Solo contra tus propios servicios.</li></ul></div></div>
+<div class="check"><h3>Comprobá lo que aprendiste</h3><ol><li>¿Qué diferencia hay entre escalar vertical y horizontalmente?</li><li>¿Qué comando muestra en vivo el consumo de cada contenedor?</li><li>¿Qué hace nginx en un escenario con tres réplicas?</li><li>¿Qué tres datos mirás en el resultado de <code>ab</code>?</li></ol></div>
+<div class="mas">Para profundizar: <a href="../u9/clases/c30-optimizar-recursos-y-escalar.html">presentación de la clase</a> · <a href="../u9/manual-teorico.html">manual teórico de la unidad</a> · <a href="../u9/videos.html#c30">videotutoriales de esta clase</a>. Resumen redactado por el docente para el curso 2027 · Prof. Andrés del Valle · UTU.</div>
+</main>
+</body></html>

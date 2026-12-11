@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumen · Clase 32 · Defensa del proyecto integrador</title>
+<meta name="claude:search" content="resumen clase c32 Defensa del proyecto integrador Defensa grupal Defensa individual Autoevaluación y cierre del curso">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--u:#ffb545;--txt:#1d1e26;--txt2:#555a66;--linea:#d9d6cf;--papel:#fffdf8;--gris:#f1efe9}
+*{box-sizing:border-box}
+html{background:#e9e6df}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);font-size:14.5px;line-height:1.5;font-variant-ligatures:none}
+.barra{position:sticky;top:0;z-index:5;background:#191a23;color:#e9e6df;padding:10px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.barra a{color:#ffb545;text-decoration:none}.barra .sp{flex:1}
+.barra button{background:#ffb545;color:#191a23;border:0;border-radius:8px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.hoja{max-width:820px;margin:24px auto;background:var(--papel);padding:40px 52px 36px;box-shadow:0 4px 30px rgba(0,0,0,.12)}
+header.cab{border-top:8px solid var(--u);padding-top:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:start}
+.kicker{font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.num{grid-row:1/4;grid-column:2;font:800 40px/1 'JetBrains Mono',monospace;color:var(--u);-webkit-text-stroke:1px #191a2233}
+h1{font-size:25px;line-height:1.15;margin:4px 0 2px;font-weight:800}
+.sub{color:var(--txt2);font-size:13px}
+.esencial{background:#191a23;color:#f3f1ea;border-radius:12px;padding:13px 18px;margin:14px 0 6px;font-size:15px;break-inside:avoid}
+.esencial b.t{display:block;font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--u);margin-bottom:4px}
+.esencial code{background:#ffffff1a;color:#fff}
+.mapa{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;padding:0;list-style:none;counter-reset:m}
+.mapa li{font-size:12.5px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:2px 10px 2px 4px;counter-increment:m}
+.mapa li::before{content:counter(m);display:inline-block;min-width:18px;text-align:center;font:700 11px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:999px;margin-right:6px}
+h2{font-size:17px;margin:20px 0 6px;display:flex;gap:9px;align-items:baseline;break-after:avoid}
+h2 .n{font:800 12px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:6px;padding:2px 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:22px}li{margin:2px 0}
+code{font:12.5px 'JetBrains Mono',monospace;background:#f1eee6;border:1px solid #e4e0d6;border-radius:4px;padding:0 4px;white-space:nowrap}
+pre{font:12.3px/1.45 'JetBrains Mono',monospace;background:#1e1f29;color:#e9e6df;border-left:4px solid var(--u);border-radius:6px;padding:9px 12px;margin:8px 0;white-space:pre-wrap;break-inside:avoid}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.2px;break-inside:avoid}
+th,td{border:1px solid #ddd8cc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f1efe9;font-size:12.3px}
+td:first-child{font-weight:600}
+td code{white-space:normal}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.caja{border:1px solid var(--linea);border-radius:12px;padding:10px 14px;background:#fff;break-inside:avoid}
+.caja h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:3px 10px;font-size:13px}
+dt{font-weight:700}dd{margin:0}
+.caja ul{font-size:13px;padding-left:18px}
+.check{margin-top:16px;background:var(--gris);border-radius:12px;padding:10px 16px;break-inside:avoid}
+.check h3{margin:0 0 4px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.check ol{margin:4px 0;padding-left:22px;font-size:13.5px}.check li{margin:4px 0}
+.mas{margin-top:14px;font-size:12.5px;color:var(--txt2);border-top:1px solid var(--linea);padding-top:8px}
+.mas a{color:var(--txt)}
+@page{size:A4;margin:13mm 13mm 14mm}
+@media print{html,body{background:#fff}.barra{display:none}.hoja{box-shadow:none;margin:0;max-width:none;padding:0;background:#fff}
+ pre,.esencial,h2 .n,.mapa li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:700px){.hoja{padding:22px 16px;margin:0}.dos{grid-template-columns:1fr}dl{grid-template-columns:1fr}header.cab{grid-template-columns:1fr}.num{display:none}}
+</style></head>
+<body>
+<div class="barra"><a href="index.html">← Resúmenes</a><a href="../index.html">Portal</a><span>/</span><span>PI · Proyecto integrador</span><span class="sp"></span><a href="c32-resumen.pdf" download>Descargar PDF</a><button type="button" onclick="try{window.print()}catch(_){}">Imprimir</button></div>
+<main class="hoja">
+<header class="cab"><div class="kicker">Resumen para estudiantes · PI · Proyecto integrador · PI: entrega final y defensa</div>
+<div class="num">C32</div>
+<h1>Defensa del proyecto integrador</h1>
+<div class="sub">Clase 32 · Administración de Sistemas Operativos · 3.º BT TI Bilingüe · 2027</div></header>
+<div class="esencial"><b class="t">Lo esencial</b>Clase de cierre: defensa grupal e individual del proyecto integrador, autoevaluación y cierre del curso. Este resumen es una guía rápida para el día de la defensa y un repaso del recorrido del año.</div>
+<ul class="mapa"><li>Defensa grupal</li><li>Defensa individual</li><li>Autoevaluación y cierre del curso</li></ul>
+<h2><span class="n">1</span>Defensa grupal</h2><ul><li>Cada equipo dispone de unos 15 minutos de demo.</li><li>El tribunal puede pedir ejecutar cualquier script o mostrar cualquier archivo.</li><li>Se evalúa según el reglamento vigente y la rúbrica del proyecto (portal &gt; Proyecto).</li><li>Orden sugerido: problema que resuelve el servidor → arquitectura → demo de cada bloque → qué aprendieron.</li></ul><h2><span class="n">2</span>Defensa individual</h2><p>Unos 5 minutos por integrante. Repasá con este mapa del año, porque la pregunta puede ser de cualquier unidad:</p><table><thead><tr><th>Unidad</th><th>Lo esencial</th></tr></thead><tbody><tr><td>U1 Terminal</td><td>rutas, find, grep, redirecciones y tuberías</td></tr><tr><td>U2 Scripting</td><td>variables, parámetros, if, case, bucles, funciones</td></tr><tr><td>U3 Servicios</td><td>procesos y señales, apt, systemctl, journalctl, SSH, nginx</td></tr><tr><td>U4 Automatización</td><td>cron, tar/rsync, timers de systemd, logrotate</td></tr><tr><td>U5 Seguridad</td><td>usuarios y grupos, permisos, sudo, SUID/ACL, claves SSH, ufw, fail2ban</td></tr><tr><td>U6 VMs</td><td>hipervisores, redes de VirtualBox, instantáneas, VBoxManage</td></tr><tr><td>U7 Contenedores</td><td>imagen vs contenedor, Dockerfile, volúmenes, redes, variables</td></tr><tr><td>U8 Despliegue</td><td>Compose, estrategias, versionado y rollback, CI/CD</td></tr><tr><td>U9 Optimización</td><td>límites, monitoreo, escalado horizontal, pruebas de carga</td></tr></tbody></table><h2><span class="n">3</span>Autoevaluación y cierre del curso</h2><p>Al terminar, cada estudiante responde por escrito:</p><ul><li>¿Qué parte del proyecto fue tuya y qué aprendiste haciéndola?</li><li>¿Qué harías distinto si empezaras hoy?</li><li>¿Qué competencia del perfil de administrador sentís más firme?</li></ul><p>Empezaste el año con tu primera línea de bash y lo terminás con un servidor completo: automatizado, asegurado y con aplicaciones desplegadas en contenedores. Ese recorrido es el oficio de un administrador de sistemas.</p>
+<div class="dos"><div class="caja"><h3>Glosario</h3><dl><dt>Tribunal</dt><dd>docentes que evalúan la defensa.</dd><dt>Autoevaluación</dt><dd>reflexión propia sobre lo aprendido y lo que falta.</dd></dl></div>
+<div class="caja"><h3>Errores frecuentes</h3><ul><li>Llegar sin haber probado la demo ese mismo día.</li><li>Responder «eso lo hizo mi compañero»: todos deben poder explicar todo el proyecto.</li></ul></div></div>
+<div class="check"><h3>Comprobá lo que aprendiste</h3><ol><li>¿Qué problema resuelve el servidor de tu equipo, en una frase?</li><li>Elegí una unidad del mapa y explicá su idea central con un ejemplo de tu proyecto.</li><li>¿Qué aprendiste este año que no sabías hacer en marzo?</li></ol></div>
+<div class="mas">Para profundizar: <a href="../u10/clases/c32-defensa-del-proyecto-integrador.html">presentación de la clase</a> · <a href="../proyecto/index.html">material de la unidad</a>. Resumen redactado por el docente para el curso 2027 · Prof. Andrés del Valle · UTU.</div>
+</main>
+</body></html>
