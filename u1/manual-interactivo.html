@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual interactivo · La terminal bash</title>
+<meta name="claude:search" content="Manual interactivo de La terminal bash con terminal de Linux simulada: el estudiante lee una explicación breve, escribe el comando en la terminal y recibe la salida animada, con pistas, soluciones y barra de avance. Incluye explorables animados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--linea);display:flex;gap:14px;align-items:center;font:13px var(--f-mono);color:var(--txt2)}
+.prog .bar{flex:1;height:8px;background:var(--sup);border-radius:99px;overflow:hidden}.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .4s}
+.lec{border:1px solid var(--linea);border-radius:16px;margin:28px 0;overflow:hidden;background:var(--sup)}
+.lec>header{padding:18px 22px 6px}.lec h2{margin:0 0 4px;font-size:22px}
+.lec .num{font:700 12px var(--f-mono);color:var(--uc);letter-spacing:.1em}
+.lec .exp{padding:0 22px 8px}
+.term{background:#0f1016;border-top:1px solid var(--linea);font:14.5px/1.55 var(--f-mono);padding:14px 18px 16px;min-height:150px;max-height:360px;overflow:auto;cursor:text}
+.term .l{white-space:pre-wrap;word-break:break-word}.term .ps{color:var(--ok)}.term .ps b{color:var(--azul);font-weight:400}
+.term .out{color:#cfccc4}.term .err{color:var(--mal)}.term .msg{color:var(--ac)}
+.term input{background:transparent;border:0;outline:0;color:var(--txt);font:inherit;width:60%;caret-color:var(--ac)}
+.tareas{list-style:none;padding:0 22px 6px;margin:6px 0}.tareas li{display:flex;gap:10px;align-items:baseline;font-size:15px;color:var(--txt2)}
+.tareas li::before{content:'○';color:var(--txt2);font-family:var(--f-mono)}.tareas li.hecho{color:var(--txt)}.tareas li.hecho::before{content:'✓';color:var(--ok)}
+.tareas li.actual{color:var(--txt)}.tareas li.actual::before{content:'▸';color:var(--ac)}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;padding:10px 22px 16px}
+.acciones button{font:600 13px var(--f-txt);background:transparent;color:var(--txt2);border:1px solid var(--linea);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:36px}
+.acciones button:hover{color:var(--ac);border-color:var(--ac)}
+.lec.ok{border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
+.flash{animation:flash .6s}@keyframes flash{0%{background:color-mix(in srgb,var(--ok) 25%,#0f1016)}100%{background:#0f1016}}
+.widget{border:1px dashed var(--linea);border-radius:16px;padding:20px;margin:28px 0;background:color-mix(in srgb,var(--sup) 60%,transparent)}
+.widget h2{margin-top:0;font-size:22px}
+</style></head>
+<body style="--uc:#ffb545">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span><span>U1 · La terminal bash</span></nav>
+<header class="hero"><div class="u">U1 · La terminal bash · 1.1 Terminal bash</div><h1>Manual interactivo · La terminal bash</h1><p>Leé, escribí el comando en la terminal simulada y mirá qué pasa. Tu avance se guarda en este navegador.</p></header>
+<main class="wrap">
+<p>Cuatro lecciones con terminal simulada y una animación de tuberías. Practicá acá y después repetí todo en tu máquina virtual.</p>
+<div class="prog"><span>Tu avance</span><div class="bar"><i id="pbar"></i></div><span id="ptxt"></span></div>
+<section class="lec" id="lec0"><header><div class="num">LECCIÓN 1</div><h2>¿Quién soy, dónde estoy, qué tengo?</h2></header>
+<div class="exp"><p>La shell muestra un <em>prompt</em> (<code>alumno@aso:~$</code>) y espera órdenes. Empecemos por identificar la máquina.</p><p>Escribí cada comando y presioná Enter. Las flechas ↑ y ↓ recorren el historial.</p></div><ul class="tareas"><li>Mostrá tu nombre de usuario.</li><li>Mostrá en qué carpeta estás.</li><li>Mostrá la versión del kernel.</li><li>Mostrá la memoria en unidades legibles.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+<section class="lec" id="lec1"><header><div class="num">LECCIÓN 2</div><h2>Moverse por el árbol</h2></header>
+<div class="exp"><p><code>cd</code> cambia de directorio y <code>ls</code> muestra el contenido. Probá rutas absolutas (empiezan con /) y relativas.</p></div><ul class="tareas"><li>Andá a /etc con una ruta absoluta.</li><li>Listá en formato largo los archivos que empiezan con «host».</li><li>Volvé a tu carpeta personal con el atajo más corto.</li><li>Creá de una vez las carpetas proyecto/docs, proyecto/scripts y proyecto/logs.</li><li>Mostrá el árbol de proyecto.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+<section class="lec" id="lec2"><header><div class="num">LECCIÓN 3</div><h2>Buscar en archivos y en el disco</h2></header>
+<div class="exp"><p><code>grep</code> busca texto adentro de los archivos; <code>find</code> busca archivos por nombre, tipo, tamaño o fecha.</p></div><ul class="tareas"><li>Mostrá la línea de root en /etc/passwd.</li><li>Contá cuántos usuarios usan /bin/bash.</li><li>Buscá en /var/log los archivos que terminan en .log.</li><li>Mostrá las últimas 3 líneas de /var/log/dpkg.log.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+<section class="lec" id="lec3"><header><div class="num">LECCIÓN 4</div><h2>Tuberías y redirecciones</h2></header>
+<div class="exp"><p><code>|</code> conecta la salida de un comando con la entrada del siguiente. <code>&gt;</code> manda la salida a un archivo.</p></div><ul class="tareas"><li>Contá las líneas de /etc/passwd usando una tubería con cat y wc.</li><li>Listá solo los nombres de usuario (campo 1, separador :) ordenados.</li><li>Hacé el ranking de shells: campo 7, ordenado, contado y de mayor a menor.</li><li>Guardá la fecha al final del archivo registro.log sin pisarlo.</li><li>Intentá listar /noexiste mandando el error a errores.txt.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+<section class="widget"><h2>Animación: cómo viaja el texto por una tubería</h2>
+<p>Elegí una tubería y mirá cómo cambia el texto en cada etapa.</p>
+<div class="tabs" id="pw-btns" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"></div>
+<div id="pw" style="display:grid;gap:10px"></div>
+<style>.pw-et{background:#0f1016;border:1px solid var(--linea);border-radius:12px;padding:10px 14px;font:13.5px/1.5 var(--f-mono);opacity:0;transform:translateX(-14px);transition:opacity .45s,transform .45s}
+.pw-et.on{opacity:1;transform:none}.pw-et b{color:var(--ac)}.pw-et pre{all:unset;display:block;white-space:pre;color:#cfccc4;margin-top:6px;overflow-x:auto}
+.pw-flecha{text-align:center;color:var(--ac2);font-size:20px;opacity:0;transition:opacity .45s}.pw-flecha.on{opacity:1}
+#pw-btns button{font:600 13px var(--f-mono);background:var(--sup);color:var(--txt);border:1px solid var(--linea);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}</style></section>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+
+const L=[{"titulo": "¿Quién soy, dónde estoy, qué tengo?", "tareas": [{"txt": "Mostrá tu nombre de usuario.", "re": "^whoami$", "out": "alumno", "pista": "Es una pregunta en inglés pegada: who am i.", "sol": "whoami"}, {"txt": "Mostrá en qué carpeta estás.", "re": "^pwd$", "out": "/home/alumno", "pista": "print working directory", "sol": "pwd"}, {"txt": "Mostrá la versión del kernel.", "re": "^uname\\s+-r$", "out": "6.12.38+deb13-amd64", "pista": "uname con la opción -r (release).", "sol": "uname -r"}, {"txt": "Mostrá la memoria en unidades legibles.", "re": "^free\\s+-h$", "out": "               total        used        free      shared  buff/cache   available\nMem:           1.9Gi       312Mi       1.3Gi       1.0Mi       410Mi       1.6Gi\nSwap:          975Mi          0B       975Mi", "pista": "free con -h (human).", "sol": "free -h", "nota": "«available» es la memoria que realmente pueden usar los programas."}], "extra": {"^date$": "mar 09 mar 2027 10:14:02 -03", "^hostname$": "aso", "^ls$": "bitacora.md  scripts"}}, {"titulo": "Moverse por el árbol", "tareas": [{"txt": "Andá a /etc con una ruta absoluta.", "re": "^cd\\s+/etc/?$", "out": "", "pista": "cd seguido de la ruta que empieza con /", "sol": "cd /etc", "nota": "Ahora el prompt diría alumno@aso:/etc$"}, {"txt": "Listá en formato largo los archivos que empiezan con «host».", "re": "^ls\\s+-l\\s+host\\*$", "out": "-rw-r--r-- 1 root root   4 mar  9 09:58 hostname\n-rw-r--r-- 1 root root 186 mar  9 09:58 hosts", "pista": "Usá ls -l y el comodín *", "sol": "ls -l host*"}, {"txt": "Volvé a tu carpeta personal con el atajo más corto.", "re": "^cd(\\s+~)?$", "out": "", "pista": "cd solo, o cd ~", "sol": "cd"}, {"txt": "Creá de una vez las carpetas proyecto/docs, proyecto/scripts y proyecto/logs.", "re": "^mkdir\\s+-p\\s+proyecto/\\{(docs,scripts,logs|docs,logs,scripts|scripts,docs,logs|scripts,logs,docs|logs,docs,scripts|logs,scripts,docs)\\}$", "out": "", "pista": "mkdir -p con expansión de llaves: proyecto/{a,b,c}", "sol": "mkdir -p proyecto/{docs,scripts,logs}"}, {"txt": "Mostrá el árbol de proyecto.", "re": "^tree\\s+proyecto/?$", "out": "proyecto\n├── docs\n├── logs\n└── scripts\n\n4 directories, 0 files", "pista": "tree + nombre de la carpeta", "sol": "tree proyecto"}]}, {"titulo": "Buscar en archivos y en el disco", "tareas": [{"txt": "Mostrá la línea de root en /etc/passwd.", "re": "^grep\\s+['\\\"]?\\^?root['\\\"]?\\s+/etc/passwd$", "out": "root:x:0:0:root:/root:/bin/bash", "pista": "grep patrón archivo", "sol": "grep root /etc/passwd"}, {"txt": "Contá cuántos usuarios usan /bin/bash.", "re": "^grep\\s+-c\\s+['\\\"]?/bin/bash\\$?['\\\"]?\\s+/etc/passwd$", "out": "3", "pista": "grep -c cuenta coincidencias", "sol": "grep -c /bin/bash /etc/passwd"}, {"txt": "Buscá en /var/log los archivos que terminan en .log.", "re": "^find\\s+/var/log\\s+-name\\s+['\\\"]\\*\\.log['\\\"]$", "out": "/var/log/dpkg.log\n/var/log/alternatives.log\n/var/log/apt/history.log\n/var/log/apt/term.log", "pista": "find ruta -name \"*.log\" (con comillas)", "sol": "find /var/log -name \"*.log\""}, {"txt": "Mostrá las últimas 3 líneas de /var/log/dpkg.log.", "re": "^tail\\s+-n\\s*3\\s+/var/log/dpkg\\.log$|^tail\\s+-3\\s+/var/log/dpkg\\.log$", "out": "2027-03-09 10:02:11 status installed htop:amd64 3.3.0-5\n2027-03-09 10:02:11 status installed tree:amd64 2.2.1-1\n2027-03-09 10:02:12 status installed vim:amd64 2:9.1.1230-2", "pista": "tail -n 3 archivo", "sol": "tail -n 3 /var/log/dpkg.log"}]}, {"titulo": "Tuberías y redirecciones", "tareas": [{"txt": "Contá las líneas de /etc/passwd usando una tubería con cat y wc.", "re": "^cat\\s+/etc/passwd\\s*\\|\\s*wc\\s+-l$", "out": "27", "pista": "cat archivo | wc -l", "sol": "cat /etc/passwd | wc -l"}, {"txt": "Listá solo los nombres de usuario (campo 1, separador :) ordenados.", "re": "^cut\\s+-d\\s*['\\\"]?:['\\\"]?\\s+-f\\s*1\\s+/etc/passwd\\s*\\|\\s*sort$", "out": "_apt\nalumno\nbackup\nbin\ndaemon\ngames\n...", "pista": "cut -d: -f1 /etc/passwd | sort", "sol": "cut -d: -f1 /etc/passwd | sort"}, {"txt": "Hacé el ranking de shells: campo 7, ordenado, contado y de mayor a menor.", "re": "^cut\\s+-d\\s*['\\\"]?:['\\\"]?\\s+-f\\s*7\\s+/etc/passwd\\s*\\|\\s*sort\\s*\\|\\s*uniq\\s+-c\\s*\\|\\s*sort\\s+-(rn|nr)$", "out": "     23 /usr/sbin/nologin\n      3 /bin/bash\n      1 /bin/sync", "pista": "cut ... | sort | uniq -c | sort -rn", "sol": "cut -d: -f7 /etc/passwd | sort | uniq -c | sort -rn", "nota": "uniq solo junta líneas iguales consecutivas: por eso va sort antes."}, {"txt": "Guardá la fecha al final del archivo registro.log sin pisarlo.", "re": "^date\\s*>>\\s*registro\\.log$", "out": "", "pista": ">> agrega al final", "sol": "date >> registro.log"}, {"txt": "Intentá listar /noexiste mandando el error a errores.txt.", "re": "^ls\\s+/noexiste\\s+2>\\s*errores\\.txt$", "out": "", "pista": "El error es el canal 2: 2>", "sol": "ls /noexiste 2> errores.txt", "nota": "No se ve nada en pantalla: el error quedó en el archivo."}]}], KEY='aso27-int-'+1;
+let estado={};try{estado=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(estado))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function total(){let t=0,h=0;L.forEach((l,i)=>{t+=l.tareas.length;h+=Math.min(estado[i]||0,l.tareas.length)});
+ document.getElementById('pbar').style.width=(h/t*100)+'%';document.getElementById('ptxt').textContent=h+' / '+t+' comandos';}
+L.forEach((lec,i)=>{
+ const box=document.getElementById('lec'+i), term=box.querySelector('.term'), ul=box.querySelector('.tareas');
+ const ps=`<span class="ps">${esc(lec.ps||'alumno@aso:~$')}</span> `;
+ function linea(html,cl){const d=document.createElement('div');d.className='l '+(cl||'');d.innerHTML=html;term.insertBefore(d,fila);term.scrollTop=1e9;return d}
+ function pintarT(){const k=estado[i]||0;[...ul.children].forEach((li,j)=>{li.className=j<k?'hecho':(j===k?'actual':'')});box.classList.toggle('ok',k>=lec.tareas.length);total()}
+ const fila=document.createElement('div');fila.className='l';fila.innerHTML=ps;const inp=document.createElement('input');
+ inp.setAttribute('aria-label','Escribí un comando');inp.autocomplete='off';inp.spellcheck=false;fila.appendChild(inp);term.appendChild(fila);
+ linea('<span class="msg">'+esc(lec.bienvenida||'Escribí el comando de la tarea marcada con ▸ y presioná Enter. Escribí «pista» si te trabás.')+'</span>');
+ term.addEventListener('click',()=>inp.focus());
+ const hist=[];let hp=0;
+ function escribir(txt,cl){return new Promise(r=>{const d=linea('',cl);let n=0;const paso=Math.max(1,Math.ceil(txt.length/60));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){d.textContent=txt;r();return}
+  const t=setInterval(()=>{n+=paso;d.textContent=txt.slice(0,n);term.scrollTop=1e9;if(n>=txt.length){clearInterval(t);r()}},12)})}
+ async function ejecutar(cmd){
+  linea(ps+esc(cmd));hist.push(cmd);hp=hist.length;const c=cmd.trim();if(!c)return;
+  if(c==='clear'){[...term.querySelectorAll('.l')].forEach(x=>{if(x!==fila)x.remove()});return}
+  const k=estado[i]||0, tarea=lec.tareas[k];
+  if(c==='pista'||c==='help'){linea(tarea?'💡 '+esc(tarea.pista):'Ya completaste esta lección. Probá lo que quieras.','msg');return}
+  if(tarea && new RegExp(tarea.re).test(c)){inp.disabled=true;await escribir(tarea.out||'', 'out');inp.disabled=false;inp.focus();
+    if(tarea.nota) linea('✓ '+esc(tarea.nota),'msg');estado[i]=k+1;guardar();term.classList.remove('flash');void term.offsetWidth;term.classList.add('flash');pintarT();
+    if(estado[i]>=lec.tareas.length) linea('★ ¡Lección completa! Seguí con la siguiente.','msg');return}
+  for(const t of lec.tareas.slice(0,k)) if(new RegExp(t.re).test(c)){await escribir(t.out||'','out');return}
+  const otros=lec.extra||{}; for(const r in otros) if(new RegExp(r).test(c)){await escribir(otros[r],'out');return}
+  linea(tarea?'Ese comando no es el de la tarea actual. Escribí «pista» para una ayuda.':'(simulador) Comando no previsto en esta lección.','err');
+ }
+ inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){const v=inp.value;inp.value='';ejecutar(v)}
+  else if(ev.key==='ArrowUp'){if(hp>0){hp--;inp.value=hist[hp]}ev.preventDefault()}else if(ev.key==='ArrowDown'){if(hp<hist.length-1){hp++;inp.value=hist[hp]}else{hp=hist.length;inp.value=''}ev.preventDefault()}});
+ box.querySelector('[data-a=pista]').onclick=()=>{const t=lec.tareas[estado[i]||0];linea(t?'💡 '+esc(t.pista):'Lección completa.','msg')};
+ box.querySelector('[data-a=sol]').onclick=()=>{const t=lec.tareas[estado[i]||0];if(t){inp.value=t.sol;inp.focus()}};
+ box.querySelector('[data-a=reset]').onclick=()=>{estado[i]=0;guardar();pintarT();linea('Lección reiniciada.','msg')};
+ pintarT();
+});
+{
+const T=[{n:'ranking de shells',e:[['cut -d: -f7 /etc/passwd','/bin/bash\n/usr/sbin/nologin\n/usr/sbin/nologin\n/bin/sync\n/bin/bash\n/usr/sbin/nologin'],['sort','/bin/bash\n/bin/bash\n/bin/sync\n/usr/sbin/nologin\n/usr/sbin/nologin\n/usr/sbin/nologin'],['uniq -c','      2 /bin/bash\n      1 /bin/sync\n      3 /usr/sbin/nologin'],['sort -rn','      3 /usr/sbin/nologin\n      2 /bin/bash\n      1 /bin/sync']]},
+{n:'usuarios humanos',e:[['cat /etc/passwd','root:x:0:0:root:/root:/bin/bash\nana:x:1000:1000::/home/ana:/bin/bash\nsshd:x:105:65534::/run/sshd:/usr/sbin/nologin\nleo:x:1001:1001::/home/leo:/bin/bash'],["awk -F: '$3>=1000'",'ana:x:1000:1000::/home/ana:/bin/bash\nleo:x:1001:1001::/home/leo:/bin/bash'],['cut -d: -f1','ana\nleo'],['tr a-z A-Z','ANA\nLEO']]},
+{n:'IP sospechosas',e:[["grep 'Failed' auth.log",'Failed password for root from 45.9.1.2\nFailed password for ana from 10.0.0.7\nFailed password for root from 45.9.1.2'],["grep -oE '[0-9.]+$'",'45.9.1.2\n10.0.0.7\n45.9.1.2'],['sort | uniq -c','      1 10.0.0.7\n      2 45.9.1.2'],['sort -rn | head -1','      2 45.9.1.2']]}];
+const box=document.getElementById('pw'),bt=document.getElementById('pw-btns');let timers=[];
+function play(k){timers.forEach(clearTimeout);timers=[];const t=T[k];box.innerHTML=t.e.map((x,i)=>(i?'<div class="pw-flecha">▼ |</div>':'')+`<div class="pw-et"><b>${x[0].replace(/</g,'&lt;')}</b><pre>${x[1].replace(/</g,'&lt;')}</pre></div>`).join('');
+ [...box.children].forEach((c,i)=>timers.push(setTimeout(()=>c.classList.add('on'),350*i)));}
+T.forEach((t,k)=>{const b=document.createElement('button');b.textContent='▶ '+t.n;b.onclick=()=>play(k);bt.appendChild(b)});play(0);
+}}</script>
+</body></html>

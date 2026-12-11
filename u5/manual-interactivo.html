@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual interactivo · Seguridad y permisos</title>
+<meta name="claude:search" content="Manual interactivo de Seguridad y permisos con terminal de Linux simulada: el estudiante lee una explicación breve, escribe el comando en la terminal y recibe la salida animada, con pistas, soluciones y barra de avance. Incluye explorables animados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--linea);display:flex;gap:14px;align-items:center;font:13px var(--f-mono);color:var(--txt2)}
+.prog .bar{flex:1;height:8px;background:var(--sup);border-radius:99px;overflow:hidden}.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .4s}
+.lec{border:1px solid var(--linea);border-radius:16px;margin:28px 0;overflow:hidden;background:var(--sup)}
+.lec>header{padding:18px 22px 6px}.lec h2{margin:0 0 4px;font-size:22px}
+.lec .num{font:700 12px var(--f-mono);color:var(--uc);letter-spacing:.1em}
+.lec .exp{padding:0 22px 8px}
+.term{background:#0f1016;border-top:1px solid var(--linea);font:14.5px/1.55 var(--f-mono);padding:14px 18px 16px;min-height:150px;max-height:360px;overflow:auto;cursor:text}
+.term .l{white-space:pre-wrap;word-break:break-word}.term .ps{color:var(--ok)}.term .ps b{color:var(--azul);font-weight:400}
+.term .out{color:#cfccc4}.term .err{color:var(--mal)}.term .msg{color:var(--ac)}
+.term input{background:transparent;border:0;outline:0;color:var(--txt);font:inherit;width:60%;caret-color:var(--ac)}
+.tareas{list-style:none;padding:0 22px 6px;margin:6px 0}.tareas li{display:flex;gap:10px;align-items:baseline;font-size:15px;color:var(--txt2)}
+.tareas li::before{content:'○';color:var(--txt2);font-family:var(--f-mono)}.tareas li.hecho{color:var(--txt)}.tareas li.hecho::before{content:'✓';color:var(--ok)}
+.tareas li.actual{color:var(--txt)}.tareas li.actual::before{content:'▸';color:var(--ac)}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;padding:10px 22px 16px}
+.acciones button{font:600 13px var(--f-txt);background:transparent;color:var(--txt2);border:1px solid var(--linea);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:36px}
+.acciones button:hover{color:var(--ac);border-color:var(--ac)}
+.lec.ok{border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
+.flash{animation:flash .6s}@keyframes flash{0%{background:color-mix(in srgb,var(--ok) 25%,#0f1016)}100%{background:#0f1016}}
+.widget{border:1px dashed var(--linea);border-radius:16px;padding:20px;margin:28px 0;background:color-mix(in srgb,var(--sup) 60%,transparent)}
+.widget h2{margin-top:0;font-size:22px}
+</style></head>
+<body style="--uc:#d65db1">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span><span>U5 · Seguridad y permisos</span></nav>
+<header class="hero"><div class="u">U5 · Seguridad y permisos · 1.5 Seguridad y gestión de permisos</div><h1>Manual interactivo · Seguridad y permisos</h1><p>Leé, escribí el comando en la terminal simulada y mirá qué pasa. Tu avance se guarda en este navegador.</p></header>
+<main class="wrap">
+<p>Calculadora animada de permisos y tres lecciones con terminal simulada: usuarios, permisos y privilegios.</p>
+<div class="prog"><span>Tu avance</span><div class="bar"><i id="pbar"></i></div><span id="ptxt"></span></div>
+<section class="lec" id="lec0"><header><div class="num">LECCIÓN 1</div><h2>Usuarios y grupos</h2></header>
+<div class="exp"><p>Creamos un grupo y una cuenta, y la agregamos al grupo sin romper nada.</p></div><ul class="tareas"><li>Mostrá la línea de ana en /etc/passwd.</li><li>Creá el grupo equipo1.</li><li>Creá el usuario leo con carpeta personal y shell bash.</li><li>Agregá a leo al grupo equipo1 SIN quitarlo de sus otros grupos.</li><li>Verificá los grupos de leo con id.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+<section class="lec" id="lec1"><header><div class="num">LECCIÓN 2</div><h2>Permisos</h2></header>
+<div class="exp"><p>Leemos y cambiamos permisos sobre el archivo notas.csv.</p></div><ul class="tareas"><li>Mirá los permisos de notas.csv.</li><li>Dejalo en rw-r----- usando octal.</li><li>Hacé que el grupo dueño sea docentes.</li><li>Volvé a mirar los permisos.</li><li>Mostrá tu umask actual.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+<section class="widget"><h2>Calculadora animada de permisos</h2>
+<p>Marcá los permisos y mirá cómo cambian el número octal, la cadena de <code>ls -l</code> y el comando <code>chmod</code>. También podés escribir un número.</p>
+<div id="pm" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px"></div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:16px">
+<label style="font:13px var(--f-mono);color:var(--txt2)">Octal <input id="pm-o" maxlength="4" inputmode="numeric" style="font:28px var(--f-mono);width:110px;background:#0f1016;color:var(--ac);border:1px solid var(--linea);border-radius:10px;padding:6px 10px"></label>
+<code id="pm-s" style="font-size:24px"></code></div>
+<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px"><input type="checkbox" id="pm-d"> Es un directorio</label>
+<pre><code id="pm-c"></code></pre><p id="pm-t" style="color:var(--txt2)"></p>
+<style>#pm .col{background:#0f1016;border:1px solid var(--linea);border-radius:12px;padding:12px}#pm h4{margin:0 0 8px;font:700 13px var(--f-mono);color:var(--ac)}
+#pm label{display:flex;gap:8px;align-items:center;font:15px var(--f-mono);margin:6px 0;cursor:pointer}#pm input{width:20px;height:20px;accent-color:#ffb545}
+#pm-s span{display:inline-block;transition:transform .25s,color .25s}#pm-s span.on{color:var(--ok);transform:translateY(-3px)}</style></section>
+<section class="lec" id="lec2"><header><div class="num">LECCIÓN 3</div><h2>Privilegios y seguridad</h2></header>
+<div class="exp"><p>sudo, SUID, ACL y firewall.</p></div><ul class="tareas"><li>Mirá qué podés hacer con sudo.</li><li>Buscá los archivos con SUID en /usr/bin.</li><li>Dale a leo permiso de lectura sobre notas.csv con una ACL.</li><li>Permití SSH en el firewall con ufw.</li><li>Habilitá el firewall.</li><li>Generá un par de claves ed25519.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+
+const L=[{"titulo": "Usuarios y grupos", "tareas": [{"txt": "Mostrá la línea de ana en /etc/passwd.", "re": "^grep\\s+['\\\"]?\\^?ana:?['\\\"]?\\s+/etc/passwd$|^getent\\s+passwd\\s+ana$", "out": "ana:x:1000:1000:Ana Pérez:/home/ana:/bin/bash", "pista": "grep ana /etc/passwd", "sol": "grep ^ana: /etc/passwd"}, {"txt": "Creá el grupo equipo1.", "re": "^sudo\\s+groupadd\\s+equipo1$", "out": "", "pista": "sudo groupadd nombre", "sol": "sudo groupadd equipo1"}, {"txt": "Creá el usuario leo con carpeta personal y shell bash.", "re": "^sudo\\s+useradd\\s+(-m\\s+-s\\s+/bin/bash|-s\\s+/bin/bash\\s+-m)\\s+leo$", "out": "", "pista": "useradd -m -s /bin/bash leo", "sol": "sudo useradd -m -s /bin/bash leo"}, {"txt": "Agregá a leo al grupo equipo1 SIN quitarlo de sus otros grupos.", "re": "^sudo\\s+usermod\\s+-aG\\s+equipo1\\s+leo$|^sudo\\s+usermod\\s+-a\\s+-G\\s+equipo1\\s+leo$|^sudo\\s+gpasswd\\s+-a\\s+leo\\s+equipo1$", "out": "", "pista": "usermod -aG (la a es clave)", "sol": "sudo usermod -aG equipo1 leo"}, {"txt": "Verificá los grupos de leo con id.", "re": "^id\\s+leo$", "out": "uid=1001(leo) gid=1001(leo) grupos=1001(leo),1002(equipo1)", "pista": "id usuario", "sol": "id leo"}]}, {"titulo": "Permisos", "tareas": [{"txt": "Mirá los permisos de notas.csv.", "re": "^ls\\s+-l\\s+notas\\.csv$", "out": "-rw-rw-rw- 1 ana ana 2048 ago 16 10:12 notas.csv", "pista": "ls -l archivo", "sol": "ls -l notas.csv", "nota": "¡Cualquiera puede modificarlo! Hay que arreglarlo."}, {"txt": "Dejalo en rw-r----- usando octal.", "re": "^(sudo\\s+)?chmod\\s+0?640\\s+notas\\.csv$", "out": "", "pista": "rw-=6, r--=4, ---=0", "sol": "chmod 640 notas.csv"}, {"txt": "Hacé que el grupo dueño sea docentes.", "re": "^sudo\\s+chgrp\\s+docentes\\s+notas\\.csv$|^sudo\\s+chown\\s+(ana)?:docentes\\s+notas\\.csv$", "out": "", "pista": "chgrp grupo archivo", "sol": "sudo chgrp docentes notas.csv"}, {"txt": "Volvé a mirar los permisos.", "re": "^ls\\s+-l\\s+notas\\.csv$", "out": "-rw-r----- 1 ana docentes 2048 ago 16 10:12 notas.csv", "pista": "ls -l", "sol": "ls -l notas.csv"}, {"txt": "Mostrá tu umask actual.", "re": "^umask$", "out": "0022", "pista": "umask sin argumentos", "sol": "umask", "nota": "Con 022 los archivos nuevos nacen 644."}]}, {"titulo": "Privilegios y seguridad", "tareas": [{"txt": "Mirá qué podés hacer con sudo.", "re": "^sudo\\s+-l$", "out": "El usuario alumno puede ejecutar los siguientes comandos en aso:\n    (ALL : ALL) ALL", "pista": "sudo -l", "sol": "sudo -l"}, {"txt": "Buscá los archivos con SUID en /usr/bin.", "re": "^(sudo\\s+)?find\\s+/usr/bin\\s+(-type\\s+f\\s+)?-perm\\s+-4000(\\s+-type\\s+f)?(\\s+2>\\s*/dev/null)?$|^(sudo\\s+)?find\\s+/usr/bin\\s+-perm\\s+-u=s.*$", "out": "/usr/bin/passwd\n/usr/bin/su\n/usr/bin/sudo\n/usr/bin/mount\n/usr/bin/umount\n/usr/bin/chsh\n/usr/bin/newgrp", "pista": "find ruta -perm -4000", "sol": "find /usr/bin -perm -4000"}, {"txt": "Dale a leo permiso de lectura sobre notas.csv con una ACL.", "re": "^(sudo\\s+)?setfacl\\s+-m\\s+u:leo:r\\s+notas\\.csv$", "out": "", "pista": "setfacl -m u:usuario:permisos archivo", "sol": "setfacl -m u:leo:r notas.csv"}, {"txt": "Permití SSH en el firewall con ufw.", "re": "^sudo\\s+ufw\\s+allow\\s+(OpenSSH|ssh|22(/tcp)?)$", "out": "Rules updated\nRules updated (v6)", "pista": "sudo ufw allow OpenSSH", "sol": "sudo ufw allow OpenSSH", "nota": "Siempre antes de habilitar el firewall."}, {"txt": "Habilitá el firewall.", "re": "^sudo\\s+ufw\\s+enable$", "out": "Command may disrupt existing ssh connections. Proceed with operation (y|n)? y\nFirewall is active and enabled on system startup", "pista": "sudo ufw enable", "sol": "sudo ufw enable"}, {"txt": "Generá un par de claves ed25519.", "re": "^ssh-keygen\\s+-t\\s+ed25519(\\s+-C\\s+['\\\"].*['\\\"])?$", "out": "Generating public/private ed25519 key pair.\nYour identification has been saved in /home/alumno/.ssh/id_ed25519\nYour public key has been saved in /home/alumno/.ssh/id_ed25519.pub", "pista": "ssh-keygen -t ed25519", "sol": "ssh-keygen -t ed25519"}]}], KEY='aso27-int-'+5;
+let estado={};try{estado=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(estado))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function total(){let t=0,h=0;L.forEach((l,i)=>{t+=l.tareas.length;h+=Math.min(estado[i]||0,l.tareas.length)});
+ document.getElementById('pbar').style.width=(h/t*100)+'%';document.getElementById('ptxt').textContent=h+' / '+t+' comandos';}
+L.forEach((lec,i)=>{
+ const box=document.getElementById('lec'+i), term=box.querySelector('.term'), ul=box.querySelector('.tareas');
+ const ps=`<span class="ps">${esc(lec.ps||'alumno@aso:~$')}</span> `;
+ function linea(html,cl){const d=document.createElement('div');d.className='l '+(cl||'');d.innerHTML=html;term.insertBefore(d,fila);term.scrollTop=1e9;return d}
+ function pintarT(){const k=estado[i]||0;[...ul.children].forEach((li,j)=>{li.className=j<k?'hecho':(j===k?'actual':'')});box.classList.toggle('ok',k>=lec.tareas.length);total()}
+ const fila=document.createElement('div');fila.className='l';fila.innerHTML=ps;const inp=document.createElement('input');
+ inp.setAttribute('aria-label','Escribí un comando');inp.autocomplete='off';inp.spellcheck=false;fila.appendChild(inp);term.appendChild(fila);
+ linea('<span class="msg">'+esc(lec.bienvenida||'Escribí el comando de la tarea marcada con ▸ y presioná Enter. Escribí «pista» si te trabás.')+'</span>');
+ term.addEventListener('click',()=>inp.focus());
+ const hist=[];let hp=0;
+ function escribir(txt,cl){return new Promise(r=>{const d=linea('',cl);let n=0;const paso=Math.max(1,Math.ceil(txt.length/60));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){d.textContent=txt;r();return}
+  const t=setInterval(()=>{n+=paso;d.textContent=txt.slice(0,n);term.scrollTop=1e9;if(n>=txt.length){clearInterval(t);r()}},12)})}
+ async function ejecutar(cmd){
+  linea(ps+esc(cmd));hist.push(cmd);hp=hist.length;const c=cmd.trim();if(!c)return;
+  if(c==='clear'){[...term.querySelectorAll('.l')].forEach(x=>{if(x!==fila)x.remove()});return}
+  const k=estado[i]||0, tarea=lec.tareas[k];
+  if(c==='pista'||c==='help'){linea(tarea?'💡 '+esc(tarea.pista):'Ya completaste esta lección. Probá lo que quieras.','msg');return}
+  if(tarea && new RegExp(tarea.re).test(c)){inp.disabled=true;await escribir(tarea.out||'', 'out');inp.disabled=false;inp.focus();
+    if(tarea.nota) linea('✓ '+esc(tarea.nota),'msg');estado[i]=k+1;guardar();term.classList.remove('flash');void term.offsetWidth;term.classList.add('flash');pintarT();
+    if(estado[i]>=lec.tareas.length) linea('★ ¡Lección completa! Seguí con la siguiente.','msg');return}
+  for(const t of lec.tareas.slice(0,k)) if(new RegExp(t.re).test(c)){await escribir(t.out||'','out');return}
+  const otros=lec.extra||{}; for(const r in otros) if(new RegExp(r).test(c)){await escribir(otros[r],'out');return}
+  linea(tarea?'Ese comando no es el de la tarea actual. Escribí «pista» para una ayuda.':'(simulador) Comando no previsto en esta lección.','err');
+ }
+ inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){const v=inp.value;inp.value='';ejecutar(v)}
+  else if(ev.key==='ArrowUp'){if(hp>0){hp--;inp.value=hist[hp]}ev.preventDefault()}else if(ev.key==='ArrowDown'){if(hp<hist.length-1){hp++;inp.value=hist[hp]}else{hp=hist.length;inp.value=''}ev.preventDefault()}});
+ box.querySelector('[data-a=pista]').onclick=()=>{const t=lec.tareas[estado[i]||0];linea(t?'💡 '+esc(t.pista):'Lección completa.','msg')};
+ box.querySelector('[data-a=sol]').onclick=()=>{const t=lec.tareas[estado[i]||0];if(t){inp.value=t.sol;inp.focus()}};
+ box.querySelector('[data-a=reset]').onclick=()=>{estado[i]=0;guardar();pintarT();linea('Lección reiniciada.','msg')};
+ pintarT();
+});
+{
+const Q=['Dueño (u)','Grupo (g)','Otros (o)'],B=[['r',4],['w',2],['x',1]];const pm=document.getElementById('pm');
+Q.forEach((q,i)=>pm.insertAdjacentHTML('beforeend',`<div class="col"><h4>${q}</h4>${B.map(([l,v])=>`<label><input type="checkbox" data-i="${i}" data-v="${v}"> ${l} (${v})</label>`).join('')}</div>`));
+const cks=[...pm.querySelectorAll('input')],o=document.getElementById('pm-o'),dir=document.getElementById('pm-d');
+function desde(){const n=[0,0,0];cks.forEach(c=>{if(c.checked)n[+c.dataset.i]+= +c.dataset.v});return n}
+function pintar(n){const s=(dir.checked?'d':'-')+n.map(x=>B.map(([l,v])=>x&v?l:'-').join('')).join('');
+ document.getElementById('pm-s').innerHTML=[...s].map(ch=>`<span class="${ch!=='-'&&ch!=='d'?'on':''}">${ch}</span>`).join('');
+ document.getElementById('pm-c').textContent=`chmod ${n.join('')} ${dir.checked?'carpeta':'archivo'}\nchmod u=${B.map(([l,v])=>n[0]&v?l:'').join('')},g=${B.map(([l,v])=>n[1]&v?l:'').join('')},o=${B.map(([l,v])=>n[2]&v?l:'').join('')} ${dir.checked?'carpeta':'archivo'}`;
+ const D=dir.checked?{4:'listar',2:'crear/borrar adentro',1:'entrar'}:{4:'leer',2:'modificar',1:'ejecutar'};
+ document.getElementById('pm-t').textContent=['El dueño','El grupo','Los demás'].map((q,i)=>`${q} puede: ${[4,2,1].filter(v=>n[i]&v).map(v=>D[v]).join(', ')||'nada'}.`).join(' ')}
+cks.forEach(c=>c.onchange=()=>{const n=desde();o.value=n.join('');pintar(n)});dir.onchange=()=>pintar(desde());
+o.oninput=()=>{const v=o.value.replace(/[^0-7]/g,'').slice(-3);if(v.length===3){const n=[...v].map(Number);cks.forEach(c=>c.checked=!!(n[+c.dataset.i]&+c.dataset.v));pintar(n)}};
+o.value='750';o.oninput();
+}}</script>
+</body></html>

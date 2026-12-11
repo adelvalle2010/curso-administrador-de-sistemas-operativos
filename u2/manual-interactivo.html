@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual interactivo · Scripting y estructuras de control</title>
+<meta name="claude:search" content="Manual interactivo de Scripting y estructuras de control con terminal de Linux simulada: el estudiante lee una explicación breve, escribe el comando en la terminal y recibe la salida animada, con pistas, soluciones y barra de avance. Incluye explorables animados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--linea);display:flex;gap:14px;align-items:center;font:13px var(--f-mono);color:var(--txt2)}
+.prog .bar{flex:1;height:8px;background:var(--sup);border-radius:99px;overflow:hidden}.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .4s}
+.lec{border:1px solid var(--linea);border-radius:16px;margin:28px 0;overflow:hidden;background:var(--sup)}
+.lec>header{padding:18px 22px 6px}.lec h2{margin:0 0 4px;font-size:22px}
+.lec .num{font:700 12px var(--f-mono);color:var(--uc);letter-spacing:.1em}
+.lec .exp{padding:0 22px 8px}
+.term{background:#0f1016;border-top:1px solid var(--linea);font:14.5px/1.55 var(--f-mono);padding:14px 18px 16px;min-height:150px;max-height:360px;overflow:auto;cursor:text}
+.term .l{white-space:pre-wrap;word-break:break-word}.term .ps{color:var(--ok)}.term .ps b{color:var(--azul);font-weight:400}
+.term .out{color:#cfccc4}.term .err{color:var(--mal)}.term .msg{color:var(--ac)}
+.term input{background:transparent;border:0;outline:0;color:var(--txt);font:inherit;width:60%;caret-color:var(--ac)}
+.tareas{list-style:none;padding:0 22px 6px;margin:6px 0}.tareas li{display:flex;gap:10px;align-items:baseline;font-size:15px;color:var(--txt2)}
+.tareas li::before{content:'○';color:var(--txt2);font-family:var(--f-mono)}.tareas li.hecho{color:var(--txt)}.tareas li.hecho::before{content:'✓';color:var(--ok)}
+.tareas li.actual{color:var(--txt)}.tareas li.actual::before{content:'▸';color:var(--ac)}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;padding:10px 22px 16px}
+.acciones button{font:600 13px var(--f-txt);background:transparent;color:var(--txt2);border:1px solid var(--linea);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:36px}
+.acciones button:hover{color:var(--ac);border-color:var(--ac)}
+.lec.ok{border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
+.flash{animation:flash .6s}@keyframes flash{0%{background:color-mix(in srgb,var(--ok) 25%,#0f1016)}100%{background:#0f1016}}
+.widget{border:1px dashed var(--linea);border-radius:16px;padding:20px;margin:28px 0;background:color-mix(in srgb,var(--sup) 60%,transparent)}
+.widget h2{margin-top:0;font-size:22px}
+</style></head>
+<body style="--uc:#ff9f45">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span><span>U2 · Scripting y estructuras de control</span></nav>
+<header class="hero"><div class="u">U2 · Scripting y estructuras de control · 1.2 Estructuras de control en lenguajes de scripting</div><h1>Manual interactivo · Scripting y estructuras de control</h1><p>Leé, escribí el comando en la terminal simulada y mirá qué pasa. Tu avance se guarda en este navegador.</p></header>
+<main class="wrap">
+<p>Cinco lecciones con terminal simulada y un explorable para seguir la ejecución de un script línea por línea.</p>
+<div class="prog"><span>Tu avance</span><div class="bar"><i id="pbar"></i></div><span id="ptxt"></span></div>
+<section class="lec" id="lec0"><header><div class="num">LECCIÓN 1</div><h2>Tu primer script</h2></header>
+<div class="exp"><p>Vamos a crear <code>hola.sh</code>, darle permiso y ejecutarlo. En esta terminal simulada el archivo ya está escrito.</p></div><ul class="tareas"><li>Mirá el contenido de hola.sh.</li><li>Intentá ejecutarlo con ./hola.sh</li><li>Dale permiso de ejecución.</li><li>Ahora sí, ejecutalo.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+<section class="lec" id="lec1"><header><div class="num">LECCIÓN 2</div><h2>Variables y comillas</h2></header>
+<div class="exp"><p>Asigná variables <strong>sin espacios</strong> alrededor del <code>=</code> y probá la diferencia entre comillas dobles y simples.</p></div><ul class="tareas"><li>Asigná Ana a la variable nombre.</li><li>Mostrá «Hola Ana» usando la variable entre comillas dobles.</li><li>Ahora lo mismo con comillas simples y mirá qué pasa.</li><li>Guardá la fecha (formato %F) en la variable hoy.</li><li>Mostrá «Respaldo del » seguido de la variable hoy.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+<section class="lec" id="lec2"><header><div class="num">LECCIÓN 3</div><h2>Parámetros y códigos de salida</h2></header>
+<div class="exp"><p><code>params.sh</code> muestra <code>$0</code>, <code>$#</code> y <code>$@</code>. <code>$?</code> guarda el código de salida del último comando.</p></div><ul class="tareas"><li>Ejecutá ./params.sh con los parámetros uno dos tres.</li><li>Buscá «zzz» en /etc/passwd en modo silencioso (-q).</li><li>Mostrá el código de salida del comando anterior.</li><li>Calculá 17 dividido 5 con aritmética de bash.</li><li>Calculá el resto de 17 entre 5.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+<section class="lec" id="lec3"><header><div class="num">LECCIÓN 4</div><h2>Decisiones en una línea</h2></header>
+<div class="exp"><p><code>[ ]</code> evalúa una condición. <code>&amp;&amp;</code> ejecuta lo siguiente si salió bien; <code>||</code>, si salió mal.</p></div><ul class="tareas"><li>Comprobá si /etc es un directorio y, si lo es, mostrá «es carpeta».</li><li>Comprobá si existe /noexiste; si no, mostrá «no está».</li><li>Ejecutá ./usuario.sh root</li><li>Ejecutá ./usuario.sh fantasma y después mirá su código de salida en la misma línea con ;</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+<section class="widget"><h2>Explorable: seguí la ejecución de un script paso a paso</h2>
+<p>Elegí el usuario que recibe <code>admUserInfo.sh</code> y presioná <b>Paso</b>: se ilumina la línea que se ejecuta y cambian las variables.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><select id="fx-u" style="font:16px var(--f-mono);background:#0f1016;color:var(--txt);border:1px solid var(--linea);border-radius:8px;padding:8px"><option value="ana">ana (existe)</option><option value="zorro">zorro (no existe)</option><option value="-list">-list</option><option value="">(vacío)</option></select>
+<button class="btn" id="fx-p">Paso ▶</button><button class="btn sec" id="fx-r">Reiniciar</button></div>
+<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px" id="fx-g"><pre style="padding-top:40px"><code id="fx-c"></code></pre>
+<div><div class="fig" style="margin:0"><b style="color:var(--ac)">Variables</b><div id="fx-v" style="font:14px var(--f-mono);margin-top:8px"></div></div>
+<div class="fig"><b style="color:var(--ac)">Pantalla</b><div id="fx-o" style="font:14px var(--f-mono);white-space:pre-wrap;margin-top:8px"></div></div></div></div>
+<style>#fx-c .ln{display:block;padding:0 6px;border-radius:4px;transition:background .25s}#fx-c .ln.on{background:color-mix(in srgb,var(--ac) 28%,transparent)}
+@media(max-width:700px){#fx-g{grid-template-columns:1fr!important}}</style></section>
+<section class="lec" id="lec4"><header><div class="num">LECCIÓN 5</div><h2>Bucles</h2></header>
+<div class="exp"><p><code>for</code> recorre listas; las llaves <code>{1..5}</code> generan rangos.</p></div><ul class="tareas"><li>Mostrá los números del 1 al 5 con un for en una sola línea.</li><li>Creá las carpetas ana, leo y sofi con un for y mkdir.</li><li>Mostrá el nombre y UID de cada usuario leyendo /etc/passwd con while (IFS=:).</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+
+const L=[{"titulo": "Tu primer script", "tareas": [{"txt": "Mirá el contenido de hola.sh.", "re": "^cat\\s+hola\\.sh$", "out": "#!/bin/bash\necho \"Hola, $USER. Hoy es $(date +%A).\"", "pista": "cat + nombre del archivo", "sol": "cat hola.sh"}, {"txt": "Intentá ejecutarlo con ./hola.sh", "re": "^\\./hola\\.sh$", "out": "bash: ./hola.sh: Permiso denegado", "pista": "./hola.sh", "sol": "./hola.sh", "nota": "Falta el permiso de ejecución."}, {"txt": "Dale permiso de ejecución.", "re": "^chmod\\s+(\\+x|u\\+x|a\\+x|755|744|700)\\s+hola\\.sh$", "out": "", "pista": "chmod +x archivo", "sol": "chmod +x hola.sh"}, {"txt": "Ahora sí, ejecutalo.", "re": "^\\./hola\\.sh$", "out": "Hola, alumno. Hoy es martes.", "pista": "./hola.sh", "sol": "./hola.sh"}]}, {"titulo": "Variables y comillas", "tareas": [{"txt": "Asigná Ana a la variable nombre.", "re": "^nombre=(\\\"Ana\\\"|'Ana'|Ana)$", "out": "", "pista": "nombre=\"Ana\" (sin espacios)", "sol": "nombre=\"Ana\""}, {"txt": "Mostrá «Hola Ana» usando la variable entre comillas dobles.", "re": "^echo\\s+\"Hola \\$\\{?nombre\\}?\"$", "out": "Hola Ana", "pista": "echo \"Hola $nombre\"", "sol": "echo \"Hola $nombre\""}, {"txt": "Ahora lo mismo con comillas simples y mirá qué pasa.", "re": "^echo\\s+'Hola \\$\\{?nombre\\}?'$", "out": "Hola $nombre", "pista": "echo 'Hola $nombre'", "sol": "echo 'Hola $nombre'", "nota": "Las simples no expanden variables."}, {"txt": "Guardá la fecha (formato %F) en la variable hoy.", "re": "^hoy=\\$\\(date \\+%F\\)$", "out": "", "pista": "hoy=$(date +%F)", "sol": "hoy=$(date +%F)"}, {"txt": "Mostrá «Respaldo del » seguido de la variable hoy.", "re": "^echo\\s+\"Respaldo del \\$\\{?hoy\\}?\"$", "out": "Respaldo del 2027-04-20", "pista": "echo \"Respaldo del $hoy\"", "sol": "echo \"Respaldo del $hoy\""}], "extra": {"^nombre\\s+=": "bash: nombre: orden no encontrada"}}, {"titulo": "Parámetros y códigos de salida", "tareas": [{"txt": "Ejecutá ./params.sh con los parámetros uno dos tres.", "re": "^\\./params\\.sh\\s+uno\\s+dos\\s+tres$", "out": "Script: ./params.sh\nRecibí 3 parámetros: uno dos tres\nEl primero es uno", "pista": "./params.sh uno dos tres", "sol": "./params.sh uno dos tres"}, {"txt": "Buscá «zzz» en /etc/passwd en modo silencioso (-q).", "re": "^grep\\s+-q\\s+['\\\"]?zzz['\\\"]?\\s+/etc/passwd$", "out": "", "pista": "grep -q zzz /etc/passwd", "sol": "grep -q zzz /etc/passwd"}, {"txt": "Mostrá el código de salida del comando anterior.", "re": "^echo\\s+\\$\\?$", "out": "1", "pista": "echo $?", "sol": "echo $?", "nota": "1 = no encontró. 0 sería éxito."}, {"txt": "Calculá 17 dividido 5 con aritmética de bash.", "re": "^echo\\s+\\$\\(\\(\\s*17\\s*/\\s*5\\s*\\)\\)$", "out": "3", "pista": "echo $(( 17 / 5 ))", "sol": "echo $((17/5))", "nota": "División entera: se pierde el decimal."}, {"txt": "Calculá el resto de 17 entre 5.", "re": "^echo\\s+\\$\\(\\(\\s*17\\s*%\\s*5\\s*\\)\\)$", "out": "2", "pista": "El operador resto es %", "sol": "echo $((17%5))"}]}, {"titulo": "Decisiones en una línea", "tareas": [{"txt": "Comprobá si /etc es un directorio y, si lo es, mostrá «es carpeta».", "re": "^\\[\\[?\\s+-d\\s+/etc\\s+\\]\\]?\\s*&&\\s*echo\\s+['\\\"]?es carpeta['\\\"]?$", "out": "es carpeta", "pista": "[ -d /etc ] && echo \"es carpeta\"", "sol": "[ -d /etc ] && echo \"es carpeta\""}, {"txt": "Comprobá si existe /noexiste; si no, mostrá «no está».", "re": "^\\[\\[?\\s+-e\\s+/noexiste\\s+\\]\\]?\\s*\\|\\|\\s*echo\\s+['\\\"]?no está['\\\"]?$", "out": "no está", "pista": "[ -e /noexiste ] || echo \"no está\"", "sol": "[ -e /noexiste ] || echo \"no está\""}, {"txt": "Ejecutá ./usuario.sh root", "re": "^\\./usuario\\.sh\\s+root$", "out": "root existe (UID 0)", "pista": "./usuario.sh root", "sol": "./usuario.sh root"}, {"txt": "Ejecutá ./usuario.sh fantasma y después mirá su código de salida en la misma línea con ;", "re": "^\\./usuario\\.sh\\s+fantasma\\s*;\\s*echo\\s+\\$\\?$", "out": "fantasma no existe\n1", "pista": "./usuario.sh fantasma; echo $?", "sol": "./usuario.sh fantasma; echo $?"}]}, {"titulo": "Bucles", "tareas": [{"txt": "Mostrá los números del 1 al 5 con un for en una sola línea.", "re": "^for\\s+(\\w+)\\s+in\\s+\\{1\\.\\.5\\}\\s*;\\s*do\\s+echo\\s+\\\"?\\$\\1\\\"?\\s*;\\s*done$", "out": "1\n2\n3\n4\n5", "pista": "for i in {1..5}; do echo $i; done", "sol": "for i in {1..5}; do echo $i; done"}, {"txt": "Creá las carpetas ana, leo y sofi con un for y mkdir.", "re": "^for\\s+(\\w+)\\s+in\\s+ana\\s+leo\\s+sofi\\s*;\\s*do\\s+mkdir\\s+(-p\\s+)?\\\"?\\$\\1\\\"?\\s*;\\s*done$", "out": "", "pista": "for n in ana leo sofi; do mkdir $n; done", "sol": "for n in ana leo sofi; do mkdir \"$n\"; done"}, {"txt": "Mostrá el nombre y UID de cada usuario leyendo /etc/passwd con while (IFS=:).", "re": "^while\\s+IFS=:\\s+read\\s+(-r\\s+)?\\w+\\s+\\w+\\s+\\w+.*;\\s*do\\s+echo.*;\\s*done\\s*<\\s*/etc/passwd$", "out": "root 0\ndaemon 1\nbin 2\n...\nalumno 1000", "pista": "while IFS=: read -r u x uid resto; do echo \"$u $uid\"; done < /etc/passwd", "sol": "while IFS=: read -r u x uid resto; do echo \"$u $uid\"; done < /etc/passwd"}]}], KEY='aso27-int-'+2;
+let estado={};try{estado=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(estado))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function total(){let t=0,h=0;L.forEach((l,i)=>{t+=l.tareas.length;h+=Math.min(estado[i]||0,l.tareas.length)});
+ document.getElementById('pbar').style.width=(h/t*100)+'%';document.getElementById('ptxt').textContent=h+' / '+t+' comandos';}
+L.forEach((lec,i)=>{
+ const box=document.getElementById('lec'+i), term=box.querySelector('.term'), ul=box.querySelector('.tareas');
+ const ps=`<span class="ps">${esc(lec.ps||'alumno@aso:~$')}</span> `;
+ function linea(html,cl){const d=document.createElement('div');d.className='l '+(cl||'');d.innerHTML=html;term.insertBefore(d,fila);term.scrollTop=1e9;return d}
+ function pintarT(){const k=estado[i]||0;[...ul.children].forEach((li,j)=>{li.className=j<k?'hecho':(j===k?'actual':'')});box.classList.toggle('ok',k>=lec.tareas.length);total()}
+ const fila=document.createElement('div');fila.className='l';fila.innerHTML=ps;const inp=document.createElement('input');
+ inp.setAttribute('aria-label','Escribí un comando');inp.autocomplete='off';inp.spellcheck=false;fila.appendChild(inp);term.appendChild(fila);
+ linea('<span class="msg">'+esc(lec.bienvenida||'Escribí el comando de la tarea marcada con ▸ y presioná Enter. Escribí «pista» si te trabás.')+'</span>');
+ term.addEventListener('click',()=>inp.focus());
+ const hist=[];let hp=0;
+ function escribir(txt,cl){return new Promise(r=>{const d=linea('',cl);let n=0;const paso=Math.max(1,Math.ceil(txt.length/60));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){d.textContent=txt;r();return}
+  const t=setInterval(()=>{n+=paso;d.textContent=txt.slice(0,n);term.scrollTop=1e9;if(n>=txt.length){clearInterval(t);r()}},12)})}
+ async function ejecutar(cmd){
+  linea(ps+esc(cmd));hist.push(cmd);hp=hist.length;const c=cmd.trim();if(!c)return;
+  if(c==='clear'){[...term.querySelectorAll('.l')].forEach(x=>{if(x!==fila)x.remove()});return}
+  const k=estado[i]||0, tarea=lec.tareas[k];
+  if(c==='pista'||c==='help'){linea(tarea?'💡 '+esc(tarea.pista):'Ya completaste esta lección. Probá lo que quieras.','msg');return}
+  if(tarea && new RegExp(tarea.re).test(c)){inp.disabled=true;await escribir(tarea.out||'', 'out');inp.disabled=false;inp.focus();
+    if(tarea.nota) linea('✓ '+esc(tarea.nota),'msg');estado[i]=k+1;guardar();term.classList.remove('flash');void term.offsetWidth;term.classList.add('flash');pintarT();
+    if(estado[i]>=lec.tareas.length) linea('★ ¡Lección completa! Seguí con la siguiente.','msg');return}
+  for(const t of lec.tareas.slice(0,k)) if(new RegExp(t.re).test(c)){await escribir(t.out||'','out');return}
+  const otros=lec.extra||{}; for(const r in otros) if(new RegExp(r).test(c)){await escribir(otros[r],'out');return}
+  linea(tarea?'Ese comando no es el de la tarea actual. Escribí «pista» para una ayuda.':'(simulador) Comando no previsto en esta lección.','err');
+ }
+ inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){const v=inp.value;inp.value='';ejecutar(v)}
+  else if(ev.key==='ArrowUp'){if(hp>0){hp--;inp.value=hist[hp]}ev.preventDefault()}else if(ev.key==='ArrowDown'){if(hp<hist.length-1){hp++;inp.value=hist[hp]}else{hp=hist.length;inp.value=''}ev.preventDefault()}});
+ box.querySelector('[data-a=pista]').onclick=()=>{const t=lec.tareas[estado[i]||0];linea(t?'💡 '+esc(t.pista):'Lección completa.','msg')};
+ box.querySelector('[data-a=sol]').onclick=()=>{const t=lec.tareas[estado[i]||0];if(t){inp.value=t.sol;inp.focus()}};
+ box.querySelector('[data-a=reset]').onclick=()=>{estado[i]=0;guardar();pintarT();linea('Lección reiniciada.','msg')};
+ pintarT();
+});
+{
+const L=['usuario=${1:-$USER}','if [ "$usuario" = "-list" ]; then','    grep \'/bin/bash$\' /etc/passwd | cut -d: -f1','    exit 0','fi','linea=$(grep "^$usuario:" /etc/passwd)','if [ -z "$linea" ]; then','    echo "El usuario $usuario no existe"','    exit 1','fi','echo "$linea" | cut -d: -f1,3,6,7'];
+const c=document.getElementById('fx-c');c.innerHTML=L.map(l=>`<span class="ln">${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join('');
+let seq=[],k=0;
+function plan(u){const V={};const s=[];const us=u||'alumno';
+ s.push([0,{usuario:us},'']);s.push([1,null,'']);
+ if(us==='-list'){s.push([2,null,'root\nana\nalumno']);s.push([3,null,'(fin, código 0)']);return s}
+ s.push([5,{linea:us==='ana'?'ana:x:1000:1000::/home/ana:/bin/bash':(us==='alumno'?'alumno:x:1001:1001::/home/alumno:/bin/bash':'')},'']);s.push([6,null,'']);
+ if(us==='zorro'){s.push([7,null,'El usuario zorro no existe']);s.push([8,null,'(fin, código 1)']);return s}
+ s.push([10,null,us==='ana'?'ana:1000:/home/ana:/bin/bash':'alumno:1001:/home/alumno:/bin/bash']);s.push([10,null,'(fin, código 0)']);return s}
+function reset(){seq=plan(document.getElementById('fx-u').value);k=0;window.fxV={'$1':document.getElementById('fx-u').value||'(vacío)'};document.getElementById('fx-o').textContent='';pintar(-1)}
+function pintar(l){[...c.children].forEach((x,i)=>x.classList.toggle('on',i===l));document.getElementById('fx-v').innerHTML=Object.entries(window.fxV).map(([a,b])=>`${a} = <span style="color:var(--azul)">"${String(b).replace(/</g,'&lt;')}"</span>`).join('<br>')}
+document.getElementById('fx-p').onclick=()=>{if(k>=seq.length)return;const[l,v,o]=seq[k++];if(v)Object.assign(window.fxV,v);if(o)document.getElementById('fx-o').textContent+=o+'\n';pintar(l)};
+document.getElementById('fx-r').onclick=reset;document.getElementById('fx-u').onchange=reset;reset();
+}}</script>
+</body></html>

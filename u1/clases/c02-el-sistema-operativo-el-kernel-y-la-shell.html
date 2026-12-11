@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 02 · El sistema operativo, el kernel y la shell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ==== TOKENS DEL THEME (reemplazar por el bloque elegido en references/themes.md) ==== */
+:root{
+  --bg:#191a23; --sup:#21222e; --linea:#32343f;
+  --txt:#e9e6df; --txt2:#9d9a92;
+  --ac:#ffb545; --ac2:#ff7b54;
+  --f-tit:'Inter',system-ui,sans-serif;
+  --f-txt:'Inter',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+/* ==== FIN TOKENS ==== */
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:var(--f-txt);overflow:hidden}
+#escenario{position:fixed;inset:0;display:grid;place-items:center}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;padding:64px 80px;display:none;flex-direction:column;justify-content:center;gap:24px;background:var(--bg);overflow:hidden}
+.slide.activa{display:flex;animation:entra .28s ease}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+h1{font-family:var(--f-tit);font-size:64px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h2{font-family:var(--f-tit);font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+h3{font-family:var(--f-tit);font-size:28px;font-weight:600;color:var(--ac)}
+p,li{font-size:26px;line-height:1.5;color:var(--txt)}
+.chico{font-size:20px;color:var(--txt2)}
+strong{color:var(--ac)}
+em{color:var(--ac2);font-style:normal;font-weight:600}
+ul,ol{padding-left:1.2em;display:flex;flex-direction:column;gap:14px}
+li::marker{color:var(--ac)}
+
+/* --- portada --- */
+.portada{justify-content:center;gap:20px;background:
+  radial-gradient(900px 500px at 80% -10%, color-mix(in srgb,var(--ac) 16%, transparent), transparent 70%),
+  radial-gradient(700px 400px at 0% 110%, color-mix(in srgb,var(--ac2) 14%, transparent), transparent 70%), var(--bg)}
+.portada .kicker{font-family:var(--f-mono);font-size:20px;color:var(--ac);letter-spacing:.18em;text-transform:uppercase}
+.portada .sub{font-size:28px;color:var(--txt2);max-width:900px}
+.portada .pie{margin-top:28px;font-size:20px;color:var(--txt2);font-family:var(--f-mono)}
+
+/* --- divisoria de sección --- */
+.seccion{justify-content:center;background:var(--sup)}
+.seccion .num{font-family:var(--f-mono);font-size:120px;font-weight:700;color:var(--ac);opacity:.35;line-height:1}
+.seccion h2{font-size:56px}
+
+/* --- dos columnas / comparación --- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.caja{background:var(--sup);border:1px solid var(--linea);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.caja h3{font-size:24px}
+.caja.ok{border-color:color-mix(in srgb,var(--ac) 55%,transparent)}
+.caja.mal{border-color:color-mix(in srgb,var(--ac2) 55%,transparent)}
+.caja.mal h3{color:var(--ac2)}
+
+/* --- código estilo terminal --- */
+pre{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:22px 24px;overflow:hidden;
+  font-family:var(--f-mono);font-size:20px;line-height:1.5;position:relative}
+pre.barra{padding-top:44px}
+pre.barra::before{content:'';position:absolute;top:16px;left:20px;width:10px;height:10px;border-radius:50%;
+  background:var(--ac2);box-shadow:18px 0 0 var(--ac), 36px 0 0 var(--txt2)}
+pre .et{color:var(--ac)}      /* etiquetas / keywords */
+pre .st{color:var(--ac2)}     /* strings */
+pre .co{color:var(--txt2);font-style:italic} /* comentarios */
+pre .nu{color:var(--ac2)}
+code{font-family:var(--f-mono);background:var(--sup);border:1px solid var(--linea);
+  border-radius:6px;padding:1px 7px;font-size:.92em;color:var(--ac)}
+pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit}
+
+/* --- tabla --- */
+table{width:100%;border-collapse:collapse;font-size:22px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--linea)}
+th{font-family:var(--f-tit);color:var(--ac);font-size:20px;text-transform:uppercase;letter-spacing:.06em}
+tbody tr:nth-child(even){background:var(--sup)}
+
+/* --- callouts --- */
+.nota{border-left:4px solid var(--ac);background:var(--sup);padding:20px 24px;border-radius:0 14px 14px 0;font-size:23px}
+.nota.alerta{border-color:var(--ac2)}
+.nota b{color:var(--ac)}
+
+/* --- datos / métricas --- */
+.metricas{display:grid;grid-auto-flow:column;gap:28px}
+.metrica{background:var(--sup);border:1px solid var(--linea);border-radius:16px;padding:24px;text-align:center}
+.metrica .n{font-family:var(--f-tit);font-size:56px;font-weight:800;color:var(--ac);line-height:1}
+.metrica .r{font-size:18px;color:var(--txt2);margin-top:8px}
+.barras{display:flex;flex-direction:column;gap:14px}
+.barra-fila{display:grid;grid-template-columns:220px 1fr 90px;align-items:center;gap:16px;font-size:21px}
+.barra-fila .track{height:22px;background:var(--sup);border-radius:99px;overflow:hidden}
+.barra-fila .fill{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:99px}
+
+/* --- cierre --- */
+.cierre{justify-content:center;text-align:center;align-items:center}
+.cierre h2{font-size:52px}
+
+/* --- fragmentos (aparecen de a uno) --- */
+.paso{opacity:.12;transition:opacity .25s ease, transform .25s ease;transform:translateY(6px)}
+.paso.visible{opacity:1;transform:none}
+
+/* --- cromo de la interfaz --- */
+#barra{position:fixed;left:0;right:0;bottom:0;height:4px;background:var(--linea);z-index:10}
+#progreso{height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .25s}
+#contador{position:fixed;right:18px;bottom:16px;font-family:var(--f-mono);font-size:14px;color:var(--txt2);z-index:11}
+#ayuda{position:fixed;left:18px;bottom:16px;font-family:var(--f-mono);font-size:13px;color:var(--txt2);opacity:.55;z-index:11}
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:var(--sup);
+  border-top:2px solid var(--ac);padding:20px 26px 30px;font-size:16px;line-height:1.6;color:var(--txt);display:none;z-index:12}
+#notas.abierto{display:block}
+.notas-slide{display:none}
+#indice{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 94%,#000);z-index:20;display:none;
+  grid-template-columns:repeat(4,1fr);gap:18px;padding:28px;overflow:auto;align-content:start}
+#indice.abierto{display:grid}
+.mini{position:relative;width:100%;aspect-ratio:16/9;border:2px solid var(--linea);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--bg)}
+.mini:hover,.mini.actual{border-color:var(--ac)}
+.mini .wrap{position:absolute;top:0;left:0;width:1280px;height:720px;transform-origin:top left;pointer-events:none}
+.mini .wrap .slide{display:flex}
+.mini .et-num{position:absolute;right:6px;bottom:4px;font-family:var(--f-mono);font-size:11px;color:var(--txt2);z-index:2}
+
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;height:auto}
+  #escenario{position:static;display:block}
+  #deck{transform:none!important;width:1280px;height:auto}
+  .slide{position:relative;display:flex!important;break-after:page;page-break-after:always;height:720px}
+  .paso{opacity:1!important;transform:none!important}
+  #barra,#contador,#ayuda,#notas,#indice{display:none!important}
+}
+
+.reto{background:radial-gradient(700px 360px at 100% 0%, color-mix(in srgb,var(--ac2) 16%, transparent), transparent 70%),var(--bg)}
+.reto .kicker{font-family:var(--f-mono);font-size:18px;color:var(--ac2);letter-spacing:.18em}
+pre .nu{color:#7cc7ff}
+.agenda{display:grid;grid-template-columns:150px 1fr;gap:10px 24px;font-size:22px}
+.agenda .h{font-family:var(--f-mono);color:var(--ac)}
+.cita{font-size:17px;color:var(--txt2);font-family:var(--f-mono)}
+pre,code{font-variant-ligatures:none}
+</style>
+</head>
+<body>
+<div id="escenario"><div id="deck">
+
+<section class="slide portada">
+  <span class="kicker">CLASE 02 · U1 TERMINAL BASH</span>
+  <h1>El sistema operativo trabaja para vos</h1>
+  <p class="sub">Qué hace el SO, dónde está el kernel y por qué la shell es tu forma de hablarle.</p>
+  <p class="pie">Prof. Andrés del Valle · UTU · 3.º BT TI Bilingüe · 2027</p>
+</section>
+
+<section class="slide">
+  <h2>Así usamos las 3 horas de hoy</h2>
+  <div class="agenda"><div class="h">0:00–0:15</div><div>Caso: el celular que no tiene sistema operativo</div><div class="h">0:15–1:00</div><div>Funciones del SO · kernel · shell</div><div class="h">1:00–1:30</div><div>Primeros comandos</div><div class="h">1:30–1:45</div><div>Recreo</div><div class="h">1:45–2:40</div><div>Juego: ¿quién soy, dónde estoy, qué tengo?</div><div class="h">2:40–3:00</div><div>Bitácora y cierre</div></div>
+</section>
+
+<section class="slide">
+  <h2>Sin sistema operativo, cada programa tendría que manejar el disco</h2>
+  <p>Imaginá que WhatsApp tuviera que saber cómo escribir en la memoria flash de cada modelo de celular. El SO existe para que eso no pase.</p>
+  <div class="notas-slide">Caso movilizador: preguntar «¿qué pasaría si cada aplicación tuviera que hablar directo con el hardware?». Llevar a la idea de abstracción (Tanenbaum y Bos, 2015, cap. 1).</div>
+</section>
+
+<section class="slide">
+  <h2>El SO administra cuatro recursos</h2>
+  <ul>
+    <li class="paso"><strong>Procesos:</strong> quién usa la CPU y cuándo.</li>
+    <li class="paso"><strong>Memoria:</strong> qué parte de la RAM le toca a cada programa.</li>
+    <li class="paso"><strong>Archivos:</strong> cómo se guardan y se encuentran los datos.</li>
+    <li class="paso"><strong>Entrada/salida:</strong> discos, red, teclado, pantalla.</li>
+  </ul>
+  <div class="notas-slide">Silberschatz et al. (2018, cap. 1) definen el SO como administrador de recursos y como máquina extendida. Usar las dos miradas.</div>
+</section>
+
+<section class="slide">
+  <h2>El kernel manda; la shell traduce</h2>
+  <div class="cols">
+    <div class="caja ok"><h3>Kernel</h3><p>Núcleo del SO. Corre con privilegios totales y habla con el hardware.</p></div>
+    <div class="caja ok"><h3>Shell</h3><p>Programa que lee lo que escribís y le pide cosas al kernel. La nuestra es <strong>bash</strong>.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>bash es una shell y también un lenguaje</h2>
+  <p>Se usa en modo interactivo (escribís y responde) y en scripts (un archivo con órdenes). Ese es el corazón de la primera mitad del año.</p>
+  <div class="nota"><strong>GNU Bash</strong> = <em>Bourne Again SHell</em>, el reemplazo libre de la shell de Bourne (sh).</div>
+</section>
+
+<section class="slide">
+  <h2>Tus primeros cinco comandos</h2>
+<pre class="barra"><code>whoami         <span class="co"> # ¿quién soy?</span>
+hostname       <span class="co"> # ¿cómo se llama la máquina?</span>
+date           <span class="co"> # fecha y hora del sistema</span>
+uname -a       <span class="co"> # kernel y arquitectura</span>
+echo <span class="st">"Hola, $USER"</span></code></pre>
+  <p class="chico">Lo que va después de <code>#</code> es un comentario: bash lo ignora.</p>
+</section>
+
+<section class="slide">
+  <h2>Un comando tiene nombre, opciones y argumentos</h2>
+  <p>En <code>ls -l /etc</code>, <code>ls</code> es el comando, <code>-l</code> una opción y <code>/etc</code> el argumento.</p>
+  <div class="nota"><strong>Truco:</strong> las opciones cortas se pueden juntar: <code>ls -la</code> es lo mismo que <code>ls -l -a</code>.</div>
+</section>
+
+<section class="slide">
+  <h2>Cuando no sabés algo, preguntale al sistema</h2>
+  <table>
+    <thead><tr><th>Comando</th><th>Para qué</th></tr></thead>
+    <tbody>
+      <tr><td><code>man ls</code></td><td>Manual completo (salís con <code>q</code>)</td></tr>
+      <tr><td><code>ls --help</code></td><td>Resumen de opciones</td></tr>
+      <tr><td><code>apropos disco</code></td><td>Busca comandos por palabra</td></tr>
+      <tr><td><code>type cd</code></td><td>Dice si es comando interno o programa</td></tr>
+    </tbody>
+  </table>
+  <div class="notas-slide">Mostrar <code>man man</code>. En man, <code>/palabra</code> busca y <code>n</code> va a la siguiente coincidencia.</div>
+</section>
+
+<section class="slide figslide"><h2>Del teclado al disco y de vuelta</h2><style>
+.fig{border:1px solid var(--linea,#32343f);background:var(--sup,#21222e);border-radius:14px;padding:16px 18px;margin:20px 0;color:var(--txt,#e9e6df);font-size:15px;line-height:1.45;text-align:left}
+.fig *{box-sizing:border-box}
+.fig .ft{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ac,#ffb545);margin-bottom:4px}
+.fig .fsub{font-size:13.5px;color:var(--txt2,#a19e96);margin:0 0 12px}
+.fig button,.fig select,.fig input{font:600 13.5px Inter,system-ui,sans-serif;border-radius:8px;border:1px solid var(--linea,#32343f);background:#2a2c3a;color:var(--txt,#e9e6df);padding:6px 11px;cursor:pointer}
+.fig input[type=text]{font-family:'JetBrains Mono',monospace;cursor:text;min-width:220px}
+.fig input[type=range]{padding:0;accent-color:var(--ac,#ffb545)}
+.fig button:hover{border-color:var(--ac,#ffb545)}
+.fig button.pri{background:var(--ac,#ffb545);color:#191a23;border-color:transparent}
+.fig button[aria-pressed=true]{background:color-mix(in srgb,var(--ac,#ffb545) 25%,#2a2c3a);border-color:var(--ac,#ffb545)}
+.fig .barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.fig .panel{background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;font-size:14px;min-height:44px}
+.fig .mono,.fig code{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none}
+.fig pre{margin:0;font:13.5px/1.5 'JetBrains Mono',monospace;background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow:auto;font-variant-ligatures:none}
+.fig pre::before,.fig pre::after{content:none!important;display:none!important}
+.fig table th,.fig table td{text-transform:none;letter-spacing:0}
+.fig .ok{color:#4fd18b}.fig .mal{color:#ff6b7a}.fig .dim{color:var(--txt2,#a19e96)}
+.fig .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.fig .grid2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fig *{transition:none!important;animation:none!important}}
+@media print{.fig .barra,.fig button{display:none!important}.fig{break-inside:avoid}}
+.slide.figslide{padding:34px 56px;justify-content:flex-start;gap:12px}.slide.figslide h2{font-size:34px;margin:0}
+.slide .fig{margin:0;font-size:16px;zoom:1.3;max-height:470px;overflow:auto}
+.slide #fproc,.slide #farbol{zoom:1.05;max-height:500px}
+.slide .fig p,.slide .fig li{font-size:inherit!important;line-height:1.45!important;margin:0 0 6px}.slide .fig p.fsub{font-size:13.5px!important}.slide .fig table{font-size:11px!important;width:100%}.slide .fig th,.slide .fig td{font-size:11px!important;background:none}.slide .fig td{background:#2a2c3a}.slide .fig td.si{background:var(--ac,#ffb545)}.slide .fig .fsub{margin-bottom:6px}.slide .fig pre{font-size:14.5px}
+</style><div class="fig" id="fcapas" role="group" aria-label="Capas del sistema"><div class="ft">Figura interactiva · Capas del sistema</div><p class="fsub">Cada capa solo habla con la de al lado. Animá el recorrido de un comando simple.</p><div class="grid2"><div class="pila">
+<div class="capa c0" data-i="0" tabindex="0"><b>Aplicaciones</b><span>ls · nano · firefox</span></div>
+<div class="capa c1" data-i="1" tabindex="0"><b>Shell (bash)</b><span>interpreta lo que escribís</span></div>
+<div class="capa c2" data-i="2" tabindex="0"><b>Kernel</b><span>procesos · memoria · archivos · E/S · red</span></div>
+<div class="capa c3" data-i="3" tabindex="0"><b>Hardware</b><span>CPU · RAM · disco · placa de red</span></div></div>
+<div><div class="panel" id="fcapas-info">Tocá una capa para ver qué hace.</div>
+<div class="barra"><button class="pri" id="fcapas-go">▶ Ver qué pasa al escribir <code>ls</code></button></div>
+<pre class="log" id="fcapas-log" aria-live="polite"></pre></div></div><style>#fcapas .pila{display:grid;gap:6px}
+#fcapas .capa{border-radius:10px;padding:10px 14px;border:2px solid transparent;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:transform .25s,border-color .25s,box-shadow .25s}
+#fcapas .capa b{font-size:15px}#fcapas .capa span{font-size:12.5px;opacity:.85}
+#fcapas .capa.on{border-color:#fff;transform:scale(1.02);box-shadow:0 0 0 4px rgba(255,181,69,.25)}
+#fcapas .c0{background:#3a2e5c}#fcapas .c1{background:#5a3b2a}#fcapas .c2{background:#2b4a63}#fcapas .c3{background:#2d4f3a}
+#fcapas .log{margin-top:10px;min-height:120px}</style><script>(function(){var R=document.getElementById("fcapas");if(!R||R.dataset.on)return;R.dataset.on=1;(function(R){['click','pointerdown','touchstart','touchend'].forEach(function(t){R.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+R.addEventListener('keydown',function(e){var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||g==='TEXTAREA'||g==='BUTTON')e.stopPropagation()});})(R);
+var LENTO=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(q){return R.querySelector(q)}function $$(q){return Array.prototype.slice.call(R.querySelectorAll(q))}
+function espera(ms){return new Promise(function(r){setTimeout(r,LENTO?0:ms)})}
+var INFO=['<b>Aplicaciones</b>: programas en espacio de usuario. No tocan el hardware: le piden todo al kernel mediante <i>llamadas al sistema</i>.','<b>Shell</b>: un programa más. Lee la línea, expande comodines y variables, busca el comando en el PATH y lo lanza.','<b>Kernel</b>: el núcleo. Reparte la CPU entre procesos, administra la memoria, los sistemas de archivos y los dispositivos.','<b>Hardware</b>: solo el kernel habla directamente con él, a través de los controladores (drivers).'];
+var cs=$$('.capa');function marcar(i){cs.forEach(function(c,j){c.classList.toggle('on',j===i)});$('#fcapas-info').innerHTML=i>=0?INFO[i]:'Tocá una capa para ver qué hace.'}
+cs.forEach(function(c,i){c.onclick=function(){marcar(i)};c.onkeydown=function(e){if(e.key==='Enter')marcar(i)}});
+var PASOS=[[1,'bash   lee «ls» del teclado y busca /usr/bin/ls en el PATH'],[1,'bash   crea un proceso hijo (fork) y carga ls (exec)'],[0,'ls     necesita la lista de archivos: llamada al sistema getdents()'],[2,'kernel revisa permisos y consulta el sistema de archivos'],[3,'disco  entrega los bloques del directorio'],[2,'kernel devuelve los nombres al proceso ls'],[0,'ls     ordena y escribe en stdout: write()'],[2,'kernel manda el texto a la terminal'],[1,'bash   espera que ls termine y vuelve a mostrar el prompt $']];
+var corriendo=false;$('#fcapas-go').onclick=async function(){if(corriendo)return;corriendo=true;var L=$('#fcapas-log');L.textContent='';for(var k=0;k<PASOS.length;k++){marcar(PASOS[k][0]);L.textContent+=(k+1)+'. '+PASOS[k][1]+'\n';await espera(900)}marcar(-1);corriendo=false}
+})();</script></div><div class="notas-slide">Animar el recorrido de ls. Preguntar: ¿en qué capa vive bash?</div></section>
+
+<section class="slide reto">
+  <span class="kicker">MANOS A LA TERMINAL</span>
+  <h2>¿Quién soy, dónde estoy, qué tengo?</h2>
+  <p>En parejas, respondan con un comando cada pregunta y anoten la salida.</p>
+  <ol><li class="paso">¿Con qué usuario estás conectado?</li><li class="paso">¿En qué carpeta estás parado?</li><li class="paso">¿Qué versión del kernel corre?</li><li class="paso">¿Cuánta memoria RAM libre hay? (pista: <code>free -h</code>)</li><li class="paso">¿Cuánto tiempo lleva prendida la máquina?</li></ol>
+  <div class="notas-slide">Respuestas: whoami, pwd, uname -r, free -h, uptime. Es la sección 9.1 de Ortuño (2025).</div>
+</section>
+
+<section class="slide cierre">
+  <h2>La shell es el idioma del servidor</h2>
+  <p>Todo lo que hagamos este año empieza con un comando bien escrito.</p>
+  <p class="chico">Próxima clase: cómo moverse por el árbol de directorios.</p>
+</section>
+
+</div></div>
+
+<div id="indice"></div>
+<div id="notas"></div>
+<div id="barra"><div id="progreso"></div></div>
+<div id="contador"></div>
+<div id="ayuda">← → navegar · ESC índice · N notas · P imprimir</div>
+
+<script>
+(function(){
+  const deck=document.getElementById('deck');
+  const slides=[...deck.querySelectorAll('.slide')];
+  const elProg=document.getElementById('progreso');
+  const elCont=document.getElementById('contador');
+  const elNotas=document.getElementById('notas');
+  const elIndice=document.getElementById('indice');
+  let i=0, f=0, indiceListo=false;
+
+  const pasos=s=>[...s.querySelectorAll('.paso')];
+
+  function escalar(){
+    const k=Math.min(innerWidth/1280, innerHeight/720);
+    deck.style.transform='scale('+k+')';
+  }
+
+  function pintar(){
+    slides.forEach((s,n)=>s.classList.toggle('activa',n===i));
+    const ps=pasos(slides[i]);
+    ps.forEach((p,n)=>p.classList.toggle('visible',n<f));
+    elProg.style.width=((i)/(slides.length-1||1)*100)+'%';
+    elCont.textContent=(i+1)+' / '+slides.length;
+    const nota=slides[i].querySelector('.notas-slide');
+    elNotas.innerHTML=nota?nota.innerHTML:'<span style="opacity:.5">Sin notas para esta diapositiva.</span>';
+    elIndice.querySelectorAll('.mini').forEach((m,n)=>m.classList.toggle('actual',n===i));
+    if(location.hash!=='#/'+(i+1)) history.replaceState(null,'','#/'+(i+1));
+  }
+
+  function ir(n){ i=Math.max(0,Math.min(slides.length-1,n)); f=pasos(slides[i]).length?0:0; pintar(); }
+
+  function avanzar(){
+    const ps=pasos(slides[i]);
+    if(f<ps.length){ f++; pintar(); return; }
+    if(i<slides.length-1){ i++; f=0; pintar(); }
+  }
+  function retroceder(){
+    if(f>0){ f--; pintar(); return; }
+    if(i>0){ i--; f=pasos(slides[i]).length; pintar(); }
+  }
+
+  function armarIndice(){
+    if(indiceListo) return;
+    slides.forEach((s,n)=>{
+      const box=document.createElement('div');
+      box.className='mini'; box.dataset.n=n;
+      const wrap=document.createElement('div'); wrap.className='wrap';
+      const cl=s.cloneNode(true); cl.classList.add('activa');
+      cl.querySelectorAll('.paso').forEach(p=>p.classList.add('visible'));
+      wrap.appendChild(cl); box.appendChild(wrap);
+      const et=document.createElement('span'); et.className='et-num'; et.textContent=n+1;
+      box.appendChild(et);
+      box.addEventListener('click',()=>{ ir(n); elIndice.classList.remove('abierto'); });
+      elIndice.appendChild(box);
+    });
+    addEventListener('resize',ajustarMinis);
+    indiceListo=true;
+  }
+
+  // Hay que escalar DESPUÉS de que el panel sea visible: si está en display:none,
+  // clientWidth vale 0 y las miniaturas quedan en blanco.
+  function ajustarMinis(){
+    elIndice.querySelectorAll('.mini').forEach(m=>{
+      m.querySelector('.wrap').style.transform='scale('+(m.clientWidth/1280)+')';
+    });
+  }
+
+  addEventListener('keydown',e=>{
+    const k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();avanzar()}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();retroceder()}
+    else if(k==='Home'){ir(0)} else if(k==='End'){ir(slides.length-1)}
+    else if(k==='Escape'){armarIndice();elIndice.classList.toggle('abierto');
+      if(elIndice.classList.contains('abierto')) ajustarMinis();
+      pintar()}
+    else if(k==='n'||k==='N'){elNotas.classList.toggle('abierto')}
+    else if(k==='p'||k==='P'){print()}
+    else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  });
+
+  let x0=null;
+  addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  addEventListener('touchend',e=>{
+    if(x0===null)return; const dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>50){ dx<0?avanzar():retroceder(); } x0=null;
+  },{passive:true});
+  document.getElementById('escenario').addEventListener('click',e=>{
+    if(elIndice.classList.contains('abierto'))return;
+    (e.clientX < innerWidth*0.25) ? retroceder() : avanzar();
+  });
+
+  const desdeHash=()=>{
+    const h=parseInt((location.hash.match(/\d+/)||[1])[0],10);
+    return isNaN(h)?0:h-1;
+  };
+  addEventListener('hashchange',()=>{ const n=desdeHash(); if(n!==i) ir(n); });
+
+  addEventListener('resize',escalar);
+  escalar();
+  ir(desdeHash());
+})();
+</script>
+</body>
+</html>

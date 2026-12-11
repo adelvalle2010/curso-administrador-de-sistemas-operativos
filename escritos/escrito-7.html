@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escrito 7 · Virtualización y contenedores</title>
+<meta name="claude:search" content="Prueba escrita mensual número 7 de Administración de Sistemas Operativos sobre Virtualización y contenedores: hoja imprimible con encabezado, ejercicios de terminal y scripting con puntaje, pauta de corrección que se muestra con un botón y tabla de conversión a la escala del 1 al 12.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+
+.escrito{background:#fff;color:#161c2a;border-radius:14px;padding:clamp(18px,4vw,44px);font-family:'Inter',sans-serif;max-width:860px;margin:0 auto}
+.escrito h2{color:#161c2a;margin-top:28px;font-size:20px}.escrito p,.escrito li{color:#161c2a}
+.escrito code{background:#eef1f6;color:#1d4ed8;border-color:#dfe3ec}.escrito pre{background:#f4f6fa;border-color:#dfe3ec}.escrito pre code{color:#161c2a}.escrito pre::before{display:none}.escrito pre{padding-top:16px}
+.escrito pre .et{color:#1d4ed8}.escrito pre .st{color:#0f766e}.escrito pre .co{color:#6b7280}.escrito pre .nu{color:#7c3aed}
+.cab{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;border:1px solid #dfe3ec;border-radius:10px;padding:14px;font-size:14px}
+.cab span{border-bottom:1px dotted #9aa3b5;padding-bottom:2px}
+.pts{float:right;font:600 13px var(--f-mono);color:#0f766e}
+.resp{border:1px dashed #c4cad6;border-radius:8px;min-height:var(--h,80px);margin:8px 0}
+.pauta{display:none;background:#ecfdf5;border-left:4px solid #0f766e;padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0;font-size:14px}
+body.ver-pauta .pauta{display:block}body.ver-pauta .resp{display:none}
+.escrito table th{color:#1d4ed8}.escrito table td,.escrito table th{border-color:#dfe3ec}
+@media print{.escrito{padding:0}.cab{break-inside:avoid}}
+</style></head>
+<body style="--uc:#e9e6df">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span><span>PI · Proyecto integrador</span></nav>
+<header class="hero"><div class="u">Escrito mensual 7 · octubre 2027</div><h1>Escrito 7 · Virtualización y contenedores</h1><p>U6 máquinas virtuales; U7 contenedores, imágenes, volúmenes y redes · 100 puntos · con pauta de corrección para el docente.</p></header>
+<main class="wrap">
+<p class="no-print"><button class="btn sec" onclick="document.body.classList.toggle('ver-pauta')">Mostrar u ocultar la pauta de corrección</button> <button class="btn sec" onclick="try{print()}catch(e){}">Imprimir</button></p>
+<div class="escrito"><div class="cab"><span>Nombre:</span><span>Grupo: 3.º BT TI Bilingüe</span><span>Fecha: ____ / 10 / 2027</span><span>Puntaje: ____ / 100 · Nota: ____</span></div>
+<p style="margin-top:14px"><b>Alcance:</b> U6 máquinas virtuales; U7 contenedores, imágenes, volúmenes y redes. Duración: 60 minutos. Respondé en esta hoja; en los ejercicios de código, escribí exactamente lo que teclearías en la terminal.</p>
+<h2>Ejercicio 1 <span class="pts">15 pts</span></h2><p>Diferenciá hipervisor tipo 1 y tipo 2 con un ejemplo de cada uno.</p><div class="resp" style="--h:90px"></div><div class="pauta"><b>Pauta:</b> Tipo 1 sobre el hardware (ESXi, KVM, Xen, Hyper-V); tipo 2 sobre un SO (VirtualBox, Workstation).</div><h2>Ejercicio 2 <span class="pts">15 pts</span></h2><p>¿Qué modo de red de VirtualBox elegirías en cada caso? a) La VM debe aparecer en la LAN del liceo; b) dos VMs deben verse entre sí y con el anfitrión, sin salir a internet; c) solo necesita salir a internet para actualizar.</p><div class="resp" style="--h:80px"></div><div class="pauta"><b>Pauta:</b> a) puente b) solo anfitrión c) NAT. 5 c/u.</div><h2>Ejercicio 3 <span class="pts">20 pts</span></h2><p>Completá la tabla comparando máquina virtual y contenedor en: kernel, tamaño típico, tiempo de arranque, nivel de aislamiento.</p><div class="resp" style="--h:120px"></div><div class="pauta"><b>Pauta:</b> 4 filas × 5 pts.</div><h2>Ejercicio 4 <span class="pts">25 pts</span></h2><p>Escribí un Dockerfile que parta de <code>nginx:1.27-alpine</code>, copie la carpeta <code>sitio/</code> a <code>/usr/share/nginx/html</code> y exponga el puerto 80. Luego, los comandos para construirla como <code>feria:1.0</code> y ejecutarla en segundo plano publicando el 8080.</p><div class="resp" style="--h:180px"></div><div class="pauta"><b>Pauta:</b> FROM / COPY / EXPOSE (12) · docker build -t feria:1.0 . (6) · docker run -d -p 8080:80 feria:1.0 (7).</div><h2>Ejercicio 5 <span class="pts">25 pts</span></h2><p>Escribí los comandos para que un contenedor <code>db</code> (mariadb:11) guarde sus datos en el volumen <code>datos</code> y esté en la red <code>red_app</code>, con contraseña de root por variable de entorno. Explicá qué pasa con los datos si borrás el contenedor.</p><div class="resp" style="--h:150px"></div><div class="pauta"><b>Pauta:</b> docker network create red_app · docker volume create datos · docker run -d --name db --network red_app -v datos:/var/lib/mysql -e MARIADB_ROOT_PASSWORD=... mariadb:11 · Los datos persisten en el volumen. 5-5-10-5.</div>
+<h2>Conversión orientativa a la escala 1–12</h2><div class="scroll"><table><thead><tr><th>Puntos</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead><tbody><tr><td>mín.</td><td>0</td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>58</td><td>66</td><td>74</td><td>82</td><td>90</td><td>96</td></tr></tbody></table></div></div>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+}</script>
+</body></html>

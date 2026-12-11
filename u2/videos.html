@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videotutoriales · Scripting y estructuras de control</title>
+<meta name="claude:search" content="Videotutoriales en español de la unidad Scripting y estructuras de control del curso de Administración de Sistemas Operativos: videos de YouTube insertados en la página y ordenados por clase, con duración, canal y para qué sirve cada uno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:14px 0 8px}
+.vid{background:var(--sup);border:1px solid var(--linea);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.vid .pant{position:relative;aspect-ratio:16/9;background:#0e0f15 radial-gradient(circle at 50% 50%,#2a2c3a,#0e0f15 70%);border:0;padding:0;width:100%;cursor:pointer;display:block}
+.vid .pant img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .2s}
+.vid .pant:hover img{opacity:1}
+.vid .pant .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:#e62117;display:grid;place-items:center;box-shadow:0 4px 18px #0008}
+.vid .pant .play::after{content:'';border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.vid .pant .dur{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;font:600 12px var(--f-mono);padding:2px 6px;border-radius:5px}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.vid .info b{font-size:15px;line-height:1.35}
+.vid .info .can{font-size:13px;color:var(--txt2)}
+.vid .info p{font-size:14px;margin:4px 0 6px;color:var(--txt)}
+.vid .info a{font-size:13px;margin-top:auto}
+.vclase{font:600 13px var(--f-mono);color:var(--uc,var(--ac));margin:30px 0 0}
+.vclase+h3{margin-top:4px}
+.vaviso{display:none}
+.vaviso.si{display:block}
+</style></head>
+<body style="--uc:#ff9f45">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span><span>U2 · Scripting y estructuras de control</span></nav>
+<header class="hero"><div class="u">U2 · Scripting y estructuras de control · 1.2 Estructuras de control en lenguajes de scripting</div><h1>Videotutoriales · Scripting y estructuras de control</h1><p>Videos cortos para repasar cada clase, sin salir de la página.</p></header>
+<main class="wrap">
+<p>11 videos en español, unos 113 minutos en total, ordenados por clase. Tocá la imagen para reproducir el video en esta misma página. Sirven para repasar en casa, para quien faltó a clase o para ver antes de la práctica. Revisados en diciembre de 2026.</p><div class="callout info vaviso"><b>Los videos necesitan que el curso esté en una dirección web</b>YouTube no reproduce videos insertados en páginas abiertas como archivo (doble clic) ni dentro de la vista previa de claude.ai. Abrí el curso desde su dirección web, o en esta computadora con <code>ver-curso-con-videos.bat</code> (Windows) o <code>bash ver-curso-con-videos.sh</code> (Linux/Mac), que lo abren en <code>http://localhost:8000</code>.</div><p class="vclase" id="c06">Clase 06</p><h2>Mi primer script: variables, comillas y entrada</h2>
+<div class="vids"><article class="vid"><button class="pant" data-id="V5b8df9of98" data-t="Curso de scripting Bash Shell: ¿cómo crear un script bash?" aria-label="Reproducir: Curso de scripting Bash Shell: ¿cómo crear un script bash?"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/V5b8df9of98/hqdefault.jpg"><span class="play"></span><span class="dur">10:08</span></button><div class="info"><b>Curso de scripting Bash Shell: ¿cómo crear un script bash?</b><span class="can">dfbastidas · 10:08</span><p>Shebang, permisos de ejecución y primer script.</p></div></article><article class="vid"><button class="pant" data-id="X5gnJvcqDLA" data-t="Linux para todos: comillas en Bash" aria-label="Reproducir: Linux para todos: comillas en Bash"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/X5gnJvcqDLA/hqdefault.jpg"><span class="play"></span><span class="dur">1:41</span></button><div class="info"><b>Linux para todos: comillas en Bash</b><span class="can">Arturo Baldo CCESTE · 1:41</span><p>Diferencia entre comillas simples y dobles, en menos de 2 minutos.</p></div></article><article class="vid"><button class="pant" data-id="_FnghoK1KwM" data-t="¿Qué es el comando read? ¿Cómo funciona en shell script?" aria-label="Reproducir: ¿Qué es el comando read? ¿Cómo funciona en shell script?"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/_FnghoK1KwM/hqdefault.jpg"><span class="play"></span><span class="dur">13:14</span></button><div class="info"><b>¿Qué es el comando read? ¿Cómo funciona en shell script?</b><span class="can">Ingenioteka · 13:14</span><p>Pedir datos por teclado y guardarlos en variables.</p></div></article></div>
+<p class="vclase" id="c07">Clase 07</p><h2>Parámetros, aritmética y códigos de salida</h2>
+<div class="vids"><article class="vid"><button class="pant" data-id="9wV5ZDYTIsk" data-t="Curso de scripting Bash Shell: parámetros" aria-label="Reproducir: Curso de scripting Bash Shell: parámetros"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/9wV5ZDYTIsk/hqdefault.jpg"><span class="play"></span><span class="dur">12:58</span></button><div class="info"><b>Curso de scripting Bash Shell: parámetros</b><span class="can">dfbastidas · 12:58</span><p>$1, $2, $#, $@ y cómo pasarle datos a un script.</p></div></article></div>
+<p class="vclase" id="c08">Clase 08</p><h2>Decidir: if, elif, else y operadores</h2>
+<div class="vids"><article class="vid"><button class="pant" data-id="e4CTQ1nf9zU" data-t="Curso de Bash scripting: sentencias if, elif, else en Bash" aria-label="Reproducir: Curso de Bash scripting: sentencias if, elif, else en Bash"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/e4CTQ1nf9zU/hqdefault.jpg"><span class="play"></span><span class="dur">7:47</span></button><div class="info"><b>Curso de Bash scripting: sentencias if, elif, else en Bash</b><span class="can">El Rincón del Hacker · 7:47</span><p>Estructura if / elif / else / fi con ejemplos.</p></div></article></div>
+<p class="vclase" id="c09">Clase 09</p><h2>Menús con case</h2>
+<div class="vids"><article class="vid"><button class="pant" data-id="yREp-PFxizE" data-t="Curso de scripting Bash Shell: case" aria-label="Reproducir: Curso de scripting Bash Shell: case"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/yREp-PFxizE/hqdefault.jpg"><span class="play"></span><span class="dur">8:27</span></button><div class="info"><b>Curso de scripting Bash Shell: case</b><span class="can">dfbastidas · 8:27</span><p>La estructura case … esac y sus patrones.</p></div></article><article class="vid"><button class="pant" data-id="2ps9NKILy_I" data-t="Menú de opciones en Bash: estructuras while y case" aria-label="Reproducir: Menú de opciones en Bash: estructuras while y case"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/2ps9NKILy_I/hqdefault.jpg"><span class="play"></span><span class="dur">15:27</span></button><div class="info"><b>Menú de opciones en Bash: estructuras while y case</b><span class="can">ProfeSantiago · 15:27</span><p>Armar un menú interactivo que se repite hasta salir.</p></div></article></div>
+<p class="vclase" id="c10">Clase 10</p><h2>Repetir: for, while y until</h2>
+<div class="vids"><article class="vid"><button class="pant" data-id="KFohVp-NmoI" data-t="Curso Bash para principiantes #7: bucles en Bash (for, while, until)" aria-label="Reproducir: Curso Bash para principiantes #7: bucles en Bash (for, while, until)"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/KFohVp-NmoI/hqdefault.jpg"><span class="play"></span><span class="dur">19:39</span></button><div class="info"><b>Curso Bash para principiantes #7: bucles en Bash (for, while, until)</b><span class="can">P1r4t3h00k · 19:39</span><p>Los tres bucles de bash con ejemplos.</p></div></article></div>
+<p class="vclase" id="c11">Clase 11</p><h2>Funciones, arreglos y depuración</h2>
+<div class="vids"><article class="vid"><button class="pant" data-id="PchJAvjGJyo" data-t="Aprende funciones en Bash scripting: definición, parámetros y alcance de variables" aria-label="Reproducir: Aprende funciones en Bash scripting: definición, parámetros y alcance de variables"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/PchJAvjGJyo/hqdefault.jpg"><span class="play"></span><span class="dur">12:50</span></button><div class="info"><b>Aprende funciones en Bash scripting: definición, parámetros y alcance de variables</b><span class="can">P1r4t3h00k · 12:50</span><p>Funciones, parámetros y variables locales.</p></div></article><article class="vid"><button class="pant" data-id="edXhBJNR0Ss" data-t="Bash: arrays indexados y asociativos" aria-label="Reproducir: Bash: arrays indexados y asociativos"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/edXhBJNR0Ss/hqdefault.jpg"><span class="play"></span><span class="dur">3:13</span></button><div class="info"><b>Bash: arrays indexados y asociativos</b><span class="can">Sec2john · 3:13</span><p>Los dos tipos de arreglos de bash en 3 minutos.</p></div></article><article class="vid"><button class="pant" data-id="A6lMVkaVv3Q" data-t="Bash scripting desde cero: variables, if, for, funciones y set -euo pipefail" aria-label="Reproducir: Bash scripting desde cero: variables, if, for, funciones y set -euo pipefail"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/A6lMVkaVv3Q/hqdefault.jpg"><span class="play"></span><span class="dur">8:03</span></button><div class="info"><b>Bash scripting desde cero: variables, if, for, funciones y set -euo pipefail</b><span class="can">Cultura DevOps · 8:03</span><p>Repaso de toda la unidad y scripts más seguros con set -euo pipefail.</p></div></article></div>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+
+(()=>{const SITIO='https://adelvalle2010.github.io/curso-administrador-de-sistemas-operativos/';const loc=location.protocol==='file:';const bloq=/claude\.ai$|claudeusercontent\.com$|claude\.site$|claudemcpcontent\.com$/.test(location.hostname);
+const sinWeb=(loc&&!SITIO)||bloq;
+document.querySelectorAll('.vaviso').forEach(a=>{if(sinWeb)a.classList.add('si')});
+document.querySelectorAll('.vid .pant').forEach(b=>{b.addEventListener('click',()=>{const id=b.dataset.id;
+const f=document.createElement('iframe');f.title=b.dataset.t;
+f.src=(loc&&SITIO)?SITIO.replace(/\/?$/,'/')+'videos/reproductor.html?v='+encodeURIComponent(id):'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&hl=es';
+f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+b.replaceWith(f)})});
+document.querySelectorAll('.vid img').forEach(i=>{i.addEventListener('error',()=>i.remove())})})();
+}</script>
+</body></html>

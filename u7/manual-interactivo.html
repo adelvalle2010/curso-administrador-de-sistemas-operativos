@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual interactivo · Contenedores</title>
+<meta name="claude:search" content="Manual interactivo de Contenedores con terminal de Linux simulada: el estudiante lee una explicación breve, escribe el comando en la terminal y recibe la salida animada, con pistas, soluciones y barra de avance. Incluye explorables animados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--linea);display:flex;gap:14px;align-items:center;font:13px var(--f-mono);color:var(--txt2)}
+.prog .bar{flex:1;height:8px;background:var(--sup);border-radius:99px;overflow:hidden}.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .4s}
+.lec{border:1px solid var(--linea);border-radius:16px;margin:28px 0;overflow:hidden;background:var(--sup)}
+.lec>header{padding:18px 22px 6px}.lec h2{margin:0 0 4px;font-size:22px}
+.lec .num{font:700 12px var(--f-mono);color:var(--uc);letter-spacing:.1em}
+.lec .exp{padding:0 22px 8px}
+.term{background:#0f1016;border-top:1px solid var(--linea);font:14.5px/1.55 var(--f-mono);padding:14px 18px 16px;min-height:150px;max-height:360px;overflow:auto;cursor:text}
+.term .l{white-space:pre-wrap;word-break:break-word}.term .ps{color:var(--ok)}.term .ps b{color:var(--azul);font-weight:400}
+.term .out{color:#cfccc4}.term .err{color:var(--mal)}.term .msg{color:var(--ac)}
+.term input{background:transparent;border:0;outline:0;color:var(--txt);font:inherit;width:60%;caret-color:var(--ac)}
+.tareas{list-style:none;padding:0 22px 6px;margin:6px 0}.tareas li{display:flex;gap:10px;align-items:baseline;font-size:15px;color:var(--txt2)}
+.tareas li::before{content:'○';color:var(--txt2);font-family:var(--f-mono)}.tareas li.hecho{color:var(--txt)}.tareas li.hecho::before{content:'✓';color:var(--ok)}
+.tareas li.actual{color:var(--txt)}.tareas li.actual::before{content:'▸';color:var(--ac)}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;padding:10px 22px 16px}
+.acciones button{font:600 13px var(--f-txt);background:transparent;color:var(--txt2);border:1px solid var(--linea);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:36px}
+.acciones button:hover{color:var(--ac);border-color:var(--ac)}
+.lec.ok{border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
+.flash{animation:flash .6s}@keyframes flash{0%{background:color-mix(in srgb,var(--ok) 25%,#0f1016)}100%{background:#0f1016}}
+.widget{border:1px dashed var(--linea);border-radius:16px;padding:20px;margin:28px 0;background:color-mix(in srgb,var(--sup) 60%,transparent)}
+.widget h2{margin-top:0;font-size:22px}
+</style></head>
+<body style="--uc:#4d9bff">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span><span>U7 · Contenedores</span></nav>
+<header class="hero"><div class="u">U7 · Contenedores · 2.2 Gestión y administración de contenedores</div><h1>Manual interactivo · Contenedores</h1><p>Leé, escribí el comando en la terminal simulada y mirá qué pasa. Tu avance se guarda en este navegador.</p></header>
+<main class="wrap">
+<p>Animación del ciclo de vida de un contenedor y tres lecciones con terminal simulada: primeros contenedores, imágenes propias, volúmenes y redes.</p>
+<div class="prog"><span>Tu avance</span><div class="bar"><i id="pbar"></i></div><span id="ptxt"></span></div>
+<section class="lec" id="lec0"><header><div class="num">LECCIÓN 1</div><h2>Primeros contenedores</h2></header>
+<div class="exp"><p>Docker ya está instalado y tu usuario está en el grupo docker.</p></div><ul class="tareas"><li>Ejecutá el contenedor de prueba hello-world.</li><li>Levantá nginx:1.27-alpine en segundo plano, puerto 8080→80, con nombre web.</li><li>Listá los contenedores en ejecución.</li><li>Probalo con curl en el puerto 8080.</li><li>Entrá a una shell dentro de web.</li><li>Detené y borrá web en una sola línea.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+<section class="widget"><h2>Animación: ciclo de vida de un contenedor</h2>
+<p>Escribí o elegí comandos de Docker y mirá cómo cambia el estado del contenedor <code>web</code>.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap" id="cv-b"></div>
+<div id="cv" style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0"></div>
+<pre><code id="cv-o">$ </code></pre>
+<style>.cv-e{flex:1;min-width:110px;text-align:center;padding:14px 8px;border-radius:12px;border:1px solid var(--linea);background:#0f1016;font:600 14px var(--f-mono);color:var(--txt2);transition:all .35s}
+.cv-e.on{background:#4d9bff;color:#0f1016;border-color:#4d9bff;transform:scale(1.06);box-shadow:0 6px 24px rgba(77,155,255,.35)}</style></section>
+<section class="lec" id="lec1"><header><div class="num">LECCIÓN 2</div><h2>Tu propia imagen</h2></header>
+<div class="exp"><p>En la carpeta actual hay un Dockerfile y una carpeta sitio/.</p></div><ul class="tareas"><li>Construí la imagen equipo1/sitio:1.0 desde la carpeta actual.</li><li>Mirá las capas de la imagen.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+<section class="lec" id="lec2"><header><div class="num">LECCIÓN 3</div><h2>Volúmenes y redes</h2></header>
+<div class="exp"><p>Base de datos persistente en una red propia.</p></div><ul class="tareas"><li>Creá la red red_app.</li><li>Creá el volumen datos_db.</li><li>Levantá mariadb:11 como db, en red_app, con el volumen en /var/lib/mysql y MARIADB_ROOT_PASSWORD=secreto.</li><li>Listá los volúmenes.</li><li>Mirá qué contenedores están conectados a red_app.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+
+const L=[{"titulo": "Primeros contenedores", "tareas": [{"txt": "Ejecutá el contenedor de prueba hello-world.", "re": "^docker\\s+run\\s+hello-world$", "out": "Unable to find image 'hello-world:latest' locally\nlatest: Pulling from library/hello-world\nStatus: Downloaded newer image for hello-world:latest\n\nHello from Docker!\nThis message shows that your installation appears to be working correctly.", "pista": "docker run hello-world", "sol": "docker run hello-world"}, {"txt": "Levantá nginx:1.27-alpine en segundo plano, puerto 8080→80, con nombre web.", "re": "^docker\\s+run\\s+(?=.*\\s-d\\b)(?=.*\\s-p\\s+8080:80\\b)(?=.*\\s--name\\s+web\\b).*\\snginx:1\\.27-alpine$", "out": "Unable to find image 'nginx:1.27-alpine' locally\n1.27-alpine: Pulling from library/nginx\nStatus: Downloaded newer image for nginx:1.27-alpine\n7c1d2e9f0a4b5c6d", "pista": "docker run -d -p 8080:80 --name web nginx:1.27-alpine", "sol": "docker run -d -p 8080:80 --name web nginx:1.27-alpine"}, {"txt": "Listá los contenedores en ejecución.", "re": "^docker\\s+(ps|container\\s+ls)$", "out": "CONTAINER ID   IMAGE               STATUS         PORTS                  NAMES\n7c1d2e9f0a4b   nginx:1.27-alpine   Up 5 seconds   0.0.0.0:8080->80/tcp   web", "pista": "docker ps", "sol": "docker ps"}, {"txt": "Probalo con curl en el puerto 8080.", "re": "^curl\\s+(-s\\s+)?(http://)?localhost:8080/?$", "out": "<!DOCTYPE html>\n<html>\n<head>\n<title>Welcome to nginx!<\/title>\n...", "pista": "curl localhost:8080", "sol": "curl localhost:8080"}, {"txt": "Entrá a una shell dentro de web.", "re": "^docker\\s+exec\\s+-it\\s+web\\s+(sh|/bin/sh|ash)$", "out": "/ # (simulado: estás adentro del contenedor; salís con exit)", "pista": "docker exec -it nombre sh", "sol": "docker exec -it web sh"}, {"txt": "Detené y borrá web en una sola línea.", "re": "^docker\\s+stop\\s+web\\s*&&\\s*docker\\s+rm\\s+web$|^docker\\s+rm\\s+-f\\s+web$", "out": "web\nweb", "pista": "docker stop web && docker rm web", "sol": "docker stop web && docker rm web"}]}, {"titulo": "Tu propia imagen", "tareas": [{"txt": "Construí la imagen equipo1/sitio:1.0 desde la carpeta actual.", "re": "^docker\\s+build\\s+-t\\s+equipo1/sitio:1\\.0\\s+\\.$", "out": "[+] Building 3.1s (8/8) FINISHED\n => [1/2] FROM docker.io/library/nginx:1.27-alpine\n => [2/2] COPY sitio/ .\n => naming to docker.io/equipo1/sitio:1.0", "pista": "docker build -t nombre:etiqueta .", "sol": "docker build -t equipo1/sitio:1.0 ."}, {"txt": "Mirá las capas de la imagen.", "re": "^docker\\s+(image\\s+)?history\\s+equipo1/sitio:1\\.0$", "out": "IMAGE          CREATED          CREATED BY                         SIZE\na1b2c3d4e5f6   10 seconds ago   CMD [\"nginx\" \"-g\" \"daemon off;\"]   0B\n<missing>      10 seconds ago   COPY sitio/ . # buildkit           24kB\n<missing>      2 weeks ago      ...nginx base...                  48MB", "pista": "docker history imagen", "sol": "docker history equipo1/sitio:1.0"}]}, {"titulo": "Volúmenes y redes", "tareas": [{"txt": "Creá la red red_app.", "re": "^docker\\s+network\\s+create\\s+red_app$", "out": "3e5a7c9d1f2b...", "pista": "docker network create nombre", "sol": "docker network create red_app"}, {"txt": "Creá el volumen datos_db.", "re": "^docker\\s+volume\\s+create\\s+datos_db$", "out": "datos_db", "pista": "docker volume create nombre", "sol": "docker volume create datos_db"}, {"txt": "Levantá mariadb:11 como db, en red_app, con el volumen en /var/lib/mysql y MARIADB_ROOT_PASSWORD=secreto.", "re": "^docker\\s+run\\s+(?=.*\\s-d\\b)(?=.*--name\\s+db\\b)(?=.*--network\\s+red_app\\b)(?=.*-v\\s+datos_db:/var/lib/mysql\\b)(?=.*-e\\s+MARIADB_ROOT_PASSWORD=secreto\\b).*\\smariadb:11$", "out": "9a8b7c6d5e4f", "pista": "docker run -d --name db --network red_app -v datos_db:/var/lib/mysql -e MARIADB_ROOT_PASSWORD=secreto mariadb:11", "sol": "docker run -d --name db --network red_app -v datos_db:/var/lib/mysql -e MARIADB_ROOT_PASSWORD=secreto mariadb:11"}, {"txt": "Listá los volúmenes.", "re": "^docker\\s+volume\\s+ls$", "out": "DRIVER    VOLUME NAME\nlocal     datos_db", "pista": "docker volume ls", "sol": "docker volume ls"}, {"txt": "Mirá qué contenedores están conectados a red_app.", "re": "^docker\\s+network\\s+inspect\\s+red_app$", "out": "[{ \"Name\": \"red_app\", \"Driver\": \"bridge\",\n   \"Containers\": { \"9a8b...\": { \"Name\": \"db\", \"IPv4Address\": \"172.19.0.2/16\" } } }]", "pista": "docker network inspect red_app", "sol": "docker network inspect red_app"}]}], KEY='aso27-int-'+7;
+let estado={};try{estado=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(estado))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function total(){let t=0,h=0;L.forEach((l,i)=>{t+=l.tareas.length;h+=Math.min(estado[i]||0,l.tareas.length)});
+ document.getElementById('pbar').style.width=(h/t*100)+'%';document.getElementById('ptxt').textContent=h+' / '+t+' comandos';}
+L.forEach((lec,i)=>{
+ const box=document.getElementById('lec'+i), term=box.querySelector('.term'), ul=box.querySelector('.tareas');
+ const ps=`<span class="ps">${esc(lec.ps||'alumno@aso:~$')}</span> `;
+ function linea(html,cl){const d=document.createElement('div');d.className='l '+(cl||'');d.innerHTML=html;term.insertBefore(d,fila);term.scrollTop=1e9;return d}
+ function pintarT(){const k=estado[i]||0;[...ul.children].forEach((li,j)=>{li.className=j<k?'hecho':(j===k?'actual':'')});box.classList.toggle('ok',k>=lec.tareas.length);total()}
+ const fila=document.createElement('div');fila.className='l';fila.innerHTML=ps;const inp=document.createElement('input');
+ inp.setAttribute('aria-label','Escribí un comando');inp.autocomplete='off';inp.spellcheck=false;fila.appendChild(inp);term.appendChild(fila);
+ linea('<span class="msg">'+esc(lec.bienvenida||'Escribí el comando de la tarea marcada con ▸ y presioná Enter. Escribí «pista» si te trabás.')+'</span>');
+ term.addEventListener('click',()=>inp.focus());
+ const hist=[];let hp=0;
+ function escribir(txt,cl){return new Promise(r=>{const d=linea('',cl);let n=0;const paso=Math.max(1,Math.ceil(txt.length/60));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){d.textContent=txt;r();return}
+  const t=setInterval(()=>{n+=paso;d.textContent=txt.slice(0,n);term.scrollTop=1e9;if(n>=txt.length){clearInterval(t);r()}},12)})}
+ async function ejecutar(cmd){
+  linea(ps+esc(cmd));hist.push(cmd);hp=hist.length;const c=cmd.trim();if(!c)return;
+  if(c==='clear'){[...term.querySelectorAll('.l')].forEach(x=>{if(x!==fila)x.remove()});return}
+  const k=estado[i]||0, tarea=lec.tareas[k];
+  if(c==='pista'||c==='help'){linea(tarea?'💡 '+esc(tarea.pista):'Ya completaste esta lección. Probá lo que quieras.','msg');return}
+  if(tarea && new RegExp(tarea.re).test(c)){inp.disabled=true;await escribir(tarea.out||'', 'out');inp.disabled=false;inp.focus();
+    if(tarea.nota) linea('✓ '+esc(tarea.nota),'msg');estado[i]=k+1;guardar();term.classList.remove('flash');void term.offsetWidth;term.classList.add('flash');pintarT();
+    if(estado[i]>=lec.tareas.length) linea('★ ¡Lección completa! Seguí con la siguiente.','msg');return}
+  for(const t of lec.tareas.slice(0,k)) if(new RegExp(t.re).test(c)){await escribir(t.out||'','out');return}
+  const otros=lec.extra||{}; for(const r in otros) if(new RegExp(r).test(c)){await escribir(otros[r],'out');return}
+  linea(tarea?'Ese comando no es el de la tarea actual. Escribí «pista» para una ayuda.':'(simulador) Comando no previsto en esta lección.','err');
+ }
+ inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){const v=inp.value;inp.value='';ejecutar(v)}
+  else if(ev.key==='ArrowUp'){if(hp>0){hp--;inp.value=hist[hp]}ev.preventDefault()}else if(ev.key==='ArrowDown'){if(hp<hist.length-1){hp++;inp.value=hist[hp]}else{hp=hist.length;inp.value=''}ev.preventDefault()}});
+ box.querySelector('[data-a=pista]').onclick=()=>{const t=lec.tareas[estado[i]||0];linea(t?'💡 '+esc(t.pista):'Lección completa.','msg')};
+ box.querySelector('[data-a=sol]').onclick=()=>{const t=lec.tareas[estado[i]||0];if(t){inp.value=t.sol;inp.focus()}};
+ box.querySelector('[data-a=reset]').onclick=()=>{estado[i]=0;guardar();pintarT();linea('Lección reiniciada.','msg')};
+ pintarT();
+});
+{
+const E=['(no existe)','created','running','paused','exited'];let st='(no existe)';
+const C=[['docker create --name web nginx','(no existe)','created','4f2a9c1e7b...'],['docker start web','created|exited','running','web'],['docker run -d --name web nginx','(no existe)','running','4f2a9c1e7b...'],['docker pause web','running','paused','web'],['docker unpause web','paused','running','web'],['docker stop web','running','exited','web'],['docker rm web','created|exited','(no existe)','web']];
+const v=document.getElementById('cv'),o=document.getElementById('cv-o');
+function pintar(){v.innerHTML=E.map(e=>`<div class="cv-e ${e===st?'on':''}">${e}</div>`).join('')}
+C.forEach(([c,de,a,out])=>{const b=document.createElement('button');b.className='btn sec';b.style.fontFamily='var(--f-mono)';b.style.fontSize='13px';b.textContent=c;
+ b.onclick=()=>{if(!de.split('|').includes(st)){o.textContent+=c+'\nError response from daemon: no se puede desde el estado «'+st+'»\n$ ';return}st=a;o.textContent+=c+'\n'+out+'\n$ ';pintar()};document.getElementById('cv-b').appendChild(b)});pintar();
+}}</script>
+</body></html>

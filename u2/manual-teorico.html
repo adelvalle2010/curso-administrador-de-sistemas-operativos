@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual teórico · Scripting y estructuras de control</title>
+<meta name="claude:search" content="Manual teórico de la unidad Scripting y estructuras de control del curso de Administración de Sistemas Operativos (bachillerato tecnológico, Linux). Texto de estudio con ejemplos de terminal, recuadros de advertencia y citas bibliográficas en formato APA. Se puede imprimir o guardar como PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+</style></head>
+<body style="--uc:#ff9f45">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span><span>U2 · Scripting y estructuras de control</span></nav>
+<header class="hero"><div class="u">U2 · Scripting y estructuras de control · 1.2 Estructuras de control en lenguajes de scripting</div><h1>Manual teórico · Scripting y estructuras de control</h1><p>Texto de estudio con ejemplos y referencias bibliográficas. Leelo con una terminal abierta al lado.</p></header>
+<main class="wrap">
+<p>Unidad correspondiente al contenido <strong>1.2 Estructuras de control en lenguajes de scripting</strong>. Los ejercicios centrales siguen la secuencia admUserInfo / admGroupInfo de educatica! (2021), que se recomienda como fuente de práctica adicional.</p>
+<p class="no-print"><button class="btn sec" onclick="try{print()}catch(e){}">Imprimir o guardar como PDF</button></p>
+<ul class="toc"><li><a href="#que-es">1. Qué es un script y cómo se ejecuta</a></li><li><a href="#variables">2. Variables, comillas y entrada de datos</a></li><li><a href="#parametros">3. Parámetros, aritmética y códigos de salida</a></li><li><a href="#if">4. Decisiones: test, if y case</a></li><li><a href="#bucles">5. Bucles: for, while y until</a></li><li><a href="#funciones">6. Funciones, arreglos y buenas prácticas</a></li><li><a href="#videotutoriales">7. Videotutoriales de la unidad</a></li><li><a href="#referencias">Referencias</a></li></ul>
+<h2 id="que-es">1. Qué es un script y cómo se ejecuta</h2>
+<p>Un <em>shell script</em> es un archivo de texto con órdenes que la shell ejecuta de arriba hacia abajo, como si las escribieras una por una. Todo lo que se puede hacer en modo interactivo se puede poner en un script. <span class="cita">(Ortuño, 2025, sec. 9.12)</span></p>
+<p>La primera línea, el <strong>shebang</strong> (<code>#!</code>), indica con qué intérprete se ejecuta el archivo. Para nosotros siempre será <code>#!/bin/bash</code>.</p>
+<pre><code>nano hola.sh         <span class="co"> # 1. escribirlo</span>
+chmod +x hola.sh     <span class="co"> # 2. darle permiso de ejecución</span>
+./hola.sh            <span class="co"> # 3. ejecutarlo (ruta relativa)</span>
+bash hola.sh         <span class="co"> # alternativa: sin permiso de ejecución</span></code></pre>
+<div class="callout info"><b>Por qué ./</b>Bash busca los programas en las carpetas del <code>PATH</code>, y el directorio actual no está ahí por seguridad. Por eso hay que indicar la ruta <code>./</code>. Si guardás tus scripts en <code>~/bin</code> y la agregás al PATH, los podés ejecutar por nombre.</div>
+<h2 id="variables">2. Variables, comillas y entrada de datos</h2>
+<p>Una variable se asigna con <code>nombre=valor</code>, <strong>sin espacios</strong> alrededor del igual, y se usa con <code>$nombre</code> o <code>${nombre}</code>. Bash no tiene tipos: todo es texto, salvo dentro de una expresión aritmética. <span class="cita">(Free Software Foundation, 2022, sec. 3.4)</span></p>
+<div class="scroll"><table><thead><tr><th>Forma</th><th>Qué hace</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>"..."</code></td><td>Expande variables y comandos</td><td><code>"Hola $USER"</code> → Hola ana</td></tr><tr><td><code>'...'</code></td><td>Todo literal</td><td><code>'Hola $USER'</code> → Hola $USER</td></tr><tr><td><code>\</code></td><td>Escapa un carácter</td><td><code>"Costó \$100"</code></td></tr><tr><td><code>$( )</code></td><td>Sustituye por la salida del comando</td><td><code>hoy=$(date +%F)</code></td></tr><tr><td><code>${var:-def}</code></td><td>Valor por defecto si está vacía</td><td><code>${1:-$USER}</code></td></tr></tbody></table></div>
+<div class="callout alerta"><b>Regla de oro</b>Poné siempre comillas dobles alrededor de las variables: <code>"$archivo"</code>. Si el valor tiene espacios y no tiene comillas, bash lo parte en varias palabras.</div>
+<pre><code>#!/bin/bash
+<span class="co"># tarjeta.sh: resumen del sistema (solución de la clase 06)</span>
+read -p <span class="st">"Responsable: "</span> resp
+libre=$(df -h / | awk <span class="st">'NR==2 {print $4}'</span>)
+mem=$(free -h | awk <span class="st">'/^Mem/ {print $7}'</span>)
+echo <span class="st">"+---------------------------------------+"</span>
+printf <span class="st">"| %-18s %-18s |\n"</span> <span class="st">"Usuario:"</span> <span class="st">"$USER"</span> <span class="st">"Equipo:"</span> <span class="st">"$(hostname)"</span>
+printf <span class="st">"| %-18s %-18s |\n"</span> <span class="st">"Fecha:"</span> <span class="st">"$(date '+%d/%m/%Y %H:%M')"</span>
+printf <span class="st">"| %-18s %-18s |\n"</span> <span class="st">"Disco libre (/):"</span> <span class="st">"$libre"</span> <span class="st">"Memoria libre:"</span> <span class="st">"$mem"</span>
+printf <span class="st">"| %-18s %-18s |\n"</span> <span class="st">"Conectados:"</span> <span class="st">"$(who | wc -l)"</span> <span class="st">"Responsable:"</span> <span class="st">"$resp"</span>
+echo <span class="st">"+---------------------------------------+"</span></code></pre>
+<h2 id="parametros">3. Parámetros, aritmética y códigos de salida</h2>
+<div class="scroll"><table><thead><tr><th>Variable</th><th>Significado</th></tr></thead><tbody><tr><td><code>$0</code></td><td>Nombre del script</td></tr><tr><td><code>$1</code>…<code>$9</code>, <code>${10}</code></td><td>Parámetros posicionales</td></tr><tr><td><code>$#</code></td><td>Cantidad de parámetros</td></tr><tr><td><code>$@</code></td><td>Todos los parámetros, cada uno por separado (usar <code>"$@"</code>)</td></tr><tr><td><code>$?</code></td><td>Código de salida del último comando</td></tr><tr><td><code>$$</code></td><td>PID de la shell actual</td></tr></tbody></table></div>
+<p>La aritmética entera se hace con <code>$(( expresión ))</code> o <code>(( ))</code>. Soporta <code>+ - <em> / %</code>, potencia <code></em>*</code> y comparaciones. Para decimales se usa <code>bc</code>. <span class="cita">(Free Software Foundation, 2022, sec. 6.5)</span></p>
+<p>Todo comando termina devolviendo un <strong>código de salida</strong>: 0 significa éxito y cualquier valor entre 1 y 255, error. Los scripts deben respetar esa convención con <code>exit</code>, porque así otros scripts y el sistema saben si funcionaron. <span class="cita">(Free Software Foundation, 2022, sec. 3.7.5)</span></p>
+<pre><code>#!/bin/bash
+<span class="co"># calc.sh n1 op n2</span>
+<span class="et">if</span> [ <span class="nu">$#</span> -ne 3 ]; <span class="et">then</span>
+    echo <span class="st">"Uso: $0 n1 [+|-|x|/] n2"</span> &gt;&amp;2
+    <span class="et">exit</span> 1
+<span class="et">fi</span>
+<span class="et">case</span> <span class="st">"$2"</span> <span class="et">in</span>
+    +) echo $(( <span class="nu">$1</span> + <span class="nu">$3</span> )) ;;
+    -) echo $(( <span class="nu">$1</span> - <span class="nu">$3</span> )) ;;
+    x) echo $(( <span class="nu">$1</span> * <span class="nu">$3</span> )) ;;
+    /) <span class="et">if</span> [ <span class="st">"$3"</span> -eq 0 ]; <span class="et">then</span> echo <span class="st">"División entre 0"</span> &gt;&amp;2; <span class="et">exit</span> 2; <span class="et">fi</span>
+       echo $(( <span class="nu">$1</span> / <span class="nu">$3</span> )) ;;
+    *) echo <span class="st">"Operador inválido"</span> &gt;&amp;2; <span class="et">exit</span> 1 ;;
+<span class="et">esac</span></code></pre>
+<h2 id="if">4. Decisiones: test, if y case</h2>
+<p><code>if</code> ejecuta un comando y, si su código de salida es 0, entra en la rama <code>then</code>. La condición suele ser <code>test</code>, <code>[ ]</code> o <code>[[ ]]</code>, pero puede ser <strong>cualquier comando</strong>, por ejemplo <code>grep -q</code>. <span class="cita">(Free Software Foundation, 2022, sec. 3.2.5.2)</span></p>
+<style>
+.fig{border:1px solid var(--linea,#32343f);background:var(--sup,#21222e);border-radius:14px;padding:16px 18px;margin:20px 0;color:var(--txt,#e9e6df);font-size:15px;line-height:1.45;text-align:left}
+.fig *{box-sizing:border-box}
+.fig .ft{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ac,#ffb545);margin-bottom:4px}
+.fig .fsub{font-size:13.5px;color:var(--txt2,#a19e96);margin:0 0 12px}
+.fig button,.fig select,.fig input{font:600 13.5px Inter,system-ui,sans-serif;border-radius:8px;border:1px solid var(--linea,#32343f);background:#2a2c3a;color:var(--txt,#e9e6df);padding:6px 11px;cursor:pointer}
+.fig input[type=text]{font-family:'JetBrains Mono',monospace;cursor:text;min-width:220px}
+.fig input[type=range]{padding:0;accent-color:var(--ac,#ffb545)}
+.fig button:hover{border-color:var(--ac,#ffb545)}
+.fig button.pri{background:var(--ac,#ffb545);color:#191a23;border-color:transparent}
+.fig button[aria-pressed=true]{background:color-mix(in srgb,var(--ac,#ffb545) 25%,#2a2c3a);border-color:var(--ac,#ffb545)}
+.fig .barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.fig .panel{background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;font-size:14px;min-height:44px}
+.fig .mono,.fig code{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none}
+.fig pre{margin:0;font:13.5px/1.5 'JetBrains Mono',monospace;background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow:auto;font-variant-ligatures:none}
+.fig pre::before,.fig pre::after{content:none!important;display:none!important}
+.fig table th,.fig table td{text-transform:none;letter-spacing:0}
+.fig .ok{color:#4fd18b}.fig .mal{color:#ff6b7a}.fig .dim{color:var(--txt2,#a19e96)}
+.fig .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.fig .grid2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fig *{transition:none!important;animation:none!important}}
+@media print{.fig .barra,.fig button{display:none!important}.fig{break-inside:avoid}}
+.slide.figslide{padding:34px 56px;justify-content:flex-start;gap:12px}.slide.figslide h2{font-size:34px;margin:0}
+.slide .fig{margin:0;font-size:16px;zoom:1.3;max-height:470px;overflow:auto}
+.slide #fproc,.slide #farbol{zoom:1.05;max-height:500px}
+.slide .fig p,.slide .fig li{font-size:inherit!important;line-height:1.45!important;margin:0 0 6px}.slide .fig p.fsub{font-size:13.5px!important}.slide .fig table{font-size:11px!important;width:100%}.slide .fig th,.slide .fig td{font-size:11px!important;background:none}.slide .fig td{background:#2a2c3a}.slide .fig td.si{background:var(--ac,#ffb545)}.slide .fig .fsub{margin-bottom:6px}.slide .fig pre{font-size:14.5px}
+</style><div class="fig" id="fif" role="group" aria-label="Cómo decide un if"><div class="ft">Figura interactiva · Cómo decide un if</div><p class="fsub">La shell evalúa las condiciones de arriba hacia abajo y entra en la primera verdadera.</p><div class="grid2"><pre id="fif-code"></pre><div>
+<label class="barra">nota = <input type="range" min="1" max="12" value="7" id="fif-n"> <b class="mono" id="fif-v">7</b></label>
+<div class="barra"><button class="pri" id="fif-go">▶ Ejecutar</button></div>
+<div class="panel" id="fif-out" aria-live="polite">Mové la nota y ejecutá.</div></div></div><style>#fif pre span{display:block;padding:0 6px;border-radius:5px;transition:background .25s}
+#fif pre span.ev{background:rgba(124,199,255,.18)}#fif pre span.si{background:rgba(79,209,139,.25)}#fif pre span.no{background:rgba(255,107,122,.18)}
+#fif .res{font:700 22px 'JetBrains Mono',monospace}</style><script>(function(){var R=document.getElementById("fif");if(!R||R.dataset.on)return;R.dataset.on=1;(function(R){['click','pointerdown','touchstart','touchend'].forEach(function(t){R.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+R.addEventListener('keydown',function(e){var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||g==='TEXTAREA'||g==='BUTTON')e.stopPropagation()});})(R);
+var LENTO=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(q){return R.querySelector(q)}function $$(q){return Array.prototype.slice.call(R.querySelectorAll(q))}
+function espera(ms){return new Promise(function(r){setTimeout(r,LENTO?0:ms)})}
+var L=['nota=$1','if [ "$nota" -ge 10 ]; then','  echo "Excelente"','elif [ "$nota" -ge 6 ]; then','  echo "Aprobado"','else','  echo "A recuperación"','fi'];
+$('#fif-code').innerHTML=L.map(function(l){return '<span>'+esc(l)+'</span>'}).join('');var sp=$$('#fif-code span');
+$('#fif-n').oninput=function(){$('#fif-v').textContent=this.value};
+function lim(){sp.forEach(function(s){s.className=''})}
+var c=false;$('#fif-go').onclick=async function(){if(c)return;c=true;lim();var n=+$('#fif-n').value,o=$('#fif-out');o.innerHTML='';
+sp[0].className='si';o.innerHTML='nota vale <b>'+n+'</b>';await espera(700);
+sp[1].className='ev';await espera(700);if(n>=10){sp[1].className='si';o.innerHTML+='<br>[ '+n+' -ge 10 ] → <span class="ok">verdadero (código 0)</span>';await espera(600);sp[2].className='si';await espera(500);o.innerHTML+='<div class="res">Excelente</div>'}
+else{sp[1].className='no';o.innerHTML+='<br>[ '+n+' -ge 10 ] → <span class="mal">falso (código 1)</span>';await espera(700);sp[3].className='ev';await espera(700);
+if(n>=6){sp[3].className='si';o.innerHTML+='<br>[ '+n+' -ge 6 ] → <span class="ok">verdadero</span>';await espera(600);sp[4].className='si';await espera(500);o.innerHTML+='<div class="res">Aprobado</div>'}
+else{sp[3].className='no';o.innerHTML+='<br>[ '+n+' -ge 6 ] → <span class="mal">falso</span>';await espera(600);sp[5].className='si';sp[6].className='si';await espera(500);o.innerHTML+='<div class="res">A recuperación</div>'}}
+await espera(400);sp[7].className='ev';c=false}
+})();</script></div>
+<div class="scroll"><table><thead><tr><th>Números</th><th>Cadenas</th><th>Archivos</th></tr></thead><tbody><tr><td><code>-eq</code> igual</td><td><code>=</code> o <code>==</code> igual</td><td><code>-e</code> existe</td></tr><tr><td><code>-ne</code> distinto</td><td><code>!=</code> distinto</td><td><code>-f</code> archivo regular</td></tr><tr><td><code>-lt</code> menor</td><td><code>-z</code> vacía</td><td><code>-d</code> directorio</td></tr><tr><td><code>-le</code> menor o igual</td><td><code>-n</code> no vacía</td><td><code>-r -w -x</code> permisos</td></tr><tr><td><code>-gt</code> mayor</td><td><code>&lt;</code> <code>&gt;</code> orden (en <code>[[ ]]</code>)</td><td><code>-s</code> no vacío</td></tr><tr><td><code>-ge</code> mayor o igual</td><td><code>== patrón*</code> (en <code>[[ ]]</code>)</td><td><code>-nt</code> más nuevo que</td></tr></tbody></table></div>
+<h3>admUserInfo.sh (educatica!, versiones 01 y 02)</h3>
+<p>El sitio educatica! propone una secuencia de ejercicios que construyen un script de información de usuarios en versiones sucesivas. Las versiones 01 y 02 usan <code>if</code>, <code>grep</code> y <code>cut</code> sobre <code>/etc/passwd</code>. <span class="cita">(educatica!, 2021)</span></p>
+<pre><code>#!/bin/bash
+<span class="co"># admUserInfo.sh v02 · basado en educatica! (2021)</span>
+usuario=<span class="nu">${1</span>:-<span class="nu">$USER}</span>             <span class="co"> # si no hay parámetro, el actual</span>
+<span class="et">if</span> [ <span class="st">"$usuario"</span> = <span class="st">"-list"</span> ]; <span class="et">then</span>
+    grep <span class="st">'/bin/bash$'</span> /etc/passwd | cut -d: -f1
+    <span class="et">exit</span> 0
+<span class="et">fi</span>
+linea=$(grep <span class="st">"^$usuario:"</span> /etc/passwd)
+<span class="et">if</span> [ -z <span class="st">"$linea"</span> ]; <span class="et">then</span>
+    echo <span class="st">"El usuario $usuario no existe"</span> &gt;&amp;2
+    <span class="et">exit</span> 1
+<span class="et">fi</span>
+echo <span class="st">"$linea"</span> | awk -F: <span class="st">'{print "Nombre: "$1"\nUID: "$3"\nGID: "$4"\nHome: "$6"\nShell: "$7}'</span></code></pre>
+<h3>case</h3>
+<p><code>case</code> compara una palabra contra varios patrones (con comodines) y ejecuta la primera rama que coincide. Cada rama termina con <code>;;</code> y <code>*)</code> funciona como «en cualquier otro caso». Es ideal para menús y para procesar opciones.</p>
+<h2 id="bucles">5. Bucles: for, while y until</h2>
+<p><code>for</code> recorre una lista de palabras; <code>while</code> repite mientras un comando devuelva 0; <code>until</code> repite mientras devuelva distinto de 0. <code>break</code> sale del bucle y <code>continue</code> pasa a la vuelta siguiente. <span class="cita">(Free Software Foundation, 2022, sec. 3.2.5.1)</span></p>
+<div class="fig" id="ffor" role="group" aria-label="Un for, vuelta por vuelta"><div class="ft">Figura interactiva · Un for, vuelta por vuelta</div><p class="fsub">En cada vuelta la variable toma el siguiente valor de la lista y se ejecuta el cuerpo del bucle.</p><pre>for f in *.txt; do
+  echo "$f tiene $(wc -l &lt; "$f") líneas"
+done</pre>
+<p class="dim" style="margin:10px 0 2px">La shell expande <code>*.txt</code> a esta lista:</p><div class="items" id="ffor-i"></div>
+<div class="barra"><button id="ffor-paso">Siguiente vuelta ▸</button><button class="pri" id="ffor-todo">▶ Todas</button><button id="ffor-rst">↺</button><span>f = <span class="var" id="ffor-v">—</span></span></div>
+<pre id="ffor-out" aria-live="polite"></pre><style>#ffor .items{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#ffor .it{font:13.5px 'JetBrains Mono',monospace;padding:5px 9px;border-radius:7px;background:#2a2c3a;border:1px solid var(--linea,#32343f);transition:all .3s}
+#ffor .it.act{background:var(--ac,#ffb545);color:#191a23;transform:translateY(-3px)}#ffor .it.hecho{opacity:.45}
+#ffor .var{font:700 18px 'JetBrains Mono',monospace}</style><script>(function(){var R=document.getElementById("ffor");if(!R||R.dataset.on)return;R.dataset.on=1;(function(R){['click','pointerdown','touchstart','touchend'].forEach(function(t){R.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+R.addEventListener('keydown',function(e){var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||g==='TEXTAREA'||g==='BUTTON')e.stopPropagation()});})(R);
+var LENTO=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(q){return R.querySelector(q)}function $$(q){return Array.prototype.slice.call(R.querySelectorAll(q))}
+function espera(ms){return new Promise(function(r){setTimeout(r,LENTO?0:ms)})}
+var F=[['apuntes.txt',42],['bash.txt',17],['notas.txt',8],['tareas.txt',3]];var i=-1;
+$('#ffor-i').innerHTML=F.map(function(f){return '<span class="it">'+f[0]+'</span>'}).join('');var its=$$('#ffor-i .it');
+function paso(){if(i>=F.length-1){$('#ffor-out').textContent+='— no quedan elementos: el for termina —\n';i++;$('#ffor-v').textContent='—';its.forEach(function(x){x.classList.remove('act')});return false}
+i++;its.forEach(function(x,j){x.classList.toggle('act',j===i);x.classList.toggle('hecho',j<i)});$('#ffor-v').textContent=F[i][0];$('#ffor-out').textContent+='vuelta '+(i+1)+': '+F[i][0]+' tiene '+F[i][1]+' líneas\n';return true}
+function rst(){i=-1;$('#ffor-out').textContent='';$('#ffor-v').textContent='—';its.forEach(function(x){x.className='it'})}
+$('#ffor-paso').onclick=function(){if(i>=F.length)rst();paso()};$('#ffor-rst').onclick=rst;
+var c=false;$('#ffor-todo').onclick=async function(){if(c)return;c=true;rst();while(paso())await espera(900);c=false}
+})();</script></div>
+<pre><code><span class="et">for</span> u <span class="et">in</span> ana leo sofi; <span class="et">do</span> sudo mkdir -p <span class="st">"/srv/tp/$u"</span>; <span class="et">done</span>
+<span class="et">for</span> i <span class="et">in</span> {1..10}; <span class="et">do</span> echo <span class="st">"$i"</span>; <span class="et">done</span>
+<span class="et">for</span> (( i=0; i&lt;5; i++ )); <span class="et">do</span> echo <span class="st">"$i"</span>; <span class="et">done</span>
+<span class="et">while</span> read -r linea; <span class="et">do</span> echo <span class="st">"&gt; $linea"</span>; <span class="et">done</span> &lt; archivo.txt
+<span class="et">until</span> systemctl is-active --quiet nginx; <span class="et">do</span> sleep 2; <span class="et">done</span></code></pre>
+<h3>admGroupInfo.sh (educatica!, versiones 01 a 04)</h3>
+<p>La segunda serie de educatica! recorre <code>/etc/group</code> y muestra cada grupo con sus miembros, primero los vacíos y después los que tienen miembros, ordenados alfabéticamente. <span class="cita">(educatica!, 2021)</span></p>
+<pre><code>#!/bin/bash
+<span class="co"># admGroupInfo.sh v04</span>
+vacios=<span class="st">""</span>
+conmiembros=<span class="st">""</span>
+<span class="et">while</span> IFS=: read -r grupo _ gid miembros; <span class="et">do</span>
+    <span class="et">if</span> [ -z <span class="st">"$miembros"</span> ]; <span class="et">then</span>
+        vacios+=<span class="st">"$grupo (Sin miembros)"</span>$<span class="st">'\n'</span>
+    <span class="et">else</span>
+        conmiembros+=<span class="st">"$grupo ($miembros)"</span>$<span class="st">'\n'</span>
+    <span class="et">fi</span>
+<span class="et">done</span> &lt; /etc/group
+echo <span class="st">"== Grupos sin miembros =="</span>
+printf <span class="st">"%s"</span> <span class="st">"$vacios"</span> | sort
+echo <span class="st">"== Grupos con miembros =="</span>
+printf <span class="st">"%s"</span> <span class="st">"$conmiembros"</span> | sort</code></pre>
+<h2 id="funciones">6. Funciones, arreglos y buenas prácticas</h2>
+<p>Una función agrupa órdenes bajo un nombre. Recibe parámetros igual que un script (<code>$1</code>, <code>$#</code>…), puede declarar variables con <code>local</code> y termina con <code>return N</code>. Para «devolver» texto, la función lo imprime y quien la llama lo captura con <code>$( )</code>. <span class="cita">(Free Software Foundation, 2022, sec. 3.3)</span></p>
+<pre><code>#!/bin/bash
+<span class="co"># admUserInfo.sh v04 (educatica!): funciones + repetición</span>
+mostrar_lista() { grep <span class="st">'/bin/bash$'</span> /etc/passwd | cut -d: -f1; }
+mostrar_info() {
+    <span class="et">local</span> linea
+    linea=$(grep <span class="st">"^$1:"</span> /etc/passwd) || { echo <span class="st">"El usuario $1 no existe"</span>; <span class="et">return</span> 1; }
+    IFS=: read -r n _ uid gid _ home sh &lt;&lt;&lt; <span class="st">"$linea"</span>
+    printf <span class="st">"Nombre: %s\nUID: %s\nGID: %s\nHome: %s\nShell: %s\n"</span> <span class="st">"$n"</span> <span class="st">"$uid"</span> <span class="st">"$gid"</span> <span class="st">"$home"</span> <span class="st">"$sh"</span>
+}
+<span class="et">while</span> read -rp <span class="st">"Usuario (-list, vacío para salir): "</span> u &amp;&amp; [ -n <span class="st">"$u"</span> ]; <span class="et">do</span>
+    <span class="et">if</span> [ <span class="st">"$u"</span> = <span class="st">"-list"</span> ]; <span class="et">then</span> mostrar_lista; <span class="et">else</span> mostrar_info <span class="st">"$u"</span>; <span class="et">fi</span>
+<span class="et">done</span></code></pre>
+<p>Bash 4 agrega arreglos asociativos con <code>declare -A</code>. Los indexados se crean con paréntesis y se recorren con <code>"${arr[@]}"</code>. <span class="cita">(Free Software Foundation, 2022, sec. 6.7)</span></p>
+<h3>Depurar</h3>
+<ul><li><code>bash -x script.sh</code> muestra cada línea antes de ejecutarla, con los valores ya sustituidos.</li><li><code>set -e</code> corta el script ante el primer error; <code>set -u</code> falla si se usa una variable sin definir; <code>set -o pipefail</code> hace que una tubería falle si falla cualquier etapa.</li><li><strong>ShellCheck</strong> (<code>sudo apt install shellcheck</code>) analiza el script y explica cada problema con un código SCxxxx.</li></ul>
+<div class="callout ok"><b>Lista de control de un buen script</b>Shebang · comentario con propósito y uso · validación de parámetros · variables entre comillas · mensajes de error a stderr (<code>&gt;&amp;2</code>) · <code>exit</code> con código distinto de 0 si falla · ShellCheck sin avisos.</div>
+<h2 id="videotutoriales">7. Videotutoriales de la unidad</h2>
+<style>
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:14px 0 8px}
+.vid{background:var(--sup);border:1px solid var(--linea);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.vid .pant{position:relative;aspect-ratio:16/9;background:#0e0f15 radial-gradient(circle at 50% 50%,#2a2c3a,#0e0f15 70%);border:0;padding:0;width:100%;cursor:pointer;display:block}
+.vid .pant img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .2s}
+.vid .pant:hover img{opacity:1}
+.vid .pant .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:#e62117;display:grid;place-items:center;box-shadow:0 4px 18px #0008}
+.vid .pant .play::after{content:'';border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.vid .pant .dur{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;font:600 12px var(--f-mono);padding:2px 6px;border-radius:5px}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.vid .info b{font-size:15px;line-height:1.35}
+.vid .info .can{font-size:13px;color:var(--txt2)}
+.vid .info p{font-size:14px;margin:4px 0 6px;color:var(--txt)}
+.vid .info a{font-size:13px;margin-top:auto}
+.vclase{font:600 13px var(--f-mono);color:var(--uc,var(--ac));margin:30px 0 0}
+.vclase+h3{margin-top:4px}
+.vaviso{display:none}
+.vaviso.si{display:block}
+</style><p>Videos cortos en español para repasar cada clase de la unidad. Tocá la imagen y el video se reproduce acá mismo. Están todos juntos en <a href="videos.html">la página de videotutoriales de la unidad</a>. Revisados en diciembre de 2026; si alguno deja de estar disponible, avisá al profesor.</p><div class="callout info vaviso"><b>Los videos necesitan que el curso esté en una dirección web</b>YouTube no reproduce videos insertados en páginas abiertas como archivo (doble clic) ni dentro de la vista previa de claude.ai. Abrí el curso desde su dirección web, o en esta computadora con <code>ver-curso-con-videos.bat</code> (Windows) o <code>bash ver-curso-con-videos.sh</code> (Linux/Mac), que lo abren en <code>http://localhost:8000</code>.</div><p class="vclase" id="c06">Clase 06</p><h3>Mi primer script: variables, comillas y entrada</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="V5b8df9of98" data-t="Curso de scripting Bash Shell: ¿cómo crear un script bash?" aria-label="Reproducir: Curso de scripting Bash Shell: ¿cómo crear un script bash?"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/V5b8df9of98/hqdefault.jpg"><span class="play"></span><span class="dur">10:08</span></button><div class="info"><b>Curso de scripting Bash Shell: ¿cómo crear un script bash?</b><span class="can">dfbastidas · 10:08</span><p>Shebang, permisos de ejecución y primer script.</p></div></article><article class="vid"><button class="pant" data-id="X5gnJvcqDLA" data-t="Linux para todos: comillas en Bash" aria-label="Reproducir: Linux para todos: comillas en Bash"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/X5gnJvcqDLA/hqdefault.jpg"><span class="play"></span><span class="dur">1:41</span></button><div class="info"><b>Linux para todos: comillas en Bash</b><span class="can">Arturo Baldo CCESTE · 1:41</span><p>Diferencia entre comillas simples y dobles, en menos de 2 minutos.</p></div></article><article class="vid"><button class="pant" data-id="_FnghoK1KwM" data-t="¿Qué es el comando read? ¿Cómo funciona en shell script?" aria-label="Reproducir: ¿Qué es el comando read? ¿Cómo funciona en shell script?"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/_FnghoK1KwM/hqdefault.jpg"><span class="play"></span><span class="dur">13:14</span></button><div class="info"><b>¿Qué es el comando read? ¿Cómo funciona en shell script?</b><span class="can">Ingenioteka · 13:14</span><p>Pedir datos por teclado y guardarlos en variables.</p></div></article></div>
+<p class="vclase" id="c07">Clase 07</p><h3>Parámetros, aritmética y códigos de salida</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="9wV5ZDYTIsk" data-t="Curso de scripting Bash Shell: parámetros" aria-label="Reproducir: Curso de scripting Bash Shell: parámetros"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/9wV5ZDYTIsk/hqdefault.jpg"><span class="play"></span><span class="dur">12:58</span></button><div class="info"><b>Curso de scripting Bash Shell: parámetros</b><span class="can">dfbastidas · 12:58</span><p>$1, $2, $#, $@ y cómo pasarle datos a un script.</p></div></article></div>
+<p class="vclase" id="c08">Clase 08</p><h3>Decidir: if, elif, else y operadores</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="e4CTQ1nf9zU" data-t="Curso de Bash scripting: sentencias if, elif, else en Bash" aria-label="Reproducir: Curso de Bash scripting: sentencias if, elif, else en Bash"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/e4CTQ1nf9zU/hqdefault.jpg"><span class="play"></span><span class="dur">7:47</span></button><div class="info"><b>Curso de Bash scripting: sentencias if, elif, else en Bash</b><span class="can">El Rincón del Hacker · 7:47</span><p>Estructura if / elif / else / fi con ejemplos.</p></div></article></div>
+<p class="vclase" id="c09">Clase 09</p><h3>Menús con case</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="yREp-PFxizE" data-t="Curso de scripting Bash Shell: case" aria-label="Reproducir: Curso de scripting Bash Shell: case"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/yREp-PFxizE/hqdefault.jpg"><span class="play"></span><span class="dur">8:27</span></button><div class="info"><b>Curso de scripting Bash Shell: case</b><span class="can">dfbastidas · 8:27</span><p>La estructura case … esac y sus patrones.</p></div></article><article class="vid"><button class="pant" data-id="2ps9NKILy_I" data-t="Menú de opciones en Bash: estructuras while y case" aria-label="Reproducir: Menú de opciones en Bash: estructuras while y case"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/2ps9NKILy_I/hqdefault.jpg"><span class="play"></span><span class="dur">15:27</span></button><div class="info"><b>Menú de opciones en Bash: estructuras while y case</b><span class="can">ProfeSantiago · 15:27</span><p>Armar un menú interactivo que se repite hasta salir.</p></div></article></div>
+<p class="vclase" id="c10">Clase 10</p><h3>Repetir: for, while y until</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="KFohVp-NmoI" data-t="Curso Bash para principiantes #7: bucles en Bash (for, while, until)" aria-label="Reproducir: Curso Bash para principiantes #7: bucles en Bash (for, while, until)"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/KFohVp-NmoI/hqdefault.jpg"><span class="play"></span><span class="dur">19:39</span></button><div class="info"><b>Curso Bash para principiantes #7: bucles en Bash (for, while, until)</b><span class="can">P1r4t3h00k · 19:39</span><p>Los tres bucles de bash con ejemplos.</p></div></article></div>
+<p class="vclase" id="c11">Clase 11</p><h3>Funciones, arreglos y depuración</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="PchJAvjGJyo" data-t="Aprende funciones en Bash scripting: definición, parámetros y alcance de variables" aria-label="Reproducir: Aprende funciones en Bash scripting: definición, parámetros y alcance de variables"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/PchJAvjGJyo/hqdefault.jpg"><span class="play"></span><span class="dur">12:50</span></button><div class="info"><b>Aprende funciones en Bash scripting: definición, parámetros y alcance de variables</b><span class="can">P1r4t3h00k · 12:50</span><p>Funciones, parámetros y variables locales.</p></div></article><article class="vid"><button class="pant" data-id="edXhBJNR0Ss" data-t="Bash: arrays indexados y asociativos" aria-label="Reproducir: Bash: arrays indexados y asociativos"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/edXhBJNR0Ss/hqdefault.jpg"><span class="play"></span><span class="dur">3:13</span></button><div class="info"><b>Bash: arrays indexados y asociativos</b><span class="can">Sec2john · 3:13</span><p>Los dos tipos de arreglos de bash en 3 minutos.</p></div></article><article class="vid"><button class="pant" data-id="A6lMVkaVv3Q" data-t="Bash scripting desde cero: variables, if, for, funciones y set -euo pipefail" aria-label="Reproducir: Bash scripting desde cero: variables, if, for, funciones y set -euo pipefail"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/A6lMVkaVv3Q/hqdefault.jpg"><span class="play"></span><span class="dur">8:03</span></button><div class="info"><b>Bash scripting desde cero: variables, if, for, funciones y set -euo pipefail</b><span class="can">Cultura DevOps · 8:03</span><p>Repaso de toda la unidad y scripts más seguros con set -euo pipefail.</p></div></article></div><script>
+(()=>{const SITIO='https://adelvalle2010.github.io/curso-administrador-de-sistemas-operativos/';const loc=location.protocol==='file:';const bloq=/claude\.ai$|claudeusercontent\.com$|claude\.site$|claudemcpcontent\.com$/.test(location.hostname);
+const sinWeb=(loc&&!SITIO)||bloq;
+document.querySelectorAll('.vaviso').forEach(a=>{if(sinWeb)a.classList.add('si')});
+document.querySelectorAll('.vid .pant').forEach(b=>{b.addEventListener('click',()=>{const id=b.dataset.id;
+const f=document.createElement('iframe');f.title=b.dataset.t;
+f.src=(loc&&SITIO)?SITIO.replace(/\/?$/,'/')+'videos/reproductor.html?v='+encodeURIComponent(id):'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&hl=es';
+f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+b.replaceWith(f)})});
+document.querySelectorAll('.vid img').forEach(i=>{i.addEventListener('error',()=>i.remove())})})();
+</script>
+<h2 id="referencias">Referencias</h2><ul class="refs"><li>Free Software Foundation (2022). <i>GNU Bash Reference Manual</i> (v. 5.2). https://www.gnu.org/software/bash/manual/</li><li>Ortuño Pérez, M. A. (2025). <i>Laboratorio de Administración y Gestión de Redes y Sistemas</i>. Universidad Rey Juan Carlos, GSyC. Licencia CC BY-SA 4.0.</li><li>Rosen, K. H., Host, D. A., Klee, R. y Rosinski, R. R. (2006). <i>UNIX: The Complete Reference</i> (2.ª ed.). McGraw Hill.</li><li>Santos González, M. (2004). <i>Curso de Linux</i>. CAP de Torrejón de Ardoz.</li><li>educatica! (2021, 4 de marzo). <i>Bash Shell Scripts – Ejercicios 2</i>. https://www.educatica.es/informatica/bash-shell-scripts-ejercicios-2/</li></ul>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+}</script>
+</body></html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación diagnóstica</title>
+<meta name="claude:search" content="Autoevaluación autocorregible de 12 preguntas sobre Puesta en marcha (Linux, administración de sistemas). Preguntas de opción múltiple, verdadero o falso y de escribir el comando, en orden aleatorio, con explicación inmediata y nota orientativa del 1 al 12.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+
+.quiz{max-width:760px;margin:0 auto}
+.qhead{display:flex;justify-content:space-between;font:13px var(--f-mono);color:var(--txt2);margin:10px 0}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}.dots i{width:22px;height:6px;border-radius:9px;background:var(--linea)}
+.dots i.ok{background:var(--ok)}.dots i.mal{background:var(--mal)}.dots i.act{background:var(--ac)}
+.card{background:var(--sup);border:1px solid var(--linea);border-radius:18px;padding:clamp(18px,3vw,30px);animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card h2{margin:0 0 16px;font-size:clamp(19px,2.2vw,23px);line-height:1.35}
+.op{display:block;width:100%;text-align:left;font:16px var(--f-txt);color:var(--txt);background:var(--bg);border:1px solid var(--linea);border-radius:12px;padding:14px 16px;margin:8px 0;cursor:pointer;min-height:48px;transition:border-color .15s,transform .1s}
+.op:hover:not(:disabled){border-color:var(--ac)}.op:active{transform:scale(.99)}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}.op.mal{border-color:var(--mal);background:color-mix(in srgb,var(--mal) 12%,var(--bg))}
+.op code{font-size:.92em}
+.txtq{display:flex;gap:8px;flex-wrap:wrap}.txtq input{flex:1;min-width:200px;font:16px var(--f-mono);background:#0f1016;color:var(--txt);border:1px solid var(--linea);border-radius:10px;padding:12px}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg);border-left:4px solid var(--ac)}
+.fb.ok{border-color:var(--ok)}.fb.mal{border-color:var(--mal)}
+.res{text-align:center}.res .big{font:800 clamp(56px,10vw,96px)/1 var(--f-txt);color:var(--ac)}
+.rev{text-align:left;margin-top:20px}.rev li{margin:10px 0}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style></head>
+<body style="--uc:#9d9a92">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span><span>U0 · Puesta en marcha</span></nav>
+<header class="hero"><div class="u">U0 · Puesta en marcha · —</div><h1>Evaluación diagnóstica</h1><p>12 preguntas en orden aleatorio, con explicación al instante. No cuenta para la nota: es para que sepas dónde estás parado.</p></header>
+<main class="wrap">
+<div class="quiz" id="quiz"></div>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+
+const P=[{"t": "mc", "q": "¿Qué es un sistema operativo?", "ops": ["El programa que administra el hardware y ofrece servicios a los demás programas", "Un programa para navegar en internet", "El procesador de la computadora", "Un antivirus"], "ok": 0, "exp": "El SO administra CPU, memoria, archivos y dispositivos, y ofrece servicios a las aplicaciones."}, {"t": "mc", "q": "¿Cuál de estos es un sistema operativo de tipo Unix?", "ops": ["Debian GNU/Linux", "Microsoft Excel", "Google Chrome", "BIOS"], "ok": 0, "exp": "Debian es una distribución GNU/Linux, de la familia Unix."}, {"t": "vf", "q": "Una terminal permite dar órdenes al sistema escribiendo comandos.", "ok": true, "exp": "La terminal (o consola) ejecuta una *shell* que interpreta lo que escribís."}, {"t": "mc", "q": "¿Qué significa la sigla SSH?", "ops": ["Secure Shell", "System Super Host", "Simple Server HTTP", "Shared Storage Hub"], "ok": 0, "exp": "Secure Shell: un protocolo para administrar equipos remotos de forma cifrada."}, {"t": "mc", "q": "¿Qué es una dirección IP?", "ops": ["Un número que identifica a un equipo en una red", "La contraseña del router", "El nombre del usuario", "Un tipo de cable"], "ok": 0, "exp": "Identifica a una interfaz de red, por ejemplo `192.168.1.20`."}, {"t": "vf", "q": "Una máquina virtual necesita una computadora física aparte para funcionar.", "ok": false, "exp": "La MV corre como un programa dentro del equipo anfitrión."}, {"t": "mc", "q": "En una ruta como `/home/ana/notas.txt`, ¿qué es `home`?", "ops": ["Una carpeta (directorio)", "Un usuario", "Un comando", "Una extensión de archivo"], "ok": 0, "exp": "Es un directorio dentro de la raíz `/`."}, {"t": "mc", "q": "¿Qué hace, en general, un servidor web?", "ops": ["Responde páginas a los navegadores que se las piden", "Muestra la pantalla del usuario", "Imprime documentos", "Enfría el procesador"], "ok": 0, "exp": "Atiende peticiones HTTP y devuelve páginas o datos."}, {"t": "vf", "q": "En Linux, `Archivo.txt` y `archivo.txt` son el mismo archivo.", "ok": false, "exp": "Linux distingue mayúsculas de minúsculas."}, {"t": "mc", "q": "¿Qué estructura repite una acción mientras se cumpla una condición?", "ops": ["Un bucle (por ejemplo, while)", "Una variable", "Un comentario", "Una constante"], "ok": 0, "exp": "Lo vas a usar mucho en los scripts de bash de la unidad 2."}, {"t": "mc", "q": "¿Para qué sirve hacer un respaldo (backup)?", "ops": ["Para recuperar datos si se pierden o dañan", "Para que la computadora arranque más rápido", "Para borrar virus", "Para tener más memoria RAM"], "ok": 0, "exp": "Respaldar es copiar los datos a otro lugar para poder restaurarlos."}, {"t": "mc", "q": "¿Qué es un contenedor (por ejemplo, de Docker)?", "ops": ["Un entorno aislado que empaqueta una aplicación con lo que necesita", "Una caja para guardar discos", "Un tipo de virus", "Una carpeta compartida de Windows"], "ok": 0, "exp": "Si no lo sabías, tranqui: es el tema de la unidad 7."}], KEY='aso27-quiz-'+0;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+const mezclar=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let orden,n,res;const Q=document.getElementById('quiz');
+function empezar(){orden=mezclar(P.map((_,i)=>i));n=0;res=[];pregunta()}
+function dots(){return '<div class="dots">'+orden.map((_,i)=>`<i class="${i<res.length?(res[i]?'ok':'mal'):(i===n?'act':'')}"></i>`).join('')+'</div>'}
+function pregunta(){
+ if(n>=orden.length)return final();
+ const p=P[orden[n]];let body='';
+ if(p.t==='txt'){body=`<div class="txtq"><input id="r" aria-label="Tu respuesta" autocomplete="off" spellcheck="false" placeholder="Escribí tu respuesta"><button class="btn" id="ok">Comprobar</button></div>`}
+ else{const ops=p.t==='vf'?['Verdadero','Falso']:p.ops;const idx=p.t==='vf'?[0,1]:mezclar(ops.map((_,i)=>i));
+  body=idx.map(i=>`<button class="op" data-i="${i}">${fmt(ops[i])}</button>`).join('')}
+ Q.innerHTML=`<div class="qhead"><span>Pregunta ${n+1} de ${orden.length}</span><span>${res.filter(Boolean).length} correctas</span></div>${dots()}<div class="card"><h2>${fmt(p.q)}</h2>${body}<div id="fb"></div></div>`;
+ const fin=(bien,txt)=>{res.push(bien);const fb=document.getElementById('fb');fb.innerHTML=`<div class="fb ${bien?'ok':'mal'}"><b>${bien?'¡Bien!':'No es correcto.'}</b> ${fmt(p.exp)}</div><p><button class="btn" id="sig">${n+1<orden.length?'Siguiente':'Ver resultado'}</button></p>`;
+  if(!bien)Q.querySelector('.card').classList.add('shake');document.getElementById('sig').onclick=()=>{n++;pregunta()};document.getElementById('sig').focus()};
+ if(p.t==='txt'){const r=document.getElementById('r');r.focus();const go=()=>{if(!r.value.trim())return;r.disabled=true;document.getElementById('ok').disabled=true;
+   const norm=s=>s.trim().replace(/\s+/g,' ').toLowerCase();const bien=p.ok.some(a=>norm(a)===norm(r.value));fin(bien)};
+  document.getElementById('ok').onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()}}
+ else Q.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;const ok=p.t==='vf'?(p.ok?0:1):p.ok;
+  Q.querySelectorAll('.op').forEach(x=>{x.disabled=true;if(+x.dataset.i===ok)x.classList.add('ok')});if(i!==ok)b.classList.add('mal');fin(i===ok)});
+}
+function final(){
+ const c=res.filter(Boolean).length,t=res.length,pc=Math.round(c/t*100);
+ const nota=Math.max(1,Math.min(12,Math.round(1+11*c/t)));
+ let mejor=0;try{mejor=Math.max(+localStorage.getItem(KEY)||0,pc);localStorage.setItem(KEY,mejor)}catch(e){}
+ const msg=pc>=90?'Excelente: dominás la unidad.':pc>=70?'Muy bien. Repasá las que fallaste.':pc>=50?'Vas en camino: volvé al manual en los temas marcados.':'Conviene repasar el manual teórico y el interactivo antes de reintentar.';
+ Q.innerHTML=`<div class="card res"><div class="big">${c}/${t}</div><p>${pc}% · nota orientativa ${nota} (escala 1–12) · tu mejor intento: ${mejor}%</p><p>${msg}</p>
+ <p><button class="btn" id="otra">Intentar de nuevo (otro orden)</button></p>
+ <ol class="rev">${orden.map((k,i)=>`<li>${res[i]?'✅':'❌'} ${fmt(P[k].q)}<br><span style="color:var(--txt2)">${fmt(P[k].exp)}</span></li>`).join('')}</ol></div>`;
+ document.getElementById('otra').onclick=empezar;
+}
+empezar();
+}</script>
+</body></html>

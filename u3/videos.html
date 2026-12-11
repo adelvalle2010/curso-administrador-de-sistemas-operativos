@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videotutoriales · Servicios del sistema operativo</title>
+<meta name="claude:search" content="Videotutoriales en español de la unidad Servicios del sistema operativo del curso de Administración de Sistemas Operativos: videos de YouTube insertados en la página y ordenados por clase, con duración, canal y para qué sirve cada uno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:14px 0 8px}
+.vid{background:var(--sup);border:1px solid var(--linea);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.vid .pant{position:relative;aspect-ratio:16/9;background:#0e0f15 radial-gradient(circle at 50% 50%,#2a2c3a,#0e0f15 70%);border:0;padding:0;width:100%;cursor:pointer;display:block}
+.vid .pant img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .2s}
+.vid .pant:hover img{opacity:1}
+.vid .pant .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:#e62117;display:grid;place-items:center;box-shadow:0 4px 18px #0008}
+.vid .pant .play::after{content:'';border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.vid .pant .dur{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;font:600 12px var(--f-mono);padding:2px 6px;border-radius:5px}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.vid .info b{font-size:15px;line-height:1.35}
+.vid .info .can{font-size:13px;color:var(--txt2)}
+.vid .info p{font-size:14px;margin:4px 0 6px;color:var(--txt)}
+.vid .info a{font-size:13px;margin-top:auto}
+.vclase{font:600 13px var(--f-mono);color:var(--uc,var(--ac));margin:30px 0 0}
+.vclase+h3{margin-top:4px}
+.vaviso{display:none}
+.vaviso.si{display:block}
+</style></head>
+<body style="--uc:#ff7b54">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span><span>U3 · Servicios del sistema operativo</span></nav>
+<header class="hero"><div class="u">U3 · Servicios del sistema operativo · 1.3 Manejo de servicios del sistema operativo</div><h1>Videotutoriales · Servicios del sistema operativo</h1><p>Videos cortos para repasar cada clase, sin salir de la página.</p></header>
+<main class="wrap">
+<p>9 videos en español, unos 109 minutos en total, ordenados por clase. Tocá la imagen para reproducir el video en esta misma página. Sirven para repasar en casa, para quien faltó a clase o para ver antes de la práctica. Revisados en diciembre de 2026.</p><div class="callout info vaviso"><b>Los videos necesitan que el curso esté en una dirección web</b>YouTube no reproduce videos insertados en páginas abiertas como archivo (doble clic) ni dentro de la vista previa de claude.ai. Abrí el curso desde su dirección web, o en esta computadora con <code>ver-curso-con-videos.bat</code> (Windows) o <code>bash ver-curso-con-videos.sh</code> (Linux/Mac), que lo abren en <code>http://localhost:8000</code>.</div><p class="vclase" id="c12">Clase 12</p><h2>Procesos: ver, priorizar y terminar</h2>
+<div class="vids"><article class="vid"><button class="pant" data-id="qcHDm3wW2L8" data-t="Curso básico de Linux: gestión de procesos (ps, top, kill, htop)" aria-label="Reproducir: Curso básico de Linux: gestión de procesos (ps, top, kill, htop)"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/qcHDm3wW2L8/hqdefault.jpg"><span class="play"></span><span class="dur">14:00</span></button><div class="info"><b>Curso básico de Linux: gestión de procesos (ps, top, kill, htop)</b><span class="can">Compumasmas · 14:00</span><p>Ver, priorizar y terminar procesos.</p></div></article><article class="vid"><button class="pant" data-id="WtSePFsVtEI" data-t="Cómo funciona el comando htop en Linux" aria-label="Reproducir: Cómo funciona el comando htop en Linux"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/WtSePFsVtEI/hqdefault.jpg"><span class="play"></span><span class="dur">5:21</span></button><div class="info"><b>Cómo funciona el comando htop en Linux</b><span class="can">El Rincón del Hacker · 5:21</span><p>Leer htop: CPU, memoria, procesos y señales.</p></div></article></div>
+<p class="vclase" id="c13">Clase 13</p><h2>Paquetes y servicios con systemd</h2>
+<div class="vids"><article class="vid"><button class="pant" data-id="PQNyGNW3HcM" data-t="APT en Debian explicado: instalar, actualizar y limpiar paquetes" aria-label="Reproducir: APT en Debian explicado: instalar, actualizar y limpiar paquetes"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/PQNyGNW3HcM/hqdefault.jpg"><span class="play"></span><span class="dur">32:28</span></button><div class="info"><b>APT en Debian explicado: instalar, actualizar y limpiar paquetes</b><span class="can">The Wild Transistor · 32:28</span><p>Gestión de paquetes en Debian con apt.</p></div></article><article class="vid"><button class="pant" data-id="4xIsPJWf9l0" data-t="Aprende a usar systemctl" aria-label="Reproducir: Aprende a usar systemctl"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/4xIsPJWf9l0/hqdefault.jpg"><span class="play"></span><span class="dur">11:43</span></button><div class="info"><b>Aprende a usar systemctl</b><span class="can">ChepeCarlos · 11:43</span><p>Arrancar, parar, habilitar y consultar servicios.</p></div></article><article class="vid"><button class="pant" data-id="rAYIVi_kKAc" data-t="Systemd para humanos en 10 minutos: servicios, logs y timers" aria-label="Reproducir: Systemd para humanos en 10 minutos: servicios, logs y timers"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/rAYIVi_kKAc/hqdefault.jpg"><span class="play"></span><span class="dur">9:21</span></button><div class="info"><b>Systemd para humanos en 10 minutos: servicios, logs y timers</b><span class="can">La Bitácora de Tomás · 9:21</span><p>Panorama de systemd: unidades, systemctl y journalctl.</p></div></article></div>
+<p class="vclase" id="c14">Clase 14</p><h2>Registros y acceso remoto con SSH</h2>
+<div class="vids"><article class="vid"><button class="pant" data-id="WjWEqJwe29Q" data-t="Logs: registro de eventos en Linux con journalctl" aria-label="Reproducir: Logs: registro de eventos en Linux con journalctl"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/WjWEqJwe29Q/hqdefault.jpg"><span class="play"></span><span class="dur">10:45</span></button><div class="info"><b>Logs: registro de eventos en Linux con journalctl</b><span class="can">ProfeSantiago · 10:45</span><p>Filtrar el diario de systemd por servicio, prioridad y fecha.</p></div></article><article class="vid"><button class="pant" data-id="NTftYAXJn04" data-t="Cómo conectar por SSH en Linux" aria-label="Reproducir: Cómo conectar por SSH en Linux"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/NTftYAXJn04/hqdefault.jpg"><span class="play"></span><span class="dur">14:01</span></button><div class="info"><b>Cómo conectar por SSH en Linux</b><span class="can">Esteban Cosano · 14:01</span><p>Instalar el servidor SSH y conectarse desde otra máquina.</p></div></article><article class="vid"><button class="pant" data-id="U-_HfvERxcE" data-t="Acceder con llaves SSH en Linux" aria-label="Reproducir: Acceder con llaves SSH en Linux"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/U-_HfvERxcE/hqdefault.jpg"><span class="play"></span><span class="dur">8:45</span></button><div class="info"><b>Acceder con llaves SSH en Linux</b><span class="can">Soy programador · 8:45</span><p>Generar un par de claves y entrar sin contraseña.</p></div></article></div>
+<p class="vclase" id="c15">Clase 15</p><h2>Un servidor web como servicio y su monitoreo</h2>
+<div class="vids"><article class="vid"><button class="pant" data-id="-gU29jXUq9o" data-t="Instala NGINX en Ubuntu, Debian y Linux Mint paso a paso" aria-label="Reproducir: Instala NGINX en Ubuntu, Debian y Linux Mint paso a paso"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/-gU29jXUq9o/hqdefault.jpg"><span class="play"></span><span class="dur">2:10</span></button><div class="info"><b>Instala NGINX en Ubuntu, Debian y Linux Mint paso a paso</b><span class="can">La Bitácora de Tomás · 2:10</span><p>Servidor web nginx instalado y funcionando en 2 minutos.</p></div></article></div>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+
+(()=>{const SITIO='https://adelvalle2010.github.io/curso-administrador-de-sistemas-operativos/';const loc=location.protocol==='file:';const bloq=/claude\.ai$|claudeusercontent\.com$|claude\.site$|claudemcpcontent\.com$/.test(location.hostname);
+const sinWeb=(loc&&!SITIO)||bloq;
+document.querySelectorAll('.vaviso').forEach(a=>{if(sinWeb)a.classList.add('si')});
+document.querySelectorAll('.vid .pant').forEach(b=>{b.addEventListener('click',()=>{const id=b.dataset.id;
+const f=document.createElement('iframe');f.title=b.dataset.t;
+f.src=(loc&&SITIO)?SITIO.replace(/\/?$/,'/')+'videos/reproductor.html?v='+encodeURIComponent(id):'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&hl=es';
+f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+b.replaceWith(f)})});
+document.querySelectorAll('.vid img').forEach(i=>{i.addEventListener('error',()=>i.remove())})})();
+}</script>
+</body></html>

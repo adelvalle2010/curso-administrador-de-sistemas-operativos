@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 29 · Estrategias de despliegue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ==== TOKENS DEL THEME (reemplazar por el bloque elegido en references/themes.md) ==== */
+:root{
+  --bg:#191a23; --sup:#21222e; --linea:#32343f;
+  --txt:#e9e6df; --txt2:#9d9a92;
+  --ac:#ffb545; --ac2:#ff7b54;
+  --f-tit:'Inter',system-ui,sans-serif;
+  --f-txt:'Inter',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+/* ==== FIN TOKENS ==== */
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:var(--f-txt);overflow:hidden}
+#escenario{position:fixed;inset:0;display:grid;place-items:center}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;padding:64px 80px;display:none;flex-direction:column;justify-content:center;gap:24px;background:var(--bg);overflow:hidden}
+.slide.activa{display:flex;animation:entra .28s ease}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+h1{font-family:var(--f-tit);font-size:64px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h2{font-family:var(--f-tit);font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+h3{font-family:var(--f-tit);font-size:28px;font-weight:600;color:var(--ac)}
+p,li{font-size:26px;line-height:1.5;color:var(--txt)}
+.chico{font-size:20px;color:var(--txt2)}
+strong{color:var(--ac)}
+em{color:var(--ac2);font-style:normal;font-weight:600}
+ul,ol{padding-left:1.2em;display:flex;flex-direction:column;gap:14px}
+li::marker{color:var(--ac)}
+
+/* --- portada --- */
+.portada{justify-content:center;gap:20px;background:
+  radial-gradient(900px 500px at 80% -10%, color-mix(in srgb,var(--ac) 16%, transparent), transparent 70%),
+  radial-gradient(700px 400px at 0% 110%, color-mix(in srgb,var(--ac2) 14%, transparent), transparent 70%), var(--bg)}
+.portada .kicker{font-family:var(--f-mono);font-size:20px;color:var(--ac);letter-spacing:.18em;text-transform:uppercase}
+.portada .sub{font-size:28px;color:var(--txt2);max-width:900px}
+.portada .pie{margin-top:28px;font-size:20px;color:var(--txt2);font-family:var(--f-mono)}
+
+/* --- divisoria de sección --- */
+.seccion{justify-content:center;background:var(--sup)}
+.seccion .num{font-family:var(--f-mono);font-size:120px;font-weight:700;color:var(--ac);opacity:.35;line-height:1}
+.seccion h2{font-size:56px}
+
+/* --- dos columnas / comparación --- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.caja{background:var(--sup);border:1px solid var(--linea);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.caja h3{font-size:24px}
+.caja.ok{border-color:color-mix(in srgb,var(--ac) 55%,transparent)}
+.caja.mal{border-color:color-mix(in srgb,var(--ac2) 55%,transparent)}
+.caja.mal h3{color:var(--ac2)}
+
+/* --- código estilo terminal --- */
+pre{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:22px 24px;overflow:hidden;
+  font-family:var(--f-mono);font-size:20px;line-height:1.5;position:relative}
+pre.barra{padding-top:44px}
+pre.barra::before{content:'';position:absolute;top:16px;left:20px;width:10px;height:10px;border-radius:50%;
+  background:var(--ac2);box-shadow:18px 0 0 var(--ac), 36px 0 0 var(--txt2)}
+pre .et{color:var(--ac)}      /* etiquetas / keywords */
+pre .st{color:var(--ac2)}     /* strings */
+pre .co{color:var(--txt2);font-style:italic} /* comentarios */
+pre .nu{color:var(--ac2)}
+code{font-family:var(--f-mono);background:var(--sup);border:1px solid var(--linea);
+  border-radius:6px;padding:1px 7px;font-size:.92em;color:var(--ac)}
+pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit}
+
+/* --- tabla --- */
+table{width:100%;border-collapse:collapse;font-size:22px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--linea)}
+th{font-family:var(--f-tit);color:var(--ac);font-size:20px;text-transform:uppercase;letter-spacing:.06em}
+tbody tr:nth-child(even){background:var(--sup)}
+
+/* --- callouts --- */
+.nota{border-left:4px solid var(--ac);background:var(--sup);padding:20px 24px;border-radius:0 14px 14px 0;font-size:23px}
+.nota.alerta{border-color:var(--ac2)}
+.nota b{color:var(--ac)}
+
+/* --- datos / métricas --- */
+.metricas{display:grid;grid-auto-flow:column;gap:28px}
+.metrica{background:var(--sup);border:1px solid var(--linea);border-radius:16px;padding:24px;text-align:center}
+.metrica .n{font-family:var(--f-tit);font-size:56px;font-weight:800;color:var(--ac);line-height:1}
+.metrica .r{font-size:18px;color:var(--txt2);margin-top:8px}
+.barras{display:flex;flex-direction:column;gap:14px}
+.barra-fila{display:grid;grid-template-columns:220px 1fr 90px;align-items:center;gap:16px;font-size:21px}
+.barra-fila .track{height:22px;background:var(--sup);border-radius:99px;overflow:hidden}
+.barra-fila .fill{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:99px}
+
+/* --- cierre --- */
+.cierre{justify-content:center;text-align:center;align-items:center}
+.cierre h2{font-size:52px}
+
+/* --- fragmentos (aparecen de a uno) --- */
+.paso{opacity:.12;transition:opacity .25s ease, transform .25s ease;transform:translateY(6px)}
+.paso.visible{opacity:1;transform:none}
+
+/* --- cromo de la interfaz --- */
+#barra{position:fixed;left:0;right:0;bottom:0;height:4px;background:var(--linea);z-index:10}
+#progreso{height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .25s}
+#contador{position:fixed;right:18px;bottom:16px;font-family:var(--f-mono);font-size:14px;color:var(--txt2);z-index:11}
+#ayuda{position:fixed;left:18px;bottom:16px;font-family:var(--f-mono);font-size:13px;color:var(--txt2);opacity:.55;z-index:11}
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:var(--sup);
+  border-top:2px solid var(--ac);padding:20px 26px 30px;font-size:16px;line-height:1.6;color:var(--txt);display:none;z-index:12}
+#notas.abierto{display:block}
+.notas-slide{display:none}
+#indice{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 94%,#000);z-index:20;display:none;
+  grid-template-columns:repeat(4,1fr);gap:18px;padding:28px;overflow:auto;align-content:start}
+#indice.abierto{display:grid}
+.mini{position:relative;width:100%;aspect-ratio:16/9;border:2px solid var(--linea);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--bg)}
+.mini:hover,.mini.actual{border-color:var(--ac)}
+.mini .wrap{position:absolute;top:0;left:0;width:1280px;height:720px;transform-origin:top left;pointer-events:none}
+.mini .wrap .slide{display:flex}
+.mini .et-num{position:absolute;right:6px;bottom:4px;font-family:var(--f-mono);font-size:11px;color:var(--txt2);z-index:2}
+
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;height:auto}
+  #escenario{position:static;display:block}
+  #deck{transform:none!important;width:1280px;height:auto}
+  .slide{position:relative;display:flex!important;break-after:page;page-break-after:always;height:720px}
+  .paso{opacity:1!important;transform:none!important}
+  #barra,#contador,#ayuda,#notas,#indice{display:none!important}
+}
+
+.reto{background:radial-gradient(700px 360px at 100% 0%, color-mix(in srgb,var(--ac2) 16%, transparent), transparent 70%),var(--bg)}
+.reto .kicker{font-family:var(--f-mono);font-size:18px;color:var(--ac2);letter-spacing:.18em}
+pre .nu{color:#7cc7ff}
+.agenda{display:grid;grid-template-columns:150px 1fr;gap:10px 24px;font-size:22px}
+.agenda .h{font-family:var(--f-mono);color:var(--ac)}
+.cita{font-size:17px;color:var(--txt2);font-family:var(--f-mono)}
+pre,code{font-variant-ligatures:none}
+</style>
+</head>
+<body>
+<div id="escenario"><div id="deck">
+
+<section class="slide portada">
+  <span class="kicker">CLASE 29 · U8 DESPLIEGUE</span>
+  <h1>Desplegar sin cortar el servicio es una decisión de diseño</h1>
+  <p class="sub">Recreate, rolling, blue-green y canary; versiones y rollback.</p>
+  <p class="pie">Prof. Andrés del Valle · UTU · 3.º BT TI Bilingüe · 2027</p>
+</section>
+
+<section class="slide">
+  <h2>Así usamos las 3 horas de hoy</h2>
+  <div class="agenda"><div class="h">0:00–0:15</div><div>Caso: la actualización del viernes a las 18</div><div class="h">0:15–1:00</div><div>Cuatro estrategias</div><div class="h">1:00–1:30</div><div>Versionado y rollback</div><div class="h">1:30–1:45</div><div>Recreo</div><div class="h">1:45–2:30</div><div>Blue-green con deploy.sh</div><div class="h">2:30–3:00</div><div>Entrega parcial 3</div></div>
+</section>
+
+<section class="slide">
+  <h2>Actualizaron el sitio a las 18 y estuvo caído 40 minutos</h2>
+  <p>La versión nueva tenía un error y no había forma rápida de volver atrás. Desplegar no es solo «subir lo nuevo»: es poder hacerlo sin cortar y poder deshacerlo.</p>
+</section>
+
+<section class="slide">
+  <h2>Cuatro estrategias de despliegue</h2>
+  <table>
+    <thead><tr><th>Estrategia</th><th>Cómo funciona</th><th>Corte</th><th>Volver atrás</th></tr></thead>
+    <tbody>
+      <tr><td>Recreate</td><td>bajo la vieja, subo la nueva</td><td>sí</td><td>lento</td></tr>
+      <tr><td>Rolling</td><td>reemplazo réplicas de a una</td><td>no</td><td>medio</td></tr>
+      <tr><td>Blue-green</td><td>dos entornos; cambio el tráfico de golpe</td><td>no</td><td>inmediato</td></tr>
+      <tr><td>Canary</td><td>un % pequeño de usuarios prueba la nueva</td><td>no</td><td>inmediato</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <h2>Blue-green: dos copias y un interruptor</h2>
+  <p><em>Blue</em> atiende al público. Desplegás la nueva versión en <em>green</em>, la probás y cambiás el proxy. Si falla, volvés a blue en un segundo.</p>
+  <div class="notas-slide">Dibujar en el pizarrón: usuarios → nginx → blue (8001) / green (8002).</div>
+</section>
+
+<section class="slide">
+  <h2>Una imagen etiquetada es una versión que podés recuperar</h2>
+  <p><code>sitio:1.0</code>, <code>sitio:1.1</code>, <code>sitio:1.2</code>. Si la 1.2 falla, el rollback es volver a levantar la 1.1.</p>
+  <div class="nota"><strong>Nunca</strong> despliegues <code>latest</code> a producción: no sabés qué versión es.</div>
+</section>
+
+<section class="slide">
+  <h2>deploy.sh (núcleo)</h2>
+<pre class="barra"><code>nuevo=$([ <span class="st">"$activo"</span> = blue ] &amp;&amp; echo green || echo blue)
+docker run -d --name <span class="st">"app_$nuevo"</span> -p <span class="st">"$puerto:80"</span> <span class="st">"equipo1/sitio:$version"</span>
+curl -fs <span class="st">"http://localhost:$puerto"</span> || <span class="et">exit</span> 1      # ¿responde?
+sed -i <span class="st">"s/127.0.0.1:80[0-9][0-9]/127.0.0.1:$puerto/"</span> /etc/nginx/sites-enabled/app
+nginx -t &amp;&amp; systemctl reload nginx
+echo <span class="st">"$nuevo"</span> &gt; /srv/app/activo</code></pre>
+  <p class="chico">Script completo en el manual teórico.</p>
+</section>
+
+<section class="slide">
+  <h2>Hacia CI/CD</h2>
+  <ol>
+    <li class="paso"><strong>Integración continua:</strong> cada cambio en el repositorio dispara pruebas automáticas.</li>
+    <li class="paso"><strong>Entrega continua:</strong> si pasan, se construye y publica la imagen.</li>
+    <li class="paso"><strong>Despliegue continuo:</strong> la imagen se despliega sola con una estrategia segura.</li>
+  </ol>
+  <div class="notas-slide">Practical Linux DevOps (2023). Mostrar un workflow de GitHub Actions de ejemplo si hay tiempo.</div>
+</section>
+
+<section class="slide seccion">
+  <span class="num">E3</span>
+  <h2>Entrega parcial 3 del proyecto</h2>
+</section>
+
+<section class="slide figslide"><h2>Cuatro formas de desplegar</h2><style>
+.fig{border:1px solid var(--linea,#32343f);background:var(--sup,#21222e);border-radius:14px;padding:16px 18px;margin:20px 0;color:var(--txt,#e9e6df);font-size:15px;line-height:1.45;text-align:left}
+.fig *{box-sizing:border-box}
+.fig .ft{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ac,#ffb545);margin-bottom:4px}
+.fig .fsub{font-size:13.5px;color:var(--txt2,#a19e96);margin:0 0 12px}
+.fig button,.fig select,.fig input{font:600 13.5px Inter,system-ui,sans-serif;border-radius:8px;border:1px solid var(--linea,#32343f);background:#2a2c3a;color:var(--txt,#e9e6df);padding:6px 11px;cursor:pointer}
+.fig input[type=text]{font-family:'JetBrains Mono',monospace;cursor:text;min-width:220px}
+.fig input[type=range]{padding:0;accent-color:var(--ac,#ffb545)}
+.fig button:hover{border-color:var(--ac,#ffb545)}
+.fig button.pri{background:var(--ac,#ffb545);color:#191a23;border-color:transparent}
+.fig button[aria-pressed=true]{background:color-mix(in srgb,var(--ac,#ffb545) 25%,#2a2c3a);border-color:var(--ac,#ffb545)}
+.fig .barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.fig .panel{background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;font-size:14px;min-height:44px}
+.fig .mono,.fig code{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none}
+.fig pre{margin:0;font:13.5px/1.5 'JetBrains Mono',monospace;background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow:auto;font-variant-ligatures:none}
+.fig pre::before,.fig pre::after{content:none!important;display:none!important}
+.fig table th,.fig table td{text-transform:none;letter-spacing:0}
+.fig .ok{color:#4fd18b}.fig .mal{color:#ff6b7a}.fig .dim{color:var(--txt2,#a19e96)}
+.fig .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.fig .grid2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fig *{transition:none!important;animation:none!important}}
+@media print{.fig .barra,.fig button{display:none!important}.fig{break-inside:avoid}}
+.slide.figslide{padding:34px 56px;justify-content:flex-start;gap:12px}.slide.figslide h2{font-size:34px;margin:0}
+.slide .fig{margin:0;font-size:16px;zoom:1.3;max-height:470px;overflow:auto}
+.slide #fproc,.slide #farbol{zoom:1.05;max-height:500px}
+.slide .fig p,.slide .fig li{font-size:inherit!important;line-height:1.45!important;margin:0 0 6px}.slide .fig p.fsub{font-size:13.5px!important}.slide .fig table{font-size:11px!important;width:100%}.slide .fig th,.slide .fig td{font-size:11px!important;background:none}.slide .fig td{background:#2a2c3a}.slide .fig td.si{background:var(--ac,#ffb545)}.slide .fig .fsub{margin-bottom:6px}.slide .fig pre{font-size:14.5px}
+</style><div class="fig" id="fdep" role="group" aria-label="Cuatro formas de desplegar una versión nueva"><div class="ft">Figura interactiva · Cuatro formas de desplegar una versión nueva</div><p class="fsub">Elegí una estrategia y desplegá. Después repetí marcando que la v2 tiene un error.</p><div class="barra"><select id="fdep-e" aria-label="Estrategia"><option value="rec">Recrear (todo de golpe)</option><option value="rol">Rolling (de a uno)</option><option value="bg">Blue-green</option><option value="can">Canary</option></select><button class="pri" id="fdep-go">▶ Desplegar v2</button><label><input type="checkbox" id="fdep-bug"> v2 tiene un error</label></div>
+<div class="srv" id="fdep-s"></div><div class="tr"><div class="t1" id="fdep-1">v1 100%</div><div class="t2" id="fdep-2"></div><div class="t0" id="fdep-0"></div></div>
+<pre id="fdep-log" style="margin-top:10px" aria-live="polite"></pre><style>#fdep .srv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+#fdep .s{border-radius:10px;padding:12px 6px;text-align:center;font:700 15px 'JetBrains Mono',monospace;transition:all .5s;background:#2b4a63}
+#fdep .s.v2{background:#1f6b45}#fdep .s.off{background:#3a3b46;opacity:.5}#fdep .s.pre{outline:2px dashed #4fd18b}
+#fdep .tr{display:flex;height:26px;border-radius:7px;overflow:hidden;font:12px 'JetBrains Mono',monospace}#fdep .tr div{display:flex;align-items:center;justify-content:center;transition:width .5s}
+#fdep .t1{background:#2b4a63}#fdep .t2{background:#1f6b45}#fdep .t0{background:#ff6b7a;color:#191a23}</style><script>(function(){var R=document.getElementById("fdep");if(!R||R.dataset.on)return;R.dataset.on=1;(function(R){['click','pointerdown','touchstart','touchend'].forEach(function(t){R.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+R.addEventListener('keydown',function(e){var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||g==='TEXTAREA'||g==='BUTTON')e.stopPropagation()});})(R);
+var LENTO=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(q){return R.querySelector(q)}function $$(q){return Array.prototype.slice.call(R.querySelectorAll(q))}
+function espera(ms){return new Promise(function(r){setTimeout(r,LENTO?0:ms)})}
+var ss;function srv(n){$('#fdep-s').innerHTML='';ss=[];for(var i=0;i<n;i++){var d=document.createElement('div');d.className='s';d.textContent='v1';$('#fdep-s').appendChild(d);ss.push(d)}}
+function tr(a,b,c){$('#fdep-1').style.width=a+'%';$('#fdep-1').textContent=a?'v1 '+a+'%':'';$('#fdep-2').style.width=b+'%';$('#fdep-2').textContent=b?'v2 '+b+'%':'';$('#fdep-0').style.width=c+'%';$('#fdep-0').textContent=c?'caído '+c+'%':''}
+function pon(s,v){s.className='s '+v;s.textContent=v==='off'?'···':v}function log(t){$('#fdep-log').textContent+=t+'\n'}
+var c=false;$('#fdep-go').onclick=async function(){if(c)return;c=true;$('#fdep-log').textContent='';var e=$('#fdep-e').value,bug=$('#fdep-bug').checked;
+if(e==='bg'){srv(8);for(var i=4;i<8;i++)pon(ss[i],'off');tr(100,0,0);log('Blue: 4 servidores v1 atienden. Green: 4 servidores apagados.');await espera(900);for(i=4;i<8;i++){pon(ss[i],'v2');ss[i].classList.add('pre');await espera(250)}log('Se levanta v2 en green y se prueba sin usuarios.');await espera(900);
+if(bug){log('Las pruebas en green fallan: no se conmuta. Los usuarios nunca vieron el error.');c=false;return}tr(0,100,0);log('Se cambia el balanceador: todo el tráfico va a green en un instante.');await espera(900);log('Blue queda prendido un rato: si algo falla, se vuelve atrás cambiando el balanceador otra vez.');c=false;return}
+srv(4);tr(100,0,0);await espera(500);
+if(e==='rec'){ss.forEach(function(s){pon(s,'off')});tr(0,0,100);log('Se apagan todos los v1: el servicio queda caído.');await espera(1600);ss.forEach(function(s){pon(s,'v2')});tr(0,100,0);log(bug?'Arranca v2… con el error, para el 100% de los usuarios.':'v2 arriba. Simple, pero hubo corte.')}
+else if(e==='rol'){for(var i=0;i<4;i++){pon(ss[i],'off');tr((3-i)*25,i*25,25);log('Se reemplaza el servidor '+(i+1)+'…');await espera(800);pon(ss[i],'v2');tr((3-i)*25,(i+1)*25,0);if(bug&&i===0){log('Se detecta el error en el primero: se frena el despliegue y se vuelve a v1.');await espera(900);pon(ss[0],'v1');tr(100,0,0);break}await espera(400)}if(!bug)log('Sin corte: siempre hubo servidores atendiendo.')}
+else{pon(ss[3],'v2');tr(90,10,0);log('Canary: v2 recibe solo el 10% del tráfico.');await espera(1300);if(bug){log('Las métricas del 10% muestran errores: se retira v2. Solo afectó a pocos usuarios.');pon(ss[3],'v1');tr(100,0,0)}else{tr(50,50,0);pon(ss[2],'v2');log('Todo bien: se sube al 50%.');await espera(1100);ss.forEach(function(s){pon(s,'v2')});tr(0,100,0);log('…y al 100%.')}}c=false};srv(4);
+})();</script></div><div class="notas-slide">Hacer las cuatro con error en v2 y comparar a cuántos usuarios afecta cada una.</div></section>
+
+<section class="slide reto">
+  <span class="kicker">MANOS A LA TERMINAL</span>
+  <h2>Entrega 3: despliegue en contenedores</h2>
+  <p>Cada equipo entrega:</p>
+  <ol><li class="paso"><code>compose.yaml</code> que levanta toda la aplicación del equipo.</li><li class="paso">Imágenes propias versionadas (al menos 1.0 y 1.1).</li><li class="paso"><code>deploy.sh</code> con blue-green (o rolling con compose) y prueba de rollback.</li><li class="paso">README: cómo desplegar, cómo volver atrás, qué puertos usa.</li><li class="paso">Bitácora con las pruebas realizadas.</li></ol>
+</section>
+
+<section class="slide cierre">
+  <h2>Desplegar bien es poder arrepentirse rápido</h2>
+  <p>Versionar, probar antes de cambiar el tráfico y tener el rollback a mano.</p>
+  <p class="chico">Próxima clase: optimización y escalabilidad.</p>
+</section>
+
+</div></div>
+
+<div id="indice"></div>
+<div id="notas"></div>
+<div id="barra"><div id="progreso"></div></div>
+<div id="contador"></div>
+<div id="ayuda">← → navegar · ESC índice · N notas · P imprimir</div>
+
+<script>
+(function(){
+  const deck=document.getElementById('deck');
+  const slides=[...deck.querySelectorAll('.slide')];
+  const elProg=document.getElementById('progreso');
+  const elCont=document.getElementById('contador');
+  const elNotas=document.getElementById('notas');
+  const elIndice=document.getElementById('indice');
+  let i=0, f=0, indiceListo=false;
+
+  const pasos=s=>[...s.querySelectorAll('.paso')];
+
+  function escalar(){
+    const k=Math.min(innerWidth/1280, innerHeight/720);
+    deck.style.transform='scale('+k+')';
+  }
+
+  function pintar(){
+    slides.forEach((s,n)=>s.classList.toggle('activa',n===i));
+    const ps=pasos(slides[i]);
+    ps.forEach((p,n)=>p.classList.toggle('visible',n<f));
+    elProg.style.width=((i)/(slides.length-1||1)*100)+'%';
+    elCont.textContent=(i+1)+' / '+slides.length;
+    const nota=slides[i].querySelector('.notas-slide');
+    elNotas.innerHTML=nota?nota.innerHTML:'<span style="opacity:.5">Sin notas para esta diapositiva.</span>';
+    elIndice.querySelectorAll('.mini').forEach((m,n)=>m.classList.toggle('actual',n===i));
+    if(location.hash!=='#/'+(i+1)) history.replaceState(null,'','#/'+(i+1));
+  }
+
+  function ir(n){ i=Math.max(0,Math.min(slides.length-1,n)); f=pasos(slides[i]).length?0:0; pintar(); }
+
+  function avanzar(){
+    const ps=pasos(slides[i]);
+    if(f<ps.length){ f++; pintar(); return; }
+    if(i<slides.length-1){ i++; f=0; pintar(); }
+  }
+  function retroceder(){
+    if(f>0){ f--; pintar(); return; }
+    if(i>0){ i--; f=pasos(slides[i]).length; pintar(); }
+  }
+
+  function armarIndice(){
+    if(indiceListo) return;
+    slides.forEach((s,n)=>{
+      const box=document.createElement('div');
+      box.className='mini'; box.dataset.n=n;
+      const wrap=document.createElement('div'); wrap.className='wrap';
+      const cl=s.cloneNode(true); cl.classList.add('activa');
+      cl.querySelectorAll('.paso').forEach(p=>p.classList.add('visible'));
+      wrap.appendChild(cl); box.appendChild(wrap);
+      const et=document.createElement('span'); et.className='et-num'; et.textContent=n+1;
+      box.appendChild(et);
+      box.addEventListener('click',()=>{ ir(n); elIndice.classList.remove('abierto'); });
+      elIndice.appendChild(box);
+    });
+    addEventListener('resize',ajustarMinis);
+    indiceListo=true;
+  }
+
+  // Hay que escalar DESPUÉS de que el panel sea visible: si está en display:none,
+  // clientWidth vale 0 y las miniaturas quedan en blanco.
+  function ajustarMinis(){
+    elIndice.querySelectorAll('.mini').forEach(m=>{
+      m.querySelector('.wrap').style.transform='scale('+(m.clientWidth/1280)+')';
+    });
+  }
+
+  addEventListener('keydown',e=>{
+    const k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();avanzar()}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();retroceder()}
+    else if(k==='Home'){ir(0)} else if(k==='End'){ir(slides.length-1)}
+    else if(k==='Escape'){armarIndice();elIndice.classList.toggle('abierto');
+      if(elIndice.classList.contains('abierto')) ajustarMinis();
+      pintar()}
+    else if(k==='n'||k==='N'){elNotas.classList.toggle('abierto')}
+    else if(k==='p'||k==='P'){print()}
+    else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  });
+
+  let x0=null;
+  addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  addEventListener('touchend',e=>{
+    if(x0===null)return; const dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>50){ dx<0?avanzar():retroceder(); } x0=null;
+  },{passive:true});
+  document.getElementById('escenario').addEventListener('click',e=>{
+    if(elIndice.classList.contains('abierto'))return;
+    (e.clientX < innerWidth*0.25) ? retroceder() : avanzar();
+  });
+
+  const desdeHash=()=>{
+    const h=parseInt((location.hash.match(/\d+/)||[1])[0],10);
+    return isNaN(h)?0:h-1;
+  };
+  addEventListener('hashchange',()=>{ const n=desdeHash(); if(n!==i) ir(n); });
+
+  addEventListener('resize',escalar);
+  escalar();
+  ir(desdeHash());
+})();
+</script>
+</body>
+</html>

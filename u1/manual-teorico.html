@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual teórico · La terminal bash</title>
+<meta name="claude:search" content="Manual teórico de la unidad La terminal bash del curso de Administración de Sistemas Operativos (bachillerato tecnológico, Linux). Texto de estudio con ejemplos de terminal, recuadros de advertencia y citas bibliográficas en formato APA. Se puede imprimir o guardar como PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+</style></head>
+<body style="--uc:#ffb545">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span><span>U1 · La terminal bash</span></nav>
+<header class="hero"><div class="u">U1 · La terminal bash · 1.1 Terminal bash</div><h1>Manual teórico · La terminal bash</h1><p>Texto de estudio con ejemplos y referencias bibliográficas. Leelo con una terminal abierta al lado.</p></header>
+<main class="wrap">
+<p>Esta unidad corresponde al contenido <strong>1.1 Terminal bash</strong> del programa. Al terminarla vas a poder moverte por el sistema, encontrar información y combinar comandos con tuberías, que es la base para escribir scripts.</p>
+<p class="no-print"><button class="btn sec" onclick="try{print()}catch(e){}">Imprimir o guardar como PDF</button></p>
+<ul class="toc"><li><a href="#so">1. El sistema operativo y sus funciones</a></li><li><a href="#kernel">2. Kernel, shell y espacio de usuario</a></li><li><a href="#comandos">3. Anatomía de un comando y cómo pedir ayuda</a></li><li><a href="#fhs">4. El árbol de directorios (FHS)</a></li><li><a href="#archivos">5. Gestionar archivos y directorios</a></li><li><a href="#leer">6. Leer, buscar y editar texto</a></li><li><a href="#tuberias">7. Redirecciones, tuberías y filtros</a></li><li><a href="#entorno">8. Variables de entorno, PATH y alias</a></li><li><a href="#videotutoriales">9. Videotutoriales de la unidad</a></li><li><a href="#referencias">Referencias</a></li></ul>
+<h2 id="so">1. El sistema operativo y sus funciones</h2>
+<p>Un sistema operativo cumple dos papeles a la vez. Por un lado es una <strong>máquina extendida</strong>: esconde los detalles feos del hardware y ofrece abstracciones cómodas, como «archivo» o «proceso». Por otro lado es un <strong>administrador de recursos</strong>: reparte de manera ordenada la CPU, la memoria y los dispositivos entre los programas que compiten por ellos. <span class="cita">(Tanenbaum y Bos, 2015, cap. 1)</span></p>
+<p>Silberschatz, Galvin y Gagne lo resumen así: el SO es el programa que está corriendo todo el tiempo en la computadora, y el resto son programas del sistema o de aplicación. <span class="cita">(Silberschatz et al., 2018, cap. 1)</span></p>
+<div class="scroll"><table><thead><tr><th>Función</th><th>Qué administra</th><th>Ejemplo en Linux</th></tr></thead><tbody><tr><td>Procesos</td><td>Uso de la CPU</td><td><code>ps</code>, <code>top</code></td></tr><tr><td>Memoria</td><td>RAM y swap</td><td><code>free -h</code></td></tr><tr><td>Archivos</td><td>Discos y sistemas de archivos</td><td><code>ls</code>, <code>df -h</code></td></tr><tr><td>Entrada/salida</td><td>Dispositivos</td><td><code>lsblk</code>, <code>/dev</code></td></tr><tr><td>Protección</td><td>Quién puede hacer qué</td><td>usuarios y permisos</td></tr></tbody></table></div>
+<h2 id="kernel">2. Kernel, shell y espacio de usuario</h2>
+<p>El <strong>kernel</strong> (núcleo) es la parte del SO que corre en <em>modo privilegiado</em> y habla directamente con el hardware. Los programas comunes corren en <em>modo usuario</em> y, cuando necesitan algo (leer un archivo, abrir una conexión), se lo piden al kernel mediante <em>llamadas al sistema</em>. <span class="cita">(Silberschatz et al., 2018, cap. 2)</span></p>
+<style>
+.fig{border:1px solid var(--linea,#32343f);background:var(--sup,#21222e);border-radius:14px;padding:16px 18px;margin:20px 0;color:var(--txt,#e9e6df);font-size:15px;line-height:1.45;text-align:left}
+.fig *{box-sizing:border-box}
+.fig .ft{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ac,#ffb545);margin-bottom:4px}
+.fig .fsub{font-size:13.5px;color:var(--txt2,#a19e96);margin:0 0 12px}
+.fig button,.fig select,.fig input{font:600 13.5px Inter,system-ui,sans-serif;border-radius:8px;border:1px solid var(--linea,#32343f);background:#2a2c3a;color:var(--txt,#e9e6df);padding:6px 11px;cursor:pointer}
+.fig input[type=text]{font-family:'JetBrains Mono',monospace;cursor:text;min-width:220px}
+.fig input[type=range]{padding:0;accent-color:var(--ac,#ffb545)}
+.fig button:hover{border-color:var(--ac,#ffb545)}
+.fig button.pri{background:var(--ac,#ffb545);color:#191a23;border-color:transparent}
+.fig button[aria-pressed=true]{background:color-mix(in srgb,var(--ac,#ffb545) 25%,#2a2c3a);border-color:var(--ac,#ffb545)}
+.fig .barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.fig .panel{background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;font-size:14px;min-height:44px}
+.fig .mono,.fig code{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none}
+.fig pre{margin:0;font:13.5px/1.5 'JetBrains Mono',monospace;background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow:auto;font-variant-ligatures:none}
+.fig pre::before,.fig pre::after{content:none!important;display:none!important}
+.fig table th,.fig table td{text-transform:none;letter-spacing:0}
+.fig .ok{color:#4fd18b}.fig .mal{color:#ff6b7a}.fig .dim{color:var(--txt2,#a19e96)}
+.fig .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.fig .grid2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fig *{transition:none!important;animation:none!important}}
+@media print{.fig .barra,.fig button{display:none!important}.fig{break-inside:avoid}}
+.slide.figslide{padding:34px 56px;justify-content:flex-start;gap:12px}.slide.figslide h2{font-size:34px;margin:0}
+.slide .fig{margin:0;font-size:16px;zoom:1.3;max-height:470px;overflow:auto}
+.slide #fproc,.slide #farbol{zoom:1.05;max-height:500px}
+.slide .fig p,.slide .fig li{font-size:inherit!important;line-height:1.45!important;margin:0 0 6px}.slide .fig p.fsub{font-size:13.5px!important}.slide .fig table{font-size:11px!important;width:100%}.slide .fig th,.slide .fig td{font-size:11px!important;background:none}.slide .fig td{background:#2a2c3a}.slide .fig td.si{background:var(--ac,#ffb545)}.slide .fig .fsub{margin-bottom:6px}.slide .fig pre{font-size:14.5px}
+</style><div class="fig" id="fcapas" role="group" aria-label="Capas del sistema"><div class="ft">Figura interactiva · Capas del sistema</div><p class="fsub">Cada capa solo habla con la de al lado. Animá el recorrido de un comando simple.</p><div class="grid2"><div class="pila">
+<div class="capa c0" data-i="0" tabindex="0"><b>Aplicaciones</b><span>ls · nano · firefox</span></div>
+<div class="capa c1" data-i="1" tabindex="0"><b>Shell (bash)</b><span>interpreta lo que escribís</span></div>
+<div class="capa c2" data-i="2" tabindex="0"><b>Kernel</b><span>procesos · memoria · archivos · E/S · red</span></div>
+<div class="capa c3" data-i="3" tabindex="0"><b>Hardware</b><span>CPU · RAM · disco · placa de red</span></div></div>
+<div><div class="panel" id="fcapas-info">Tocá una capa para ver qué hace.</div>
+<div class="barra"><button class="pri" id="fcapas-go">▶ Ver qué pasa al escribir <code>ls</code></button></div>
+<pre class="log" id="fcapas-log" aria-live="polite"></pre></div></div><style>#fcapas .pila{display:grid;gap:6px}
+#fcapas .capa{border-radius:10px;padding:10px 14px;border:2px solid transparent;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:transform .25s,border-color .25s,box-shadow .25s}
+#fcapas .capa b{font-size:15px}#fcapas .capa span{font-size:12.5px;opacity:.85}
+#fcapas .capa.on{border-color:#fff;transform:scale(1.02);box-shadow:0 0 0 4px rgba(255,181,69,.25)}
+#fcapas .c0{background:#3a2e5c}#fcapas .c1{background:#5a3b2a}#fcapas .c2{background:#2b4a63}#fcapas .c3{background:#2d4f3a}
+#fcapas .log{margin-top:10px;min-height:120px}</style><script>(function(){var R=document.getElementById("fcapas");if(!R||R.dataset.on)return;R.dataset.on=1;(function(R){['click','pointerdown','touchstart','touchend'].forEach(function(t){R.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+R.addEventListener('keydown',function(e){var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||g==='TEXTAREA'||g==='BUTTON')e.stopPropagation()});})(R);
+var LENTO=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(q){return R.querySelector(q)}function $$(q){return Array.prototype.slice.call(R.querySelectorAll(q))}
+function espera(ms){return new Promise(function(r){setTimeout(r,LENTO?0:ms)})}
+var INFO=['<b>Aplicaciones</b>: programas en espacio de usuario. No tocan el hardware: le piden todo al kernel mediante <i>llamadas al sistema</i>.','<b>Shell</b>: un programa más. Lee la línea, expande comodines y variables, busca el comando en el PATH y lo lanza.','<b>Kernel</b>: el núcleo. Reparte la CPU entre procesos, administra la memoria, los sistemas de archivos y los dispositivos.','<b>Hardware</b>: solo el kernel habla directamente con él, a través de los controladores (drivers).'];
+var cs=$$('.capa');function marcar(i){cs.forEach(function(c,j){c.classList.toggle('on',j===i)});$('#fcapas-info').innerHTML=i>=0?INFO[i]:'Tocá una capa para ver qué hace.'}
+cs.forEach(function(c,i){c.onclick=function(){marcar(i)};c.onkeydown=function(e){if(e.key==='Enter')marcar(i)}});
+var PASOS=[[1,'bash   lee «ls» del teclado y busca /usr/bin/ls en el PATH'],[1,'bash   crea un proceso hijo (fork) y carga ls (exec)'],[0,'ls     necesita la lista de archivos: llamada al sistema getdents()'],[2,'kernel revisa permisos y consulta el sistema de archivos'],[3,'disco  entrega los bloques del directorio'],[2,'kernel devuelve los nombres al proceso ls'],[0,'ls     ordena y escribe en stdout: write()'],[2,'kernel manda el texto a la terminal'],[1,'bash   espera que ls termine y vuelve a mostrar el prompt $']];
+var corriendo=false;$('#fcapas-go').onclick=async function(){if(corriendo)return;corriendo=true;var L=$('#fcapas-log');L.textContent='';for(var k=0;k<PASOS.length;k++){marcar(PASOS[k][0]);L.textContent+=(k+1)+'. '+PASOS[k][1]+'\n';await espera(900)}marcar(-1);corriendo=false}
+})();</script></div>
+<p>La <strong>shell</strong> es un programa del espacio de usuario que lee órdenes, las interpreta y le pide al kernel que las ejecute. En Unix existen varias: sh, csh, ksh, zsh y <strong>bash</strong>, que es la más usada en GNU/Linux. <span class="cita">(Ortuño, 2025, sec. 3.3)</span></p>
+<div class="callout info"><b>Dato</b>Linux, en sentido estricto, es solo el kernel (Linus Torvalds, 1991). Las herramientas como bash, ls o grep vienen del proyecto GNU. Por eso se habla de <strong>GNU/Linux</strong> (Ortuño, 2025, sec. 1.2).</div>
+<h2 id="comandos">3. Anatomía de un comando y cómo pedir ayuda</h2>
+<p>Casi todo comando sigue la forma <code>nombre [opciones] [argumentos]</code>. Las opciones cortas llevan un guion (<code>-l</code>) y se pueden agrupar (<code>-la</code>); las largas llevan dos (<code>--all</code>).</p>
+<pre><code>ls -l --human-readable /var/log
+<span class="co"># │   │        │            └── argumento: sobre qué actúa</span>
+<span class="co"># │   │        └── opción larga</span>
+<span class="co"># │   └── opción corta</span>
+<span class="co"># └── comando</span></code></pre>
+<div class="scroll"><table><thead><tr><th>Herramienta</th><th>Uso</th></tr></thead><tbody><tr><td><code>man comando</code></td><td>Manual completo. Se navega con flechas, <code>/</code> busca, <code>q</code> sale.</td></tr><tr><td><code>comando --help</code></td><td>Resumen rápido de opciones.</td></tr><tr><td><code>apropos palabra</code></td><td>Busca comandos relacionados con una palabra.</td></tr><tr><td><code>type comando</code></td><td>Indica si es interno de bash, alias o un programa.</td></tr><tr><td><code>whatis comando</code></td><td>Una línea con la descripción.</td></tr></tbody></table></div>
+<p>Las secciones del manual se numeran: la 1 son comandos de usuario, la 5 formatos de archivos de configuración y la 8 comandos de administración. Por eso existe <code>man 5 passwd</code> además de <code>man passwd</code>. <span class="cita">(Rosen et al., 2006, cap. 2)</span></p>
+<h2 id="fhs">4. El árbol de directorios (FHS)</h2>
+<p>En Linux hay un único árbol que nace en la raíz <code>/</code>. Los discos, particiones y pendrives se <em>montan</em> en algún punto de ese árbol. La organización sigue el <em>Filesystem Hierarchy Standard</em> (FHS). <span class="cita">(Ortuño, 2025, sec. 13.2)</span></p>
+<div class="fig" id="farbol" role="group" aria-label="Rutas absolutas y relativas"><div class="ft">Figura interactiva · Rutas absolutas y relativas</div><p class="fsub">Elegí un destino y mirá cómo cambia la ruta relativa según dónde estés parado (borde celeste).</p><div class="grid2"><div id="farbol-t"></div><div>
+<div class="panel"><div class="fila"><span class="dim">Estás en (pwd)</span><code id="farbol-pwd"></code></div>
+<div class="fila"><span class="dim">Seleccionado</span><code id="farbol-sel">—</code></div>
+<div class="fila"><span class="dim">Ruta absoluta</span><code id="farbol-abs">—</code></div>
+<div class="fila"><span class="dim">Ruta relativa</span><code id="farbol-rel">—</code></div>
+<div class="fila"><span class="dim">Comando</span><code id="farbol-cmd">—</code></div></div>
+<div class="barra"><button id="farbol-aqui">📍 Pararme en el seleccionado</button></div>
+<div class="panel" id="farbol-info">Tocá un directorio o archivo.</div></div></div><style>#farbol ul{list-style:none;margin:0;padding-left:18px;border-left:1px dashed #444}
+#farbol>.grid2>div>ul{border:0;padding:0}
+#farbol li{margin:2px 0}
+#farbol .n{font:14px 'JetBrains Mono',monospace;background:none;border:0;padding:2px 6px;border-radius:6px;color:var(--txt,#e9e6df)}
+#farbol .n.dir::before{content:'▸ ';color:var(--ac,#ffb545)}
+#farbol .n.sel{background:var(--ac,#ffb545);color:#191a23}
+#farbol .n.pwd{outline:2px solid #7cc7ff}
+#farbol .fila{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;margin:4px 0}</style><script>(function(){var R=document.getElementById("farbol");if(!R||R.dataset.on)return;R.dataset.on=1;(function(R){['click','pointerdown','touchstart','touchend'].forEach(function(t){R.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+R.addEventListener('keydown',function(e){var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||g==='TEXTAREA'||g==='BUTTON')e.stopPropagation()});})(R);
+var LENTO=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(q){return R.querySelector(q)}function $$(q){return Array.prototype.slice.call(R.querySelectorAll(q))}
+function espera(ms){return new Promise(function(r){setTimeout(r,LENTO?0:ms)})}
+var T={n:'/',d:'Raíz: de acá cuelga todo, también los discos y pendrives montados.',h:[
+{n:'bin',d:'Programas básicos (hoy es un enlace a /usr/bin).'},
+{n:'etc',d:'Configuración de todo el sistema. Archivos de texto que solo root modifica.',h:[{n:'passwd',f:1,d:'Lista de cuentas de usuario.'},{n:'ssh',d:'Configuración de SSH.',h:[{n:'sshd_config',f:1,d:'Configuración del servidor SSH.'}]}]},
+{n:'home',d:'Directorios personales.',h:[{n:'ana',d:'Home de ana (~).',h:[{n:'apuntes',d:'',h:[{n:'bash.txt',f:1,d:'Un archivo de texto.'}]},{n:'fotos',d:''}]},{n:'beto',d:'Home de beto.'}]},
+{n:'root',d:'Home del usuario root (no confundir con /).'},
+{n:'tmp',d:'Temporales; se borran al reiniciar. Todos escriben (sticky bit).'},
+{n:'dev',d:'Dispositivos como archivos.',h:[{n:'sda',f:1,d:'El primer disco.'}]},
+{n:'var',d:'Datos que cambian.',h:[{n:'log',d:'Registros del sistema.',h:[{n:'auth.log',f:1,d:'Inicios de sesión y sudo.'}]},{n:'www',d:'Sitios web.'}]},
+{n:'usr',d:'Programas y bibliotecas instalados.',h:[{n:'bin',d:'La mayoría de los comandos.'}]}]};
+function rec(x,p){x.p=p==='/'?'/'+x.n:(p?p+'/'+x.n:'/');(x.h||[]).forEach(function(c){rec(c,x.p)})}rec(T,'');
+var pwd='/home/ana',sel=null,botones=[];
+function pintar(x){var li=document.createElement('li');var b=document.createElement('button');b.className='n'+(x.f?'':' dir');b.textContent=x.n+(x.f||x.n==='/'?'':'/');b.onclick=function(){elegir(x)};x.b=b;botones.push(x);li.appendChild(b);if(x.h){var ul=document.createElement('ul');x.h.forEach(function(c){ul.appendChild(pintar(c))});li.appendChild(ul)}return li}
+var ul=document.createElement('ul');ul.appendChild(pintar(T));$('#farbol-t').appendChild(ul);
+function rel(a,b){var A=a.split('/').filter(Boolean),B=b.split('/').filter(Boolean),i=0;while(i<A.length&&i<B.length&&A[i]===B[i])i++;var r=[];for(var k=i;k<A.length;k++)r.push('..');r=r.concat(B.slice(i));return r.length?r.join('/'):'.'}
+function act(){botones.forEach(function(x){x.b.classList.toggle('sel',x===sel);x.b.classList.toggle('pwd',x.p===pwd)});$('#farbol-pwd').textContent=pwd;
+if(!sel)return;$('#farbol-sel').textContent=sel.n;$('#farbol-abs').textContent=sel.p;var r=rel(pwd,sel.p);$('#farbol-rel').textContent=r;
+$('#farbol-cmd').textContent=sel.f?('cat '+r):('cd '+r);$('#farbol-info').innerHTML='<b>'+esc(sel.p)+'</b>: '+esc(sel.d||'Directorio.')+(sel.p.indexOf('/home/ana')===0&&pwd!=='/home/ana'?' · Desde cualquier lugar también podés escribir <code>'+esc(sel.p.replace('/home/ana','~'))+'</code>.':'')}
+function elegir(x){sel=x;act()}
+$('#farbol-aqui').onclick=function(){if(sel&&!sel.f){pwd=sel.p;act()}else $('#farbol-info').textContent='Solo te podés parar en un directorio.'};act();
+})();</script></div>
+<div class="scroll"><table><thead><tr><th>Directorio</th><th>Contenido</th></tr></thead><tbody><tr><td><code>/bin</code>, <code>/usr/bin</code></td><td>Programas de uso general</td></tr><tr><td><code>/sbin</code>, <code>/usr/sbin</code></td><td>Programas de administración</td></tr><tr><td><code>/etc</code></td><td>Archivos de configuración</td></tr><tr><td><code>/home</code></td><td>Carpetas personales</td></tr><tr><td><code>/root</code></td><td>Carpeta personal de root</td></tr><tr><td><code>/var</code></td><td>Datos que cambian: logs, colas, sitios web</td></tr><tr><td><code>/tmp</code></td><td>Archivos temporales</td></tr><tr><td><code>/dev</code></td><td>Dispositivos</td></tr><tr><td><code>/proc</code>, <code>/sys</code></td><td>Información del kernel en forma de archivos</td></tr><tr><td><code>/mnt</code>, <code>/media</code></td><td>Puntos de montaje</td></tr></tbody></table></div>
+<h3>Rutas absolutas y relativas</h3>
+<p>Una ruta <strong>absoluta</strong> empieza en <code>/</code> y es válida desde cualquier lugar. Una ruta <strong>relativa</strong> se interpreta desde el directorio actual. Los atajos <code>.</code> (actual), <code>..</code> (padre) y <code>~</code> (home) se usan en ambas.</p>
+<pre><code>pwd               <span class="co"> # /home/ana</span>
+cd ../pedro       <span class="co"> # relativa -&gt; /home/pedro</span>
+cd /var/log       <span class="co"> # absoluta</span>
+cd ~              <span class="co"> # vuelve a /home/ana</span>
+cd -              <span class="co"> # vuelve al directorio anterior</span></code></pre>
+<h2 id="archivos">5. Gestionar archivos y directorios</h2>
+<div class="scroll"><table><thead><tr><th>Comando</th><th>Acción</th><th>Opciones útiles</th></tr></thead><tbody><tr><td><code>ls</code></td><td>Listar</td><td><code>-l</code> largo, <code>-a</code> ocultos, <code>-h</code> tamaños, <code>-t</code> por fecha</td></tr><tr><td><code>mkdir</code></td><td>Crear carpeta</td><td><code>-p</code> crea toda la ruta</td></tr><tr><td><code>touch</code></td><td>Crear archivo vacío o actualizar fecha</td><td></td></tr><tr><td><code>cp</code></td><td>Copiar</td><td><code>-r</code> recursivo, <code>-i</code> pregunta, <code>-p</code> conserva permisos</td></tr><tr><td><code>mv</code></td><td>Mover o renombrar</td><td><code>-i</code> pregunta antes de pisar</td></tr><tr><td><code>rm</code></td><td>Borrar</td><td><code>-r</code> recursivo, <code>-i</code> pregunta, <code>-f</code> fuerza</td></tr><tr><td><code>rmdir</code></td><td>Borrar carpeta vacía</td><td></td></tr></tbody></table></div>
+<div class="callout alerta"><b>Sin papelera</b><code>rm</code> borra para siempre. Antes de usar un comodín con <code>rm</code>, probá el mismo patrón con <code>ls</code> para ver qué va a borrar.</div>
+<h3>Comodines y expansión de llaves</h3>
+<p>La shell expande los comodines <strong>antes</strong> de ejecutar el comando: <code>*</code> (cualquier cadena), <code>?</code> (un carácter) y <code>[...]</code> (un carácter del conjunto). Las llaves <code>{a,b}</code> y <code>{1..5}</code> generan palabras aunque los archivos no existan. <span class="cita">(Ortuño, 2025, sec. 9.2)</span></p>
+<pre><code>ls *.log                <span class="co"> # todos los .log</span>
+ls informe_202?.pdf     <span class="co"> # informe_2026.pdf, informe_2027.pdf</span>
+mkdir -p tp/{u1,u2,u3}  <span class="co"> # crea tres carpetas</span>
+touch dia{01..05}.txt   <span class="co"> # dia01.txt ... dia05.txt</span></code></pre>
+<h2 id="leer">6. Leer, buscar y editar texto</h2>
+<p>En Linux casi toda la configuración (<code>/etc</code>) y casi todos los registros (<code>/var/log</code>) son <strong>texto plano</strong>. Leerlos y buscar en ellos es la tarea diaria del administrador.</p>
+<div class="scroll"><table><thead><tr><th>Comando</th><th>Uso</th></tr></thead><tbody><tr><td><code>cat</code></td><td>Muestra el archivo entero</td></tr><tr><td><code>less</code></td><td>Paginador: flechas, <code>/</code> busca, <code>q</code> sale</td></tr><tr><td><code>head -n N</code></td><td>Primeras N líneas</td></tr><tr><td><code>tail -n N</code></td><td>Últimas N líneas; <code>-f</code> sigue el archivo en vivo</td></tr><tr><td><code>wc</code></td><td>Cuenta líneas (<code>-l</code>), palabras (<code>-w</code>) y bytes (<code>-c</code>)</td></tr></tbody></table></div>
+<h3>find: buscar archivos</h3>
+<pre><code>find /etc -name <span class="st">"*.conf"</span>            # por nombre
+find /var/log -type f -size +5M   <span class="co"> # por tipo y tamaño</span>
+find ~ -mtime -2                  <span class="co"> # modificados hace menos de 2 días</span>
+find /tmp -user ana -delete       <span class="co"> # de un usuario, y los borra</span></code></pre>
+<h3>grep: buscar dentro de los archivos</h3>
+<p><code>grep</code> imprime las líneas que coinciden con un patrón. Con <code>-E</code> acepta expresiones regulares extendidas. Es, junto con <code>find</code>, la herramienta de búsqueda más usada en administración. <span class="cita">(Ortuño, 2025, sec. 9.13)</span></p>
+<pre><code>grep -i <span class="st">'error'</span> /var/log/syslog
+grep -rn <span class="st">'PermitRootLogin'</span> /etc/ssh
+grep -v <span class="st">'^#'</span> /etc/fstab | grep -v <span class="st">'^$'</span>   # sin comentarios ni líneas vacías
+grep -E <span class="st">'^[a-z]+:x:[0-9]{4}:'</span> /etc/passwd # usuarios con UID de 4 cifras</code></pre>
+<h3>Editores y enlaces</h3>
+<p><strong>nano</strong> muestra los atajos abajo (<code>^O</code> guardar, <code>^X</code> salir). <strong>vim</strong> trabaja con modos: <code>i</code> para insertar, <code>Esc</code> para volver al modo normal, <code>:wq</code> para guardar y salir, <code>:q!</code> para salir sin guardar. Practicá con <code>vimtutor</code>.</p>
+<p>Un <strong>enlace simbólico</strong> (<code>ln -s destino nombre</code>) es un acceso directo a una ruta; si el destino desaparece, queda roto. Un <strong>enlace duro</strong> (<code>ln destino nombre</code>) es otro nombre para el mismo inodo: el contenido existe mientras quede algún nombre. <span class="cita">(Ortuño, 2025, sec. 9.7)</span></p>
+<h2 id="tuberias">7. Redirecciones, tuberías y filtros</h2>
+<p>Cada proceso nace con tres descriptores abiertos: 0 (entrada estándar), 1 (salida estándar) y 2 (salida de error). La shell permite redirigirlos a archivos o conectarlos entre procesos. <span class="cita">(Free Software Foundation, 2022, sec. 3.6)</span></p>
+<div class="fig" id="ftub" role="group" aria-label="Una tubería, etapa por etapa"><div class="ft">Figura interactiva · Una tubería, etapa por etapa</div><p class="fsub">Cada comando recibe por stdin la salida del anterior. Tocá una etapa para ver qué sale de ella.</p><div class="etapas" id="ftub-e"></div>
+<div class="barra"><button class="pri" id="ftub-play">▶ Reproducir paso a paso</button><span class="dim" id="ftub-n"></span></div>
+<pre class="out" id="ftub-out" aria-live="polite"></pre><style>#ftub .etapas{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#ftub .etapas .tubo{color:var(--ac,#ffb545);font:700 16px 'JetBrains Mono',monospace}
+#ftub .out{min-height:190px}
+#ftub .out div{animation:ftubin .35s ease both}
+@keyframes ftubin{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}</style><script>(function(){var R=document.getElementById("ftub");if(!R||R.dataset.on)return;R.dataset.on=1;(function(R){['click','pointerdown','touchstart','touchend'].forEach(function(t){R.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+R.addEventListener('keydown',function(e){var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||g==='TEXTAREA'||g==='BUTTON')e.stopPropagation()});})(R);
+var LENTO=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(q){return R.querySelector(q)}function $$(q){return Array.prototype.slice.call(R.querySelectorAll(q))}
+function espera(ms){return new Promise(function(r){setTimeout(r,LENTO?0:ms)})}
+var LOG=['10.0.0.7 GET /index.html','10.0.0.9 GET /notas.php','10.0.0.7 GET /logo.png','10.0.0.3 GET /index.html','10.0.0.7 GET /notas.php','10.0.0.9 GET /index.html','10.0.0.5 GET /index.html','10.0.0.7 GET /css/main.css'];
+var E=[['cat acceso.log',function(l){return l},'Muestra el archivo tal cual.'],
+['cut -d" " -f1',function(l){return l.map(function(x){return x.split(' ')[0]})},'Se queda con el campo 1 (la IP).'],
+['sort',function(l){return l.slice().sort()},'Ordena: las IP iguales quedan juntas.'],
+['uniq -c',function(l){var r=[],c=1;for(var i=0;i<l.length;i++){if(l[i]===l[i+1])c++;else{r.push(('      '+c).slice(-7)+' '+l[i]);c=1}}return r},'Cuenta repeticiones seguidas (por eso antes hay que ordenar).'],
+['sort -nr',function(l){return l.slice().sort(function(a,b){return parseInt(b)-parseInt(a)})},'Ordena por número, de mayor a menor.'],
+['head -3',function(l){return l.slice(0,3)},'Deja las 3 primeras líneas: el top 3 de visitantes.']];
+var outs=[];var d=LOG;E.forEach(function(x){d=x[1](d);outs.push(d)});
+var cont=$('#ftub-e');E.forEach(function(x,i){if(i){var t=document.createElement('span');t.className='tubo';t.textContent='|';cont.appendChild(t)}var b=document.createElement('button');b.className='mono';b.textContent=x[0];b.onclick=function(){ver(i)};cont.appendChild(b)});
+var bs=$$('#ftub-e button');
+async function ver(i,anim){bs.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});$('#ftub-n').textContent='Salida después de «'+E[i][0]+'»: '+E[i][2];var o=$('#ftub-out');o.innerHTML='';for(var k=0;k<outs[i].length;k++){var dv=document.createElement('div');dv.textContent=outs[i][k];dv.style.animationDelay=(anim?0:k*0.04)+'s';o.appendChild(dv);if(anim)await espera(90)}}
+var corr=false;$('#ftub-play').onclick=async function(){if(corr)return;corr=true;for(var i=0;i<E.length;i++){await ver(i,true);await espera(1300)}corr=false};ver(0);
+})();</script></div>
+<div class="scroll"><table><thead><tr><th>Operador</th><th>Efecto</th></tr></thead><tbody><tr><td><code>&gt; f</code></td><td>stdout al archivo f (lo pisa)</td></tr><tr><td><code>&gt;&gt; f</code></td><td>stdout al final de f</td></tr><tr><td><code>2&gt; f</code></td><td>stderr a f</td></tr><tr><td><code>&amp;&gt; f</code> o <code>&gt; f 2&gt;&amp;1</code></td><td>stdout y stderr a f</td></tr><tr><td><code>&lt; f</code></td><td>f entra por stdin</td></tr><tr><td><code>a | b</code></td><td>stdout de a entra como stdin de b</td></tr><tr><td><code>/dev/null</code></td><td>un «agujero negro» que descarta lo que recibe</td></tr></tbody></table></div>
+<p>La tubería fue introducida en Unix en 1973 a propuesta de Doug McIlroy y resume la filosofía del sistema: programas pequeños que hacen una sola cosa y se combinan. <span class="cita">(Rosen et al., 2006, cap. 1)</span></p>
+<div class="scroll"><table><thead><tr><th>Filtro</th><th>Ejemplo</th><th>Resultado</th></tr></thead><tbody><tr><td><code>sort</code></td><td><code>sort -t: -k3 -n /etc/passwd</code></td><td>ordena por UID</td></tr><tr><td><code>uniq -c</code></td><td><code>sort | uniq -c</code></td><td>cuenta repetidos</td></tr><tr><td><code>cut</code></td><td><code>cut -d: -f1,7</code></td><td>columnas 1 y 7</td></tr><tr><td><code>tr</code></td><td><code>tr ':' ' '</code></td><td>cambia : por espacio</td></tr><tr><td><code>tee</code></td><td><code>... | tee salida.txt</code></td><td>muestra y guarda</td></tr><tr><td><code>xargs</code></td><td><code>find . -name '*.tmp' | xargs rm</code></td><td>pasa líneas como argumentos</td></tr><tr><td><code>awk</code></td><td><code>awk -F: '$3&gt;=1000{print $1}'</code></td><td>filtra por columnas</td></tr></tbody></table></div>
+<pre><code><span class="co"># Ranking de shells del sistema</span>
+cut -d: -f7 /etc/passwd | sort | uniq -c | sort -rn
+
+<span class="co"># Top 5 de IP con intentos fallidos de SSH</span>
+grep <span class="st">'Failed password'</span> /var/log/auth.log | grep -oE <span class="st">'([0-9]{1,3}\.){3}[0-9]{1,3}'</span> \
+  | sort | uniq -c | sort -rn | head -5</code></pre>
+<h2 id="entorno">8. Variables de entorno, PATH y alias</h2>
+<p>Las variables de entorno son pares nombre=valor que heredan los procesos. Algunas importantes: <code>HOME</code>, <code>USER</code>, <code>SHELL</code>, <code>PWD</code>, <code>LANG</code> y <code>PATH</code>, la lista de carpetas donde bash busca los ejecutables. <span class="cita">(Ortuño, 2025, sec. 9.4.1)</span></p>
+<pre><code>echo <span class="nu">$PATH</span>
+<span class="et">export</span> PATH=<span class="st">"$PATH:$HOME/bin"</span>   # agrega una carpeta
+alias ll=<span class="st">'ls -lah'</span>
+alias ..=<span class="st">'cd ..'</span>
+<span class="co"># Para que duren, se agregan al final de ~/.bashrc</span>
+source ~/.bashrc</code></pre>
+<div class="callout ok"><b>Buena práctica</b>Creá <code>~/bin</code>, agregala al PATH y guardá ahí tus scripts. En la unidad 2 los vas a poder ejecutar desde cualquier carpeta.</div>
+<h2 id="videotutoriales">9. Videotutoriales de la unidad</h2>
+<style>
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:14px 0 8px}
+.vid{background:var(--sup);border:1px solid var(--linea);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.vid .pant{position:relative;aspect-ratio:16/9;background:#0e0f15 radial-gradient(circle at 50% 50%,#2a2c3a,#0e0f15 70%);border:0;padding:0;width:100%;cursor:pointer;display:block}
+.vid .pant img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .2s}
+.vid .pant:hover img{opacity:1}
+.vid .pant .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:#e62117;display:grid;place-items:center;box-shadow:0 4px 18px #0008}
+.vid .pant .play::after{content:'';border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.vid .pant .dur{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;font:600 12px var(--f-mono);padding:2px 6px;border-radius:5px}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.vid .info b{font-size:15px;line-height:1.35}
+.vid .info .can{font-size:13px;color:var(--txt2)}
+.vid .info p{font-size:14px;margin:4px 0 6px;color:var(--txt)}
+.vid .info a{font-size:13px;margin-top:auto}
+.vclase{font:600 13px var(--f-mono);color:var(--uc,var(--ac));margin:30px 0 0}
+.vclase+h3{margin-top:4px}
+.vaviso{display:none}
+.vaviso.si{display:block}
+</style><p>Videos cortos en español para repasar cada clase de la unidad. Tocá la imagen y el video se reproduce acá mismo. Están todos juntos en <a href="videos.html">la página de videotutoriales de la unidad</a>. Revisados en diciembre de 2026; si alguno deja de estar disponible, avisá al profesor.</p><div class="callout info vaviso"><b>Los videos necesitan que el curso esté en una dirección web</b>YouTube no reproduce videos insertados en páginas abiertas como archivo (doble clic) ni dentro de la vista previa de claude.ai. Abrí el curso desde su dirección web, o en esta computadora con <code>ver-curso-con-videos.bat</code> (Windows) o <code>bash ver-curso-con-videos.sh</code> (Linux/Mac), que lo abren en <code>http://localhost:8000</code>.</div><p class="vclase" id="c02">Clase 02</p><h3>El sistema operativo, el kernel y la shell</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="3epohkSc0b4" data-t="¿Qué es el Kernel? ¿Para qué sirve?" aria-label="Reproducir: ¿Qué es el Kernel? ¿Para qué sirve?"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/3epohkSc0b4/hqdefault.jpg"><span class="play"></span><span class="dur">10:00</span></button><div class="info"><b>¿Qué es el Kernel? ¿Para qué sirve?</b><span class="can">Aprendiendo con Marga · 10:00</span><p>El núcleo del sistema operativo y su relación con el hardware y los programas.</p></div></article><article class="vid"><button class="pant" data-id="BTcj8H_zixs" data-t="Pierde el miedo a la línea de comandos: guía de terminal Linux desde 0" aria-label="Reproducir: Pierde el miedo a la línea de comandos: guía de terminal Linux desde 0"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/BTcj8H_zixs/hqdefault.jpg"><span class="play"></span><span class="dur">15:54</span></button><div class="info"><b>Pierde el miedo a la línea de comandos: guía de terminal Linux desde 0</b><span class="can">XgamerCode · 15:54</span><p>Primeros comandos y cómo pedir ayuda en la terminal.</p></div></article></div>
+<p class="vclase" id="c03">Clase 03</p><h3>Navegar el árbol de directorios</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="He2RtHFXvrw" data-t="Cuál es la estructura de directorios en Linux" aria-label="Reproducir: Cuál es la estructura de directorios en Linux"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/He2RtHFXvrw/hqdefault.jpg"><span class="play"></span><span class="dur">7:46</span></button><div class="info"><b>Cuál es la estructura de directorios en Linux</b><span class="can">InfoRed · 7:46</span><p>Recorrido corto por /, /etc, /home, /var, /usr y compañía.</p></div></article><article class="vid"><button class="pant" data-id="LUitZgkuj9I" data-t="Estructura de directorios en Linux | FHS" aria-label="Reproducir: Estructura de directorios en Linux | FHS"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/LUitZgkuj9I/hqdefault.jpg"><span class="play"></span><span class="dur">22:06</span></button><div class="info"><b>Estructura de directorios en Linux | FHS</b><span class="can">FernuDev · 22:06</span><p>Versión más completa del estándar FHS, carpeta por carpeta.</p></div></article></div>
+<p class="vclase" id="c04">Clase 04</p><h3>Ver, buscar y editar archivos de texto</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="8Bc3U-an1pA" data-t="Aprende grep en Linux en menos de 10 minutos" aria-label="Reproducir: Aprende grep en Linux en menos de 10 minutos"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/8Bc3U-an1pA/hqdefault.jpg"><span class="play"></span><span class="dur">9:09</span></button><div class="info"><b>Aprende grep en Linux en menos de 10 minutos</b><span class="can">etercloud · 9:09</span><p>Buscar texto dentro de archivos con grep y sus opciones más usadas.</p></div></article><article class="vid"><button class="pant" data-id="PlFIF88w3Y8" data-t="¡Aprende el comando find con ejemplos!" aria-label="Reproducir: ¡Aprende el comando find con ejemplos!"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/PlFIF88w3Y8/hqdefault.jpg"><span class="play"></span><span class="dur">18:35</span></button><div class="info"><b>¡Aprende el comando find con ejemplos!</b><span class="can">AprendoLinux · 18:35</span><p>Buscar archivos por nombre, tipo, tamaño y fecha.</p></div></article><article class="vid"><button class="pant" data-id="KEHRQ6n9NUk" data-t="Cómo usar vim y nano en Linux (¿cuál es mejor?)" aria-label="Reproducir: Cómo usar vim y nano en Linux (¿cuál es mejor?)"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/KEHRQ6n9NUk/hqdefault.jpg"><span class="play"></span><span class="dur">13:20</span></button><div class="info"><b>Cómo usar vim y nano en Linux (¿cuál es mejor?)</b><span class="can">TheGoodHacker · 13:20</span><p>Editar archivos de configuración desde la consola.</p></div></article></div>
+<p class="vclase" id="c05">Clase 05</p><h3>Redirecciones, tuberías y filtros</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="1nr7-QSXGo0" data-t="Redireccionamiento y pipes (tuberías) || Linux básico" aria-label="Reproducir: Redireccionamiento y pipes (tuberías) || Linux básico"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/1nr7-QSXGo0/hqdefault.jpg"><span class="play"></span><span class="dur">7:00</span></button><div class="info"><b>Redireccionamiento y pipes (tuberías) || Linux básico</b><span class="can">Jose Morales · 7:00</span><p>stdin, stdout, stderr, &gt;, &gt;&gt;, 2&gt; y el operador |.</p></div></article><article class="vid"><button class="pant" data-id="Hsno6279tik" data-t="Cómo hacer pipes o tuberías en Linux" aria-label="Reproducir: Cómo hacer pipes o tuberías en Linux"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/Hsno6279tik/hqdefault.jpg"><span class="play"></span><span class="dur">4:54</span></button><div class="info"><b>Cómo hacer pipes o tuberías en Linux</b><span class="can">El Rincón del Hacker · 4:54</span><p>Encadenar comandos para filtrar la salida de otro.</p></div></article><article class="vid"><button class="pant" data-id="ABgLEKFhlZE" data-t="Curso de BASH y terminal desde cero en español (curso completo)" aria-label="Reproducir: Curso de BASH y terminal desde cero en español (curso completo)"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/ABgLEKFhlZE/hqdefault.jpg"><span class="play"></span><span class="dur">5 h 51 min</span></button><div class="info"><b>Curso de BASH y terminal desde cero en español (curso completo)</b><span class="can">MoureDev by Brais Moure · 5 h 51 min</span><p>Para profundizar: curso largo de terminal y bash, ideal para ver por partes.</p></div></article></div><script>
+(()=>{const SITIO='https://adelvalle2010.github.io/curso-administrador-de-sistemas-operativos/';const loc=location.protocol==='file:';const bloq=/claude\.ai$|claudeusercontent\.com$|claude\.site$|claudemcpcontent\.com$/.test(location.hostname);
+const sinWeb=(loc&&!SITIO)||bloq;
+document.querySelectorAll('.vaviso').forEach(a=>{if(sinWeb)a.classList.add('si')});
+document.querySelectorAll('.vid .pant').forEach(b=>{b.addEventListener('click',()=>{const id=b.dataset.id;
+const f=document.createElement('iframe');f.title=b.dataset.t;
+f.src=(loc&&SITIO)?SITIO.replace(/\/?$/,'/')+'videos/reproductor.html?v='+encodeURIComponent(id):'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&hl=es';
+f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+b.replaceWith(f)})});
+document.querySelectorAll('.vid img').forEach(i=>{i.addEventListener('error',()=>i.remove())})})();
+</script>
+<h2 id="referencias">Referencias</h2><ul class="refs"><li>Free Software Foundation (2022). <i>GNU Bash Reference Manual</i> (v. 5.2). https://www.gnu.org/software/bash/manual/</li><li>Hertzog, R. y Mas, R. (2020). <i>El manual del Administrador de Debian</i> (ed. Debian Buster). Freexian SARL.</li><li>Ortuño Pérez, M. A. (2025). <i>Laboratorio de Administración y Gestión de Redes y Sistemas</i>. Universidad Rey Juan Carlos, GSyC. Licencia CC BY-SA 4.0.</li><li>Rosen, K. H., Host, D. A., Klee, R. y Rosinski, R. R. (2006). <i>UNIX: The Complete Reference</i> (2.ª ed.). McGraw Hill.</li><li>Silberschatz, A., Galvin, P. B. y Gagne, G. (2018). <i>Operating System Concepts</i> (10.ª ed.). Wiley.</li><li>Tanenbaum, A. S. y Bos, H. (2015). <i>Modern Operating Systems</i> (4.ª ed.). Pearson / Prentice-Hall.</li></ul>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+}</script>
+</body></html>

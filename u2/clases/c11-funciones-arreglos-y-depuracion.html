@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 11 · Funciones, arreglos y depuración</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ==== TOKENS DEL THEME (reemplazar por el bloque elegido en references/themes.md) ==== */
+:root{
+  --bg:#191a23; --sup:#21222e; --linea:#32343f;
+  --txt:#e9e6df; --txt2:#9d9a92;
+  --ac:#ffb545; --ac2:#ff7b54;
+  --f-tit:'Inter',system-ui,sans-serif;
+  --f-txt:'Inter',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+/* ==== FIN TOKENS ==== */
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:var(--f-txt);overflow:hidden}
+#escenario{position:fixed;inset:0;display:grid;place-items:center}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;padding:64px 80px;display:none;flex-direction:column;justify-content:center;gap:24px;background:var(--bg);overflow:hidden}
+.slide.activa{display:flex;animation:entra .28s ease}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+h1{font-family:var(--f-tit);font-size:64px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h2{font-family:var(--f-tit);font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+h3{font-family:var(--f-tit);font-size:28px;font-weight:600;color:var(--ac)}
+p,li{font-size:26px;line-height:1.5;color:var(--txt)}
+.chico{font-size:20px;color:var(--txt2)}
+strong{color:var(--ac)}
+em{color:var(--ac2);font-style:normal;font-weight:600}
+ul,ol{padding-left:1.2em;display:flex;flex-direction:column;gap:14px}
+li::marker{color:var(--ac)}
+
+/* --- portada --- */
+.portada{justify-content:center;gap:20px;background:
+  radial-gradient(900px 500px at 80% -10%, color-mix(in srgb,var(--ac) 16%, transparent), transparent 70%),
+  radial-gradient(700px 400px at 0% 110%, color-mix(in srgb,var(--ac2) 14%, transparent), transparent 70%), var(--bg)}
+.portada .kicker{font-family:var(--f-mono);font-size:20px;color:var(--ac);letter-spacing:.18em;text-transform:uppercase}
+.portada .sub{font-size:28px;color:var(--txt2);max-width:900px}
+.portada .pie{margin-top:28px;font-size:20px;color:var(--txt2);font-family:var(--f-mono)}
+
+/* --- divisoria de sección --- */
+.seccion{justify-content:center;background:var(--sup)}
+.seccion .num{font-family:var(--f-mono);font-size:120px;font-weight:700;color:var(--ac);opacity:.35;line-height:1}
+.seccion h2{font-size:56px}
+
+/* --- dos columnas / comparación --- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.caja{background:var(--sup);border:1px solid var(--linea);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.caja h3{font-size:24px}
+.caja.ok{border-color:color-mix(in srgb,var(--ac) 55%,transparent)}
+.caja.mal{border-color:color-mix(in srgb,var(--ac2) 55%,transparent)}
+.caja.mal h3{color:var(--ac2)}
+
+/* --- código estilo terminal --- */
+pre{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:22px 24px;overflow:hidden;
+  font-family:var(--f-mono);font-size:20px;line-height:1.5;position:relative}
+pre.barra{padding-top:44px}
+pre.barra::before{content:'';position:absolute;top:16px;left:20px;width:10px;height:10px;border-radius:50%;
+  background:var(--ac2);box-shadow:18px 0 0 var(--ac), 36px 0 0 var(--txt2)}
+pre .et{color:var(--ac)}      /* etiquetas / keywords */
+pre .st{color:var(--ac2)}     /* strings */
+pre .co{color:var(--txt2);font-style:italic} /* comentarios */
+pre .nu{color:var(--ac2)}
+code{font-family:var(--f-mono);background:var(--sup);border:1px solid var(--linea);
+  border-radius:6px;padding:1px 7px;font-size:.92em;color:var(--ac)}
+pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit}
+
+/* --- tabla --- */
+table{width:100%;border-collapse:collapse;font-size:22px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--linea)}
+th{font-family:var(--f-tit);color:var(--ac);font-size:20px;text-transform:uppercase;letter-spacing:.06em}
+tbody tr:nth-child(even){background:var(--sup)}
+
+/* --- callouts --- */
+.nota{border-left:4px solid var(--ac);background:var(--sup);padding:20px 24px;border-radius:0 14px 14px 0;font-size:23px}
+.nota.alerta{border-color:var(--ac2)}
+.nota b{color:var(--ac)}
+
+/* --- datos / métricas --- */
+.metricas{display:grid;grid-auto-flow:column;gap:28px}
+.metrica{background:var(--sup);border:1px solid var(--linea);border-radius:16px;padding:24px;text-align:center}
+.metrica .n{font-family:var(--f-tit);font-size:56px;font-weight:800;color:var(--ac);line-height:1}
+.metrica .r{font-size:18px;color:var(--txt2);margin-top:8px}
+.barras{display:flex;flex-direction:column;gap:14px}
+.barra-fila{display:grid;grid-template-columns:220px 1fr 90px;align-items:center;gap:16px;font-size:21px}
+.barra-fila .track{height:22px;background:var(--sup);border-radius:99px;overflow:hidden}
+.barra-fila .fill{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:99px}
+
+/* --- cierre --- */
+.cierre{justify-content:center;text-align:center;align-items:center}
+.cierre h2{font-size:52px}
+
+/* --- fragmentos (aparecen de a uno) --- */
+.paso{opacity:.12;transition:opacity .25s ease, transform .25s ease;transform:translateY(6px)}
+.paso.visible{opacity:1;transform:none}
+
+/* --- cromo de la interfaz --- */
+#barra{position:fixed;left:0;right:0;bottom:0;height:4px;background:var(--linea);z-index:10}
+#progreso{height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .25s}
+#contador{position:fixed;right:18px;bottom:16px;font-family:var(--f-mono);font-size:14px;color:var(--txt2);z-index:11}
+#ayuda{position:fixed;left:18px;bottom:16px;font-family:var(--f-mono);font-size:13px;color:var(--txt2);opacity:.55;z-index:11}
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:var(--sup);
+  border-top:2px solid var(--ac);padding:20px 26px 30px;font-size:16px;line-height:1.6;color:var(--txt);display:none;z-index:12}
+#notas.abierto{display:block}
+.notas-slide{display:none}
+#indice{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 94%,#000);z-index:20;display:none;
+  grid-template-columns:repeat(4,1fr);gap:18px;padding:28px;overflow:auto;align-content:start}
+#indice.abierto{display:grid}
+.mini{position:relative;width:100%;aspect-ratio:16/9;border:2px solid var(--linea);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--bg)}
+.mini:hover,.mini.actual{border-color:var(--ac)}
+.mini .wrap{position:absolute;top:0;left:0;width:1280px;height:720px;transform-origin:top left;pointer-events:none}
+.mini .wrap .slide{display:flex}
+.mini .et-num{position:absolute;right:6px;bottom:4px;font-family:var(--f-mono);font-size:11px;color:var(--txt2);z-index:2}
+
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;height:auto}
+  #escenario{position:static;display:block}
+  #deck{transform:none!important;width:1280px;height:auto}
+  .slide{position:relative;display:flex!important;break-after:page;page-break-after:always;height:720px}
+  .paso{opacity:1!important;transform:none!important}
+  #barra,#contador,#ayuda,#notas,#indice{display:none!important}
+}
+
+.reto{background:radial-gradient(700px 360px at 100% 0%, color-mix(in srgb,var(--ac2) 16%, transparent), transparent 70%),var(--bg)}
+.reto .kicker{font-family:var(--f-mono);font-size:18px;color:var(--ac2);letter-spacing:.18em}
+pre .nu{color:#7cc7ff}
+.agenda{display:grid;grid-template-columns:150px 1fr;gap:10px 24px;font-size:22px}
+.agenda .h{font-family:var(--f-mono);color:var(--ac)}
+.cita{font-size:17px;color:var(--txt2);font-family:var(--f-mono)}
+pre,code{font-variant-ligatures:none}
+</style>
+</head>
+<body>
+<div id="escenario"><div id="deck">
+
+<section class="slide portada">
+  <span class="kicker">CLASE 11 · U2 SCRIPTING</span>
+  <h1>Las funciones convierten un script largo en piezas que se entienden</h1>
+  <p class="sub">Funciones, arreglos, depuración y el arranque del proyecto integrador.</p>
+  <p class="pie">Prof. Andrés del Valle · UTU · 3.º BT TI Bilingüe · 2027</p>
+</section>
+
+<section class="slide">
+  <h2>Así usamos las 3 horas de hoy</h2>
+  <div class="agenda"><div class="h">0:00–0:15</div><div>Caso: el script de 200 líneas que nadie se anima a tocar</div><div class="h">0:15–0:55</div><div>Funciones y local</div><div class="h">0:55–1:20</div><div>Arreglos</div><div class="h">1:20–1:35</div><div>Recreo</div><div class="h">1:35–2:15</div><div>Depuración y ShellCheck</div><div class="h">2:15–3:00</div><div>Lanzamiento del proyecto integrador</div></div>
+</section>
+
+<section class="slide">
+  <h2>Definir y llamar una función</h2>
+<pre class="barra"><code>mostrar_usuario() {
+    <span class="et">local</span> u=<span class="st">"$1"</span>                 # variable <span class="et">local</span>
+    grep -q <span class="st">"^$u:"</span> /etc/passwd || <span class="et">return</span> 1
+    getent passwd <span class="st">"$u"</span> | cut -d: -f1,3,6
+}
+
+mostrar_usuario ana || echo <span class="st">"no existe"</span></code></pre>
+</section>
+
+<section class="slide">
+  <h2>return y exit no son lo mismo</h2>
+  <div class="cols">
+    <div class="caja ok"><h3>return N</h3><p>Termina la <strong>función</strong> con código N. El script sigue.</p></div>
+    <div class="caja mal"><h3>exit N</h3><p>Termina <strong>todo el script</strong> con código N.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Para devolver un dato, la función lo imprime</h2>
+  <p>El código de retorno solo va de 0 a 255. Un texto se captura con <code>$( )</code>: <code>home=$(obtener_home ana)</code>.</p>
+</section>
+
+<section class="slide">
+  <h2>Arreglos indexados y asociativos</h2>
+<pre class="barra"><code>servicios=(ssh nginx cron)
+echo <span class="st">"${servicios[0]}"</span>      # ssh
+echo <span class="st">"${#servicios[@]}"</span>     # 3
+<span class="et">for</span> s <span class="et">in</span> <span class="st">"${servicios[@]}"</span>; <span class="et">do</span> systemctl is-active <span class="st">"$s"</span>; <span class="et">done</span>
+
+<span class="et">declare</span> -A puerto=([ssh]=22 [http]=80)
+echo <span class="st">"${puerto[ssh]}"</span>        # 22</code></pre>
+</section>
+
+<section class="slide">
+  <h2>Cinturón de seguridad para tus scripts</h2>
+<pre class="barra"><code>#!/bin/bash
+set -euo pipefail  <span class="co"> # cortar ante errores y variables sin definir</span>
+<span class="co"># ...</span>
+bash -x script.sh  <span class="co"> # ejecutar mostrando cada línea</span></code></pre>
+  <p class="chico"><code>shellcheck script.sh</code> analiza el código y avisa errores comunes (instalalo con apt).</p>
+</section>
+
+<section class="slide">
+  <h2>Errores que ShellCheck atrapa</h2>
+  <table>
+    <thead><tr><th>Aviso</th><th>Problema</th></tr></thead>
+    <tbody>
+      <tr><td>SC2086</td><td>variable sin comillas: se parte en palabras</td></tr>
+      <tr><td>SC2164</td><td><code>cd</code> sin <code>|| exit</code></td></tr>
+      <tr><td>SC2034</td><td>variable asignada que nunca se usa</td></tr>
+      <tr><td>SC2006</td><td>usar comillas invertidas en vez de <code>$( )</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide seccion">
+  <span class="num">PI</span>
+  <h2>Arranca el proyecto integrador</h2>
+  <div class="notas-slide">Presentar la consigna del proyecto (portal &gt; Proyecto integrador). Armar equipos de 3 o 4 y elegir el tipo de servicio que van a montar.</div>
+</section>
+
+<section class="slide">
+  <h2>El proyecto en cuatro entregas</h2>
+  <ol>
+    <li class="paso"><strong>E1 · Scripts de administración</strong> (después de la U4).</li>
+    <li class="paso"><strong>E2 · Usuarios, permisos y seguridad</strong> (después de la U5).</li>
+    <li class="paso"><strong>E3 · Despliegue en contenedores</strong> (después de la U8).</li>
+    <li class="paso"><strong>Final · Defensa grupal e individual</strong> (noviembre).</li>
+  </ol>
+</section>
+
+<section class="slide reto">
+  <span class="kicker">MANOS A LA TERMINAL</span>
+  <h2>Refactorizar con funciones</h2>
+  <p>Reescribí admUserInfo y admGroupInfo usando funciones (educatica! v03, v04 y v05).</p>
+  <ol><li class="paso"><code>mostrar_lista</code> y <code>mostrar_info usuario</code> sin usar variables globales.</li><li class="paso">Repetí la consulta mientras el usuario escriba algo (v04).</li><li class="paso"><code>muestraGrupoVacio</code> y <code>muestraGrupoMiembros</code> reciben la línea del grupo.</li><li class="paso">Pasalos por ShellCheck hasta que no queden avisos.</li></ol>
+</section>
+
+<section class="slide cierre">
+  <h2>Código ordenado es código que se puede mantener</h2>
+  <p>Funciones chicas, variables locales y ShellCheck limpio.</p>
+  <p class="chico">Próxima clase: procesos (U3).</p>
+</section>
+
+</div></div>
+
+<div id="indice"></div>
+<div id="notas"></div>
+<div id="barra"><div id="progreso"></div></div>
+<div id="contador"></div>
+<div id="ayuda">← → navegar · ESC índice · N notas · P imprimir</div>
+
+<script>
+(function(){
+  const deck=document.getElementById('deck');
+  const slides=[...deck.querySelectorAll('.slide')];
+  const elProg=document.getElementById('progreso');
+  const elCont=document.getElementById('contador');
+  const elNotas=document.getElementById('notas');
+  const elIndice=document.getElementById('indice');
+  let i=0, f=0, indiceListo=false;
+
+  const pasos=s=>[...s.querySelectorAll('.paso')];
+
+  function escalar(){
+    const k=Math.min(innerWidth/1280, innerHeight/720);
+    deck.style.transform='scale('+k+')';
+  }
+
+  function pintar(){
+    slides.forEach((s,n)=>s.classList.toggle('activa',n===i));
+    const ps=pasos(slides[i]);
+    ps.forEach((p,n)=>p.classList.toggle('visible',n<f));
+    elProg.style.width=((i)/(slides.length-1||1)*100)+'%';
+    elCont.textContent=(i+1)+' / '+slides.length;
+    const nota=slides[i].querySelector('.notas-slide');
+    elNotas.innerHTML=nota?nota.innerHTML:'<span style="opacity:.5">Sin notas para esta diapositiva.</span>';
+    elIndice.querySelectorAll('.mini').forEach((m,n)=>m.classList.toggle('actual',n===i));
+    if(location.hash!=='#/'+(i+1)) history.replaceState(null,'','#/'+(i+1));
+  }
+
+  function ir(n){ i=Math.max(0,Math.min(slides.length-1,n)); f=pasos(slides[i]).length?0:0; pintar(); }
+
+  function avanzar(){
+    const ps=pasos(slides[i]);
+    if(f<ps.length){ f++; pintar(); return; }
+    if(i<slides.length-1){ i++; f=0; pintar(); }
+  }
+  function retroceder(){
+    if(f>0){ f--; pintar(); return; }
+    if(i>0){ i--; f=pasos(slides[i]).length; pintar(); }
+  }
+
+  function armarIndice(){
+    if(indiceListo) return;
+    slides.forEach((s,n)=>{
+      const box=document.createElement('div');
+      box.className='mini'; box.dataset.n=n;
+      const wrap=document.createElement('div'); wrap.className='wrap';
+      const cl=s.cloneNode(true); cl.classList.add('activa');
+      cl.querySelectorAll('.paso').forEach(p=>p.classList.add('visible'));
+      wrap.appendChild(cl); box.appendChild(wrap);
+      const et=document.createElement('span'); et.className='et-num'; et.textContent=n+1;
+      box.appendChild(et);
+      box.addEventListener('click',()=>{ ir(n); elIndice.classList.remove('abierto'); });
+      elIndice.appendChild(box);
+    });
+    addEventListener('resize',ajustarMinis);
+    indiceListo=true;
+  }
+
+  // Hay que escalar DESPUÉS de que el panel sea visible: si está en display:none,
+  // clientWidth vale 0 y las miniaturas quedan en blanco.
+  function ajustarMinis(){
+    elIndice.querySelectorAll('.mini').forEach(m=>{
+      m.querySelector('.wrap').style.transform='scale('+(m.clientWidth/1280)+')';
+    });
+  }
+
+  addEventListener('keydown',e=>{
+    const k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();avanzar()}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();retroceder()}
+    else if(k==='Home'){ir(0)} else if(k==='End'){ir(slides.length-1)}
+    else if(k==='Escape'){armarIndice();elIndice.classList.toggle('abierto');
+      if(elIndice.classList.contains('abierto')) ajustarMinis();
+      pintar()}
+    else if(k==='n'||k==='N'){elNotas.classList.toggle('abierto')}
+    else if(k==='p'||k==='P'){print()}
+    else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  });
+
+  let x0=null;
+  addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  addEventListener('touchend',e=>{
+    if(x0===null)return; const dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>50){ dx<0?avanzar():retroceder(); } x0=null;
+  },{passive:true});
+  document.getElementById('escenario').addEventListener('click',e=>{
+    if(elIndice.classList.contains('abierto'))return;
+    (e.clientX < innerWidth*0.25) ? retroceder() : avanzar();
+  });
+
+  const desdeHash=()=>{
+    const h=parseInt((location.hash.match(/\d+/)||[1])[0],10);
+    return isNaN(h)?0:h-1;
+  };
+  addEventListener('hashchange',()=>{ const n=desdeHash(); if(n!==i) ir(n); });
+
+  addEventListener('resize',escalar);
+  escalar();
+  ir(desdeHash());
+})();
+</script>
+</body>
+</html>

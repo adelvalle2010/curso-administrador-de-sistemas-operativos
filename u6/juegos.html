@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juegos de repaso · Máquinas virtuales</title>
+<meta name="claude:search" content="Actividades lúdicas para repasar Máquinas virtuales en Linux: Memotest de virtualización, ¿Verdad o mito virtual?. Se juegan en el navegador, individualmente o proyectados en clase por equipos, con puntaje y animaciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 22px}
+.tabs button{font:600 15px var(--f-txt);background:var(--sup);color:var(--txt);border:1px solid var(--linea);border-radius:999px;padding:10px 18px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--ac);color:#191a23;border-color:var(--ac)}
+.juego{display:none}.juego.on{display:block;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hud{display:flex;gap:18px;flex-wrap:wrap;font:14px var(--f-mono);color:var(--txt2);margin:10px 0 16px;align-items:center}
+.hud b{color:var(--ac);font-size:18px}
+/* memotest */
+.memo{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.carta{perspective:800px;height:110px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit}
+.carta .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.carta.v .in,.carta.ok .in{transform:rotateY(180deg)}
+.carta .f,.carta .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:grid;place-items:center;padding:10px;text-align:center;font-size:14px;border:1px solid var(--linea)}
+.carta .f{background:repeating-linear-gradient(45deg,var(--sup),var(--sup) 8px,var(--sup2) 8px,var(--sup2) 16px);font:700 26px var(--f-mono);color:var(--ac)}
+.carta .b{background:var(--bg);transform:rotateY(180deg)}.carta.ok .b{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.carta .b.cmd{font-family:var(--f-mono);color:var(--ac);font-size:15px}
+/* jeopardy */
+.tablero{display:grid;gap:8px}
+.tablero .cat{font:700 13px var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ac);text-align:center;padding:10px 4px;background:var(--sup);border-radius:10px;display:grid;place-items:center}
+.tablero button{font:800 26px var(--f-txt);color:var(--ac);background:var(--sup2);border:1px solid var(--linea);border-radius:10px;min-height:64px;cursor:pointer;transition:transform .15s}
+.tablero button:hover:not(:disabled){transform:scale(1.04);border-color:var(--ac)}.tablero button:disabled{opacity:.18;cursor:default}
+.equipos{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.eq{background:var(--sup);border:1px solid var(--linea);border-radius:12px;padding:10px 14px;min-width:130px}
+.eq input{background:transparent;border:0;color:var(--txt);font:600 15px var(--f-txt);width:100%}
+.eq .pts{font:800 26px var(--f-txt);color:var(--ac)}
+.modal{position:fixed;inset:0;background:rgba(10,10,15,.86);display:none;place-items:center;z-index:30;padding:16px}
+.modal.on{display:grid}
+.modal .card{max-width:760px;width:100%;background:var(--sup);border:1px solid var(--ac);border-radius:18px;padding:clamp(20px,4vw,40px);animation:pop .3s}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.modal h2{margin-top:0;font-size:clamp(22px,3vw,32px);line-height:1.25}
+.modal .resp{display:none;margin-top:14px;padding:14px;border-left:4px solid var(--ok);background:var(--bg);border-radius:0 10px 10px 0;font-size:18px}
+.modal .resp.on{display:block}
+.fila-btn{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+/* parsons */
+.parsons{display:grid;gap:14px}
+.linea-p{display:flex;gap:8px;align-items:center;background:#0f1016;border:1px solid var(--linea);border-radius:10px;padding:8px 10px;font:14.5px var(--f-mono);cursor:grab;user-select:none}
+.linea-p.drag{opacity:.4}.linea-p.ok{border-color:var(--ok)}.linea-p.mal{border-color:var(--mal)}
+.linea-p .t{flex:1;white-space:pre}.linea-p button{background:var(--sup);border:1px solid var(--linea);color:var(--txt2);border-radius:6px;width:34px;height:34px;cursor:pointer}
+/* contrarreloj */
+.cr{max-width:720px;margin:0 auto;text-align:center}
+.cr .afirm{font-size:clamp(20px,2.6vw,26px);min-height:110px;display:grid;place-items:center;background:var(--sup);border:1px solid var(--linea);border-radius:18px;padding:20px;margin:12px 0}
+.cr .reloj{height:10px;border-radius:99px;background:var(--sup);overflow:hidden}.cr .reloj i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--ac),var(--mal));width:100%;transition:width 1s linear}
+.cr .vf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cr .vf button{font:800 22px var(--f-txt);border-radius:14px;padding:18px;border:0;cursor:pointer;min-height:64px}
+.cr .v{background:var(--ok);color:#0f1016}.cr .f{background:var(--mal);color:#0f1016}
+.cr .afirm.ok{border-color:var(--ok)}.cr .afirm.mal{border-color:var(--mal)}
+/* escape */
+.esc-sala{background:var(--sup);border:1px solid var(--linea);border-radius:18px;padding:clamp(18px,3vw,30px);margin:14px 0}
+.esc-sala .cand{font:700 13px var(--f-mono);color:var(--ac2);letter-spacing:.1em}
+.esc-in{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.esc-in input{flex:1;min-width:200px;font:16px var(--f-mono);background:#0f1016;color:var(--txt);border:1px solid var(--linea);border-radius:10px;padding:12px}
+.candados{display:flex;gap:8px;font-size:26px;margin:8px 0}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}</style></head>
+<body style="--uc:#8f7cf6">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span><span>U6 · Máquinas virtuales</span></nav>
+<header class="hero"><div class="u">U6 · Máquinas virtuales · 2.1 Conceptos fundamentales e implementación de máquinas virtuales</div><h1>Juegos de repaso · Máquinas virtuales</h1><p>Para repasar jugando: solos, en parejas o proyectado en clase por equipos.</p></header>
+<main class="wrap">
+<div class="tabs" id="tabs" role="tablist"></div><div id="juegos"></div>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+
+const G=[{"tipo": "memotest", "nombre": "Memotest de virtualización", "pares": [["Hipervisor tipo 1", "Corre sobre el hardware"], ["Hipervisor tipo 2", "Corre sobre un SO"], ["Anfitrión", "Presta los recursos"], ["Invitado", "SO dentro de la MV"], ["Instantánea", "Estado al que se vuelve"], ["NAT", "La VM sale oculta tras el host"], ["Puente", "La VM aparece en la LAN"], ["Solo anfitrión", "Host ↔ VMs sin internet"], ["Paravirtualización", "El invitado coopera"], ["`.vdi`", "Disco de VirtualBox"]]}, {"tipo": "contrarreloj", "nombre": "¿Verdad o mito virtual?", "items": [["VirtualBox es tipo 2.", true, ""], ["KVM está integrado en el kernel Linux.", true, ""], ["Una MV no puede tener más de una placa de red.", false, "VirtualBox admite hasta 8."], ["La emulación es más rápida que la virtualización asistida.", false, ""], ["VT-x es una extensión de Intel para virtualizar.", true, ""], ["Restaurar una instantánea borra los cambios posteriores.", true, ""], ["Los contenedores incluyen su propio kernel.", false, "Usan el del anfitrión."], ["La nube pública se basa en virtualización.", true, ""], ["En modo red interna la VM tiene internet.", false, ""], ["Clonar una VM duplica su disco.", true, "Salvo clones enlazados."]]}];const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+const mezclar=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const tabs=document.getElementById('tabs');
+G.forEach((g,i)=>{const b=document.createElement('button');b.textContent=g.nombre;b.setAttribute('role','tab');b.onclick=()=>ver(i);tabs.appendChild(b)});
+function ver(i){[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));document.querySelectorAll('.juego').forEach((d,j)=>d.classList.toggle('on',i===j));}
+const M={
+memotest(el,g){let t0,timer,mov=0,par=0,abiertas=[],bloq=false;
+ function iniciar(){clearInterval(timer);mov=0;par=0;abiertas=[];t0=null;
+  const cartas=mezclar(g.pares.flatMap((p,i)=>[{i,txt:p[0],cmd:true},{i,txt:p[1]}]));
+  el.innerHTML=`<p>${fmt(g.intro||'Encontrá cada comando con su descripción.')}</p><div class="hud">Movimientos <b id="mv">0</b> Parejas <b id="pr">0/${g.pares.length}</b> Tiempo <b id="tm">0 s</b><button class="btn sec" id="re">Reiniciar</button></div><div class="memo">${cartas.map((c,k)=>`<button class="carta" data-i="${c.i}" aria-label="Carta ${k+1}"><div class="in"><div class="f">?</div><div class="b ${c.cmd?'cmd':''}">${fmt(c.txt)}</div></div></button>`).join('')}</div>`;
+  el.querySelector('#re').onclick=iniciar;
+  el.querySelectorAll('.carta').forEach(c=>c.onclick=()=>{if(bloq||c.classList.contains('v')||c.classList.contains('ok'))return;
+   if(!t0){t0=Date.now();timer=setInterval(()=>el.querySelector('#tm').textContent=Math.round((Date.now()-t0)/1000)+' s',500)}
+   c.classList.add('v');abiertas.push(c);if(abiertas.length===2){mov++;el.querySelector('#mv').textContent=mov;const[a,b]=abiertas;
+    if(a.dataset.i===b.dataset.i){setTimeout(()=>{a.classList.add('ok');b.classList.add('ok');par++;el.querySelector('#pr').textContent=par+'/'+g.pares.length;
+     if(par===g.pares.length){clearInterval(timer);el.querySelector('.hud').insertAdjacentHTML('beforeend','<b>🏆 ¡Completo!</b>')}},300);abiertas=[]}
+    else{bloq=true;setTimeout(()=>{a.classList.remove('v');b.classList.remove('v');abiertas=[];bloq=false},950)}}})}
+ iniciar()},
+jeopardy(el,g){const usados=new Set();let pts=[0,0,0,0];const vals=[100,200,300,400,500];
+ el.innerHTML=`<p>${fmt(g.intro||'Para proyectar en clase. Cada equipo elige categoría y valor; el docente marca si acertó.')}</p>
+ <div class="equipos">${[0,1,2,3].map(k=>`<div class="eq"><input value="Equipo ${k+1}" aria-label="Nombre del equipo ${k+1}"><div class="pts" id="p${k}">0</div></div>`).join('')}</div>
+ <div class="tablero" style="grid-template-columns:repeat(${g.cats.length},minmax(0,1fr))">${g.cats.map(c=>`<div class="cat">${esc(c.nombre)}</div>`).join('')}
+ ${vals.map((v,f)=>g.cats.map((c,k)=>`<button data-c="${k}" data-f="${f}">${v}</button>`).join('')).join('')}</div>
+ <div class="modal" id="mj"><div class="card"><div class="hud" id="mjv"></div><h2 id="mjq"></h2><div class="resp" id="mjr"></div>
+ <div class="fila-btn"><button class="btn sec" id="ver">Mostrar respuesta</button></div><div class="fila-btn" id="mjeq"></div><div class="fila-btn"><button class="btn sec" id="cerrar">Nadie acertó · cerrar</button></div></div></div>`;
+ const mj=el.querySelector('#mj');let actual=null;
+ el.querySelectorAll('.tablero button').forEach(b=>b.onclick=()=>{const c=+b.dataset.c,f=+b.dataset.f,q=g.cats[c].q[f];actual={b,v:vals[f]};
+  el.querySelector('#mjv').innerHTML=`${esc(g.cats[c].nombre)} · <b>${vals[f]}</b>`;el.querySelector('#mjq').innerHTML=fmt(q[0]);const r=el.querySelector('#mjr');r.innerHTML=fmt(q[1]);r.classList.remove('on');
+  el.querySelector('#mjeq').innerHTML=[0,1,2,3].map(k=>`<button class="btn" data-k="${k}">+${vals[f]} ${esc(el.querySelectorAll('.eq input')[k].value)}</button>`).join('');
+  el.querySelectorAll('#mjeq button').forEach(x=>x.onclick=()=>{const k=+x.dataset.k;pts[k]+=actual.v;el.querySelector('#p'+k).textContent=pts[k];cerrar()});
+  mj.classList.add('on')});
+ const cerrar=()=>{mj.classList.remove('on');if(actual){actual.b.disabled=true}};
+ el.querySelector('#ver').onclick=()=>el.querySelector('#mjr').classList.add('on');el.querySelector('#cerrar').onclick=cerrar;
+ addEventListener('keydown',e=>{if(e.key==='Escape')mj.classList.remove('on')})},
+parsons(el,g){let k=0;
+ function cargar(){const p=g.problemas[k];const lineas=mezclar(p.lineas.map((t,i)=>({t,i})));
+  el.innerHTML=`<div class="hud">Problema <b>${k+1}/${g.problemas.length}</b></div><p>${fmt(p.consigna)}</p><div class="parsons" id="pl">${lineas.map(l=>`<div class="linea-p" draggable="true" data-i="${l.i}"><span class="t">${esc(l.t)}</span><button aria-label="Subir">↑</button><button aria-label="Bajar">↓</button></div>`).join('')}</div>
+  <div class="fila-btn"><button class="btn" id="chk">Comprobar</button><button class="btn sec" id="nx">${k+1<g.problemas.length?'Siguiente problema':'Volver al primero'}</button></div><div id="pf"></div>`;
+  const pl=el.querySelector('#pl');let arr=null;
+  pl.querySelectorAll('.linea-p').forEach(d=>{d.addEventListener('dragstart',()=>{arr=d;d.classList.add('drag')});d.addEventListener('dragend',()=>{d.classList.remove('drag')});
+   d.addEventListener('dragover',ev=>{ev.preventDefault();if(arr&&arr!==d){const r=d.getBoundingClientRect();pl.insertBefore(arr,ev.clientY<r.top+r.height/2?d:d.nextSibling)}});
+   const[up,dn]=d.querySelectorAll('button');up.onclick=()=>{if(d.previousElementSibling)pl.insertBefore(d,d.previousElementSibling)};dn.onclick=()=>{if(d.nextElementSibling)pl.insertBefore(d.nextElementSibling,d)}});
+  el.querySelector('#chk').onclick=()=>{const ds=[...pl.children];let bien=0;ds.forEach((d,j)=>{const ok=p.lineas[j]===p.lineas[+d.dataset.i];d.classList.toggle('ok',ok);d.classList.toggle('mal',!ok);if(ok)bien++});
+   el.querySelector('#pf').innerHTML=`<div class="callout ${bien===ds.length?'ok':'alerta'}"><b>${bien===ds.length?'¡Script correcto!':bien+' de '+ds.length+' líneas en su lugar'}</b>${bien===ds.length?fmt(p.exp||''):'Las líneas en rojo están fuera de lugar. Movelas y volvé a comprobar.'}</div>`};
+  el.querySelector('#nx').onclick=()=>{k=(k+1)%g.problemas.length;cargar()}}
+ cargar()},
+contrarreloj(el,g){let t,seg,pts,racha,mejor=0,cola,actual;
+ el.innerHTML=`<div class="cr"><p>${fmt(g.intro||'60 segundos. ¿Verdadero o falso? Cada acierto suma y la racha multiplica.')}</p><div class="hud" style="justify-content:center">Puntos <b id="cp">0</b> Racha <b id="cra">x1</b> Récord <b id="crm">0</b></div>
+ <div class="reloj"><i id="crr"></i></div><div class="afirm" id="cra2">Presioná «Empezar».</div><div class="vf"><button class="v" id="bv">Verdadero (V)</button><button class="f" id="bf">Falso (F)</button></div><p><button class="btn sec" id="cst">Empezar</button></p><div id="crx"></div></div>`;
+ const A=el.querySelector('#cra2');const errores=[];
+ function sig(){if(!cola.length)cola=mezclar(g.items);actual=cola.pop();A.className='afirm';A.innerHTML=fmt(actual[0])}
+ function resp(v){if(!actual||seg<=0)return;const ok=v===actual[1];if(ok){racha++;pts+=10*Math.min(racha,5)}else{racha=0;errores.push(actual)}
+  A.classList.add(ok?'ok':'mal');el.querySelector('#cp').textContent=pts;el.querySelector('#cra').textContent='x'+Math.max(1,Math.min(racha,5));setTimeout(sig,250)}
+ el.querySelector('#bv').onclick=()=>resp(true);el.querySelector('#bf').onclick=()=>resp(false);
+ addEventListener('keydown',ev=>{if(!el.classList.contains('on'))return;if(ev.key==='v'||ev.key==='V')resp(true);if(ev.key==='f'||ev.key==='F')resp(false)});
+ el.querySelector('#cst').onclick=()=>{clearInterval(t);seg=60;pts=0;racha=0;errores.length=0;cola=mezclar(g.items);el.querySelector('#crx').innerHTML='';el.querySelector('#cp').textContent=0;sig();
+  const r=el.querySelector('#crr');r.style.width='100%';t=setInterval(()=>{seg--;r.style.width=(seg/60*100)+'%';if(seg<=0){clearInterval(t);mejor=Math.max(mejor,pts);el.querySelector('#crm').textContent=mejor;
+   A.innerHTML=`⏱ ¡Tiempo! Hiciste <b>${pts}</b> puntos.`;actual=null;el.querySelector('#crx').innerHTML=errores.length?'<div class="callout info" style="text-align:left"><b>Para repasar</b><ul>'+errores.map(x=>`<li>${fmt(x[0])} → <b>${x[1]?'Verdadero':'Falso'}</b>. ${fmt(x[2]||'')}</li>`).join('')+'</ul></div>':''}},1000)}},
+escape(el,g){let k=0;
+ function sala(){const s=g.salas[k];if(!s){el.innerHTML=`<div class="esc-sala"><h2>🔓 ¡Escaparon!</h2><p>${fmt(g.final||'Resolvieron todos los candados.')}</p><button class="btn" id="rr">Jugar de nuevo</button></div>`;el.querySelector('#rr').onclick=()=>{k=0;sala()};return}
+  el.innerHTML=`<p>${fmt(g.intro||'')}</p><div class="candados">${g.salas.map((_,j)=>j<k?'🔓':'🔒').join('')}</div><div class="esc-sala"><div class="cand">CANDADO ${k+1} DE ${g.salas.length}</div><h2>${esc(s.titulo)}</h2><p>${fmt(s.texto)}</p>${s.pre?`<pre><code>${esc(s.pre)}</code></pre>`:''}
+  <div class="esc-in"><input id="er" aria-label="Respuesta" autocomplete="off" spellcheck="false" placeholder="Respuesta"><button class="btn" id="eok">Abrir candado</button><button class="btn sec" id="epi">Pista</button></div><div id="efb"></div></div>`;
+  const r=el.querySelector('#er');const go=()=>{const norm=x=>x.trim().replace(/\s+/g,' ').toLowerCase();if(s.ok.some(a=>norm(a)===norm(r.value))){k++;sala()}else{el.querySelector('.esc-sala').classList.add('shake');setTimeout(()=>el.querySelector('.esc-sala')?.classList.remove('shake'),400);el.querySelector('#efb').innerHTML='<p style="color:var(--mal)">El candado no cede. Revisá y probá otra vez.</p>'}};
+  el.querySelector('#eok').onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()};el.querySelector('#epi').onclick=()=>el.querySelector('#efb').innerHTML=`<p class="callout info"><b>Pista</b>${fmt(s.pista)}</p>`}
+ sala()}
+};
+G.forEach((g,i)=>{const d=document.createElement('section');d.className='juego';d.setAttribute('role','tabpanel');document.getElementById('juegos').appendChild(d);M[g.tipo](d,g)});
+ver(0);
+}</script>
+</body></html>

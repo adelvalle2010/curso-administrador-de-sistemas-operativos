@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 20 · Permisos: rwx, chmod, chown y umask</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ==== TOKENS DEL THEME (reemplazar por el bloque elegido en references/themes.md) ==== */
+:root{
+  --bg:#191a23; --sup:#21222e; --linea:#32343f;
+  --txt:#e9e6df; --txt2:#9d9a92;
+  --ac:#ffb545; --ac2:#ff7b54;
+  --f-tit:'Inter',system-ui,sans-serif;
+  --f-txt:'Inter',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+/* ==== FIN TOKENS ==== */
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:var(--f-txt);overflow:hidden}
+#escenario{position:fixed;inset:0;display:grid;place-items:center}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;padding:64px 80px;display:none;flex-direction:column;justify-content:center;gap:24px;background:var(--bg);overflow:hidden}
+.slide.activa{display:flex;animation:entra .28s ease}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+h1{font-family:var(--f-tit);font-size:64px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h2{font-family:var(--f-tit);font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+h3{font-family:var(--f-tit);font-size:28px;font-weight:600;color:var(--ac)}
+p,li{font-size:26px;line-height:1.5;color:var(--txt)}
+.chico{font-size:20px;color:var(--txt2)}
+strong{color:var(--ac)}
+em{color:var(--ac2);font-style:normal;font-weight:600}
+ul,ol{padding-left:1.2em;display:flex;flex-direction:column;gap:14px}
+li::marker{color:var(--ac)}
+
+/* --- portada --- */
+.portada{justify-content:center;gap:20px;background:
+  radial-gradient(900px 500px at 80% -10%, color-mix(in srgb,var(--ac) 16%, transparent), transparent 70%),
+  radial-gradient(700px 400px at 0% 110%, color-mix(in srgb,var(--ac2) 14%, transparent), transparent 70%), var(--bg)}
+.portada .kicker{font-family:var(--f-mono);font-size:20px;color:var(--ac);letter-spacing:.18em;text-transform:uppercase}
+.portada .sub{font-size:28px;color:var(--txt2);max-width:900px}
+.portada .pie{margin-top:28px;font-size:20px;color:var(--txt2);font-family:var(--f-mono)}
+
+/* --- divisoria de sección --- */
+.seccion{justify-content:center;background:var(--sup)}
+.seccion .num{font-family:var(--f-mono);font-size:120px;font-weight:700;color:var(--ac);opacity:.35;line-height:1}
+.seccion h2{font-size:56px}
+
+/* --- dos columnas / comparación --- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.caja{background:var(--sup);border:1px solid var(--linea);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.caja h3{font-size:24px}
+.caja.ok{border-color:color-mix(in srgb,var(--ac) 55%,transparent)}
+.caja.mal{border-color:color-mix(in srgb,var(--ac2) 55%,transparent)}
+.caja.mal h3{color:var(--ac2)}
+
+/* --- código estilo terminal --- */
+pre{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:22px 24px;overflow:hidden;
+  font-family:var(--f-mono);font-size:20px;line-height:1.5;position:relative}
+pre.barra{padding-top:44px}
+pre.barra::before{content:'';position:absolute;top:16px;left:20px;width:10px;height:10px;border-radius:50%;
+  background:var(--ac2);box-shadow:18px 0 0 var(--ac), 36px 0 0 var(--txt2)}
+pre .et{color:var(--ac)}      /* etiquetas / keywords */
+pre .st{color:var(--ac2)}     /* strings */
+pre .co{color:var(--txt2);font-style:italic} /* comentarios */
+pre .nu{color:var(--ac2)}
+code{font-family:var(--f-mono);background:var(--sup);border:1px solid var(--linea);
+  border-radius:6px;padding:1px 7px;font-size:.92em;color:var(--ac)}
+pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit}
+
+/* --- tabla --- */
+table{width:100%;border-collapse:collapse;font-size:22px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--linea)}
+th{font-family:var(--f-tit);color:var(--ac);font-size:20px;text-transform:uppercase;letter-spacing:.06em}
+tbody tr:nth-child(even){background:var(--sup)}
+
+/* --- callouts --- */
+.nota{border-left:4px solid var(--ac);background:var(--sup);padding:20px 24px;border-radius:0 14px 14px 0;font-size:23px}
+.nota.alerta{border-color:var(--ac2)}
+.nota b{color:var(--ac)}
+
+/* --- datos / métricas --- */
+.metricas{display:grid;grid-auto-flow:column;gap:28px}
+.metrica{background:var(--sup);border:1px solid var(--linea);border-radius:16px;padding:24px;text-align:center}
+.metrica .n{font-family:var(--f-tit);font-size:56px;font-weight:800;color:var(--ac);line-height:1}
+.metrica .r{font-size:18px;color:var(--txt2);margin-top:8px}
+.barras{display:flex;flex-direction:column;gap:14px}
+.barra-fila{display:grid;grid-template-columns:220px 1fr 90px;align-items:center;gap:16px;font-size:21px}
+.barra-fila .track{height:22px;background:var(--sup);border-radius:99px;overflow:hidden}
+.barra-fila .fill{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:99px}
+
+/* --- cierre --- */
+.cierre{justify-content:center;text-align:center;align-items:center}
+.cierre h2{font-size:52px}
+
+/* --- fragmentos (aparecen de a uno) --- */
+.paso{opacity:.12;transition:opacity .25s ease, transform .25s ease;transform:translateY(6px)}
+.paso.visible{opacity:1;transform:none}
+
+/* --- cromo de la interfaz --- */
+#barra{position:fixed;left:0;right:0;bottom:0;height:4px;background:var(--linea);z-index:10}
+#progreso{height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .25s}
+#contador{position:fixed;right:18px;bottom:16px;font-family:var(--f-mono);font-size:14px;color:var(--txt2);z-index:11}
+#ayuda{position:fixed;left:18px;bottom:16px;font-family:var(--f-mono);font-size:13px;color:var(--txt2);opacity:.55;z-index:11}
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:var(--sup);
+  border-top:2px solid var(--ac);padding:20px 26px 30px;font-size:16px;line-height:1.6;color:var(--txt);display:none;z-index:12}
+#notas.abierto{display:block}
+.notas-slide{display:none}
+#indice{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 94%,#000);z-index:20;display:none;
+  grid-template-columns:repeat(4,1fr);gap:18px;padding:28px;overflow:auto;align-content:start}
+#indice.abierto{display:grid}
+.mini{position:relative;width:100%;aspect-ratio:16/9;border:2px solid var(--linea);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--bg)}
+.mini:hover,.mini.actual{border-color:var(--ac)}
+.mini .wrap{position:absolute;top:0;left:0;width:1280px;height:720px;transform-origin:top left;pointer-events:none}
+.mini .wrap .slide{display:flex}
+.mini .et-num{position:absolute;right:6px;bottom:4px;font-family:var(--f-mono);font-size:11px;color:var(--txt2);z-index:2}
+
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;height:auto}
+  #escenario{position:static;display:block}
+  #deck{transform:none!important;width:1280px;height:auto}
+  .slide{position:relative;display:flex!important;break-after:page;page-break-after:always;height:720px}
+  .paso{opacity:1!important;transform:none!important}
+  #barra,#contador,#ayuda,#notas,#indice{display:none!important}
+}
+
+.reto{background:radial-gradient(700px 360px at 100% 0%, color-mix(in srgb,var(--ac2) 16%, transparent), transparent 70%),var(--bg)}
+.reto .kicker{font-family:var(--f-mono);font-size:18px;color:var(--ac2);letter-spacing:.18em}
+pre .nu{color:#7cc7ff}
+.agenda{display:grid;grid-template-columns:150px 1fr;gap:10px 24px;font-size:22px}
+.agenda .h{font-family:var(--f-mono);color:var(--ac)}
+.cita{font-size:17px;color:var(--txt2);font-family:var(--f-mono)}
+pre,code{font-variant-ligatures:none}
+</style>
+</head>
+<body>
+<div id="escenario"><div id="deck">
+
+<section class="slide portada">
+  <span class="kicker">CLASE 20 · U5 SEGURIDAD</span>
+  <h1>Nueve letras deciden quién puede leer, escribir o ejecutar</h1>
+  <p class="sub">Permisos rwx, chmod, chown y umask.</p>
+  <p class="pie">Prof. Andrés del Valle · UTU · 3.º BT TI Bilingüe · 2027</p>
+</section>
+
+<section class="slide">
+  <h2>Así usamos las 3 horas de hoy</h2>
+  <div class="agenda"><div class="h">0:00–0:15</div><div>Caso: las notas que todos podían leer</div><div class="h">0:15–0:55</div><div>Leer los permisos en ls -l</div><div class="h">0:55–1:30</div><div>chmod simbólico y octal</div><div class="h">1:30–1:45</div><div>Recreo</div><div class="h">1:45–2:40</div><div>Carpetas por equipo</div><div class="h">2:40–3:00</div><div>chown, umask y cierre</div></div>
+</section>
+
+<section class="slide">
+  <h2>La planilla de notas estaba en una carpeta que cualquiera podía leer</h2>
+  <p>Nadie la hackeó: los permisos estaban mal. La mayoría de los problemas de seguridad son de configuración, no de ataques sofisticados.</p>
+</section>
+
+<section class="slide">
+  <h2>Cómo se leen</h2>
+<pre class="barra"><code>-rwxr-x---  1 ana docentes 4096 ago 16 notas.sh
+│└┬┘└┬┘└┬┘     │    │
+│ │  │  │      │    └ grupo dueño
+│ │  │  │      └ usuario dueño
+│ │  │  └ otros: nada
+│ │  └ grupo: leer y ejecutar
+│ └ dueño: leer, escribir y ejecutar
+└ tipo: - archivo, d directorio, l enlace</code></pre>
+</section>
+
+<section class="slide">
+  <h2>r, w y x no significan lo mismo en carpetas</h2>
+  <table>
+    <thead><tr><th>Permiso</th><th>En un archivo</th><th>En un directorio</th></tr></thead>
+    <tbody>
+      <tr><td>r</td><td>leer el contenido</td><td>listar los nombres</td></tr>
+      <tr><td>w</td><td>modificarlo</td><td>crear, borrar y renombrar adentro</td></tr>
+      <tr><td>x</td><td>ejecutarlo</td><td>entrar (cd) y acceder a lo de adentro</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <h2>Cada permiso es un número</h2>
+  <div class="metricas"><div class="metrica"><div class="n">4</div><div class="r">r · leer</div></div><div class="metrica"><div class="n">2</div><div class="r">w · escribir</div></div><div class="metrica"><div class="n">1</div><div class="r">x · ejecutar</div></div></div>
+  <p class="chico">Se suman por grupo: rwx = 7, r-x = 5, rw- = 6, r-- = 4.</p>
+</section>
+
+<section class="slide">
+  <h2>chmod en dos idiomas</h2>
+  <table>
+    <thead><tr><th>Simbólico</th><th>Octal</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td><code>chmod u+x s.sh</code></td><td>—</td><td>agrega ejecución al dueño</td></tr>
+      <tr><td><code>chmod go-w f</code></td><td>—</td><td>quita escritura a grupo y otros</td></tr>
+      <tr><td><code>chmod u=rwx,g=rx,o= s.sh</code></td><td><code>chmod 750 s.sh</code></td><td>rwxr-x---</td></tr>
+      <tr><td><code>chmod a=r f</code></td><td><code>chmod 444 f</code></td><td>r--r--r--</td></tr>
+      <tr><td>—</td><td><code>chmod 640 notas.csv</code></td><td>rw-r-----</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <h2>Cambiar el dueño</h2>
+<pre class="barra"><code>sudo chown ana notas.csv           <span class="co"> # dueño</span>
+sudo chown ana:docentes notas.csv  <span class="co"> # dueño y grupo</span>
+sudo chgrp docentes notas.csv      <span class="co"> # solo grupo</span>
+sudo chown -R www-data:www-data /var/www/feria</code></pre>
+</section>
+
+<section class="slide">
+  <h2>umask decide los permisos de lo que todavía no existe</h2>
+  <p>Con umask <code>022</code>, los archivos nuevos nacen <code>644</code> y las carpetas <code>755</code>. Con <code>027</code>, nacen <code>640</code> y <code>750</code>.</p>
+  <div class="nota">Se resta de 666 (archivos) y 777 (carpetas). Ortuño (2025, sec. 9.16.3).</div>
+</section>
+
+<section class="slide figslide"><h2>Root, dueño, grupo y otros, en ese orden</h2><style>
+.fig{border:1px solid var(--linea,#32343f);background:var(--sup,#21222e);border-radius:14px;padding:16px 18px;margin:20px 0;color:var(--txt,#e9e6df);font-size:15px;line-height:1.45;text-align:left}
+.fig *{box-sizing:border-box}
+.fig .ft{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ac,#ffb545);margin-bottom:4px}
+.fig .fsub{font-size:13.5px;color:var(--txt2,#a19e96);margin:0 0 12px}
+.fig button,.fig select,.fig input{font:600 13.5px Inter,system-ui,sans-serif;border-radius:8px;border:1px solid var(--linea,#32343f);background:#2a2c3a;color:var(--txt,#e9e6df);padding:6px 11px;cursor:pointer}
+.fig input[type=text]{font-family:'JetBrains Mono',monospace;cursor:text;min-width:220px}
+.fig input[type=range]{padding:0;accent-color:var(--ac,#ffb545)}
+.fig button:hover{border-color:var(--ac,#ffb545)}
+.fig button.pri{background:var(--ac,#ffb545);color:#191a23;border-color:transparent}
+.fig button[aria-pressed=true]{background:color-mix(in srgb,var(--ac,#ffb545) 25%,#2a2c3a);border-color:var(--ac,#ffb545)}
+.fig .barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.fig .panel{background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;font-size:14px;min-height:44px}
+.fig .mono,.fig code{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none}
+.fig pre{margin:0;font:13.5px/1.5 'JetBrains Mono',monospace;background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow:auto;font-variant-ligatures:none}
+.fig pre::before,.fig pre::after{content:none!important;display:none!important}
+.fig table th,.fig table td{text-transform:none;letter-spacing:0}
+.fig .ok{color:#4fd18b}.fig .mal{color:#ff6b7a}.fig .dim{color:var(--txt2,#a19e96)}
+.fig .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.fig .grid2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fig *{transition:none!important;animation:none!important}}
+@media print{.fig .barra,.fig button{display:none!important}.fig{break-inside:avoid}}
+.slide.figslide{padding:34px 56px;justify-content:flex-start;gap:12px}.slide.figslide h2{font-size:34px;margin:0}
+.slide .fig{margin:0;font-size:16px;zoom:1.3;max-height:470px;overflow:auto}
+.slide #fproc,.slide #farbol{zoom:1.05;max-height:500px}
+.slide .fig p,.slide .fig li{font-size:inherit!important;line-height:1.45!important;margin:0 0 6px}.slide .fig p.fsub{font-size:13.5px!important}.slide .fig table{font-size:11px!important;width:100%}.slide .fig th,.slide .fig td{font-size:11px!important;background:none}.slide .fig td{background:#2a2c3a}.slide .fig td.si{background:var(--ac,#ffb545)}.slide .fig .fsub{margin-bottom:6px}.slide .fig pre{font-size:14.5px}
+</style><div class="fig" id="facc" role="group" aria-label="¿Quién puede hacer qué?"><div class="ft">Figura interactiva · ¿Quién puede hacer qué?</div><p class="fsub">El kernel decide en orden: root, dueño, grupo y otros. Cambiá los permisos y probá con distintas personas.</p><div class="bits"><span class="dim" style="font-size:22px">-</span><span id="facc-b"></span><span class="mono" style="font-size:15px;margin-left:10px">ana profes informe.sh</span><span class="mono dim" style="font-size:15px;margin-left:8px" id="facc-oct"></span></div>
+<p class="dim" style="margin:4px 0 0;font-size:13px">Tocá cada letra para prender o apagar el permiso. Naranja: dueño · celeste: grupo · rosa: otros.</p>
+<div class="barra"><select id="facc-u" aria-label="Usuario"><option value="ana">ana (dueña)</option><option value="beto">beto (grupo profes)</option><option value="carla">carla (otros)</option><option value="root">root</option></select>
+<select id="facc-a" aria-label="Acción"><option value="0">leer (cat)</option><option value="1">escribir (nano)</option><option value="2">ejecutar (./informe.sh)</option></select><button class="pri" id="facc-go">¿Puede?</button></div>
+<div class="grid2"><div class="pasos" id="facc-p"><div>1 · ¿Es root?</div><div>2 · ¿Es el dueño del archivo?</div><div>3 · ¿Está en el grupo del archivo?</div><div>4 · Si no, usa los permisos de «otros»</div></div><div class="panel" id="facc-r" aria-live="polite"></div></div><style>#facc .bits{display:flex;gap:3px;font:700 22px 'JetBrains Mono',monospace;align-items:center;flex-wrap:wrap}
+#facc .bit{width:34px;height:40px;border-radius:7px;border:1px solid var(--linea,#32343f);background:#2a2c3a;color:var(--txt,#e9e6df);font:inherit;padding:0}
+#facc .bit.g0{box-shadow:inset 0 -4px 0 #ffb545}#facc .bit.g1{box-shadow:inset 0 -4px 0 #7cc7ff}#facc .bit.g2{box-shadow:inset 0 -4px 0 #d65db1}
+#facc .pasos div{padding:5px 8px;border-radius:7px;margin:3px 0;opacity:.4;transition:all .3s}#facc .pasos div.on{opacity:1;background:#2a2c3a}
+#facc .ver{font:800 20px Inter,sans-serif}</style><script>(function(){var R=document.getElementById("facc");if(!R||R.dataset.on)return;R.dataset.on=1;(function(R){['click','pointerdown','touchstart','touchend'].forEach(function(t){R.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+R.addEventListener('keydown',function(e){var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||g==='TEXTAREA'||g==='BUTTON')e.stopPropagation()});})(R);
+var LENTO=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(q){return R.querySelector(q)}function $$(q){return Array.prototype.slice.call(R.querySelectorAll(q))}
+function espera(ms){return new Promise(function(r){setTimeout(r,LENTO?0:ms)})}
+var P=[1,1,1,1,0,1,0,0,0],L='rwxrwxrwx';
+function dib(){$('#facc-b').innerHTML='';P.forEach(function(v,i){var b=document.createElement('button');b.className='bit g'+Math.floor(i/3);b.textContent=v?L[i]:'-';b.setAttribute('aria-label',['dueño','grupo','otros'][Math.floor(i/3)]+' '+['lectura','escritura','ejecución'][i%3]+(v?' activado':' desactivado'));b.onclick=function(){P[i]=1-P[i];dib()};$('#facc-b').appendChild(b)});
+var o='';for(var g=0;g<3;g++)o+=P[g*3]*4+P[g*3+1]*2+P[g*3+2];$('#facc-oct').textContent='('+o+')'}dib();
+var c=false;$('#facc-go').onclick=async function(){if(c)return;c=true;var u=$('#facc-u').value,a=+$('#facc-a').value,ps=$$('#facc-p div'),r=$('#facc-r');ps.forEach(function(p){p.classList.remove('on')});r.innerHTML='';
+var res,porque;ps[0].classList.add('on');await espera(600);
+if(u==='root'){if(a===2){res=P[2]||P[5]||P[8];porque=res?'root ignora los permisos, pero para ejecutar exige que al menos alguien tenga x.':'ni siquiera root ejecuta un archivo que no tiene ninguna x.'}else{res=true;porque='root no está limitado por los permisos de lectura y escritura.'}}
+else{ps[1].classList.add('on');await espera(600);var g;if(u==='ana')g=0;else{ps[2].classList.add('on');await espera(600);if(u==='beto')g=1;else{ps[3].classList.add('on');await espera(600);g=2}}
+res=!!P[g*3+a];porque='Se miran <b>solo</b> los permisos de '+['dueño','grupo','otros'][g]+': <code>'+L.slice(g*3,g*3+3).split('').map(function(ch,k){return P[g*3+k]?ch:'-'}).join('')+'</code>. '+(g>0&&!res&&P[a]?'No importa que el dueño sí pueda: Linux usa la primera categoría que corresponde.':'')}
+r.innerHTML='<div class="ver '+(res?'ok':'mal')+'">'+(res?'✔ Permitido':'✘ Permiso denegado')+'</div>'+porque;c=false}
+})();</script></div><div class="notas-slide">Caso trampa: grupo sin w y otros con w. Beto (grupo) no puede escribir aunque «otros» sí.</div></section>
+
+<section class="slide reto">
+  <span class="kicker">MANOS A LA TERMINAL</span>
+  <h2>Carpetas por equipo</h2>
+  <p>Armá la estructura del proyecto con los permisos justos.</p>
+  <ol><li class="paso"><code>/srv/proyecto/equipoN</code> para cada equipo: dueño el líder, grupo el equipo.</li><li class="paso">Los del equipo leen y escriben; el resto no ve nada.</li><li class="paso"><code>/srv/proyecto/entregas</code>: todos pueden dejar archivos; solo el docente lee todo.</li><li class="paso">Comprobalo entrando con otro usuario (<code>su - usuario</code>).</li></ol>
+</section>
+
+<section class="slide cierre">
+  <h2>Ni más ni menos permisos de los necesarios</h2>
+  <p>Leé <code>ls -l</code> antes de culpar a la aplicación.</p>
+  <p class="chico">Próxima clase: sudo, permisos especiales y ACL.</p>
+</section>
+
+</div></div>
+
+<div id="indice"></div>
+<div id="notas"></div>
+<div id="barra"><div id="progreso"></div></div>
+<div id="contador"></div>
+<div id="ayuda">← → navegar · ESC índice · N notas · P imprimir</div>
+
+<script>
+(function(){
+  const deck=document.getElementById('deck');
+  const slides=[...deck.querySelectorAll('.slide')];
+  const elProg=document.getElementById('progreso');
+  const elCont=document.getElementById('contador');
+  const elNotas=document.getElementById('notas');
+  const elIndice=document.getElementById('indice');
+  let i=0, f=0, indiceListo=false;
+
+  const pasos=s=>[...s.querySelectorAll('.paso')];
+
+  function escalar(){
+    const k=Math.min(innerWidth/1280, innerHeight/720);
+    deck.style.transform='scale('+k+')';
+  }
+
+  function pintar(){
+    slides.forEach((s,n)=>s.classList.toggle('activa',n===i));
+    const ps=pasos(slides[i]);
+    ps.forEach((p,n)=>p.classList.toggle('visible',n<f));
+    elProg.style.width=((i)/(slides.length-1||1)*100)+'%';
+    elCont.textContent=(i+1)+' / '+slides.length;
+    const nota=slides[i].querySelector('.notas-slide');
+    elNotas.innerHTML=nota?nota.innerHTML:'<span style="opacity:.5">Sin notas para esta diapositiva.</span>';
+    elIndice.querySelectorAll('.mini').forEach((m,n)=>m.classList.toggle('actual',n===i));
+    if(location.hash!=='#/'+(i+1)) history.replaceState(null,'','#/'+(i+1));
+  }
+
+  function ir(n){ i=Math.max(0,Math.min(slides.length-1,n)); f=pasos(slides[i]).length?0:0; pintar(); }
+
+  function avanzar(){
+    const ps=pasos(slides[i]);
+    if(f<ps.length){ f++; pintar(); return; }
+    if(i<slides.length-1){ i++; f=0; pintar(); }
+  }
+  function retroceder(){
+    if(f>0){ f--; pintar(); return; }
+    if(i>0){ i--; f=pasos(slides[i]).length; pintar(); }
+  }
+
+  function armarIndice(){
+    if(indiceListo) return;
+    slides.forEach((s,n)=>{
+      const box=document.createElement('div');
+      box.className='mini'; box.dataset.n=n;
+      const wrap=document.createElement('div'); wrap.className='wrap';
+      const cl=s.cloneNode(true); cl.classList.add('activa');
+      cl.querySelectorAll('.paso').forEach(p=>p.classList.add('visible'));
+      wrap.appendChild(cl); box.appendChild(wrap);
+      const et=document.createElement('span'); et.className='et-num'; et.textContent=n+1;
+      box.appendChild(et);
+      box.addEventListener('click',()=>{ ir(n); elIndice.classList.remove('abierto'); });
+      elIndice.appendChild(box);
+    });
+    addEventListener('resize',ajustarMinis);
+    indiceListo=true;
+  }
+
+  // Hay que escalar DESPUÉS de que el panel sea visible: si está en display:none,
+  // clientWidth vale 0 y las miniaturas quedan en blanco.
+  function ajustarMinis(){
+    elIndice.querySelectorAll('.mini').forEach(m=>{
+      m.querySelector('.wrap').style.transform='scale('+(m.clientWidth/1280)+')';
+    });
+  }
+
+  addEventListener('keydown',e=>{
+    const k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();avanzar()}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();retroceder()}
+    else if(k==='Home'){ir(0)} else if(k==='End'){ir(slides.length-1)}
+    else if(k==='Escape'){armarIndice();elIndice.classList.toggle('abierto');
+      if(elIndice.classList.contains('abierto')) ajustarMinis();
+      pintar()}
+    else if(k==='n'||k==='N'){elNotas.classList.toggle('abierto')}
+    else if(k==='p'||k==='P'){print()}
+    else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  });
+
+  let x0=null;
+  addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  addEventListener('touchend',e=>{
+    if(x0===null)return; const dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>50){ dx<0?avanzar():retroceder(); } x0=null;
+  },{passive:true});
+  document.getElementById('escenario').addEventListener('click',e=>{
+    if(elIndice.classList.contains('abierto'))return;
+    (e.clientX < innerWidth*0.25) ? retroceder() : avanzar();
+  });
+
+  const desdeHash=()=>{
+    const h=parseInt((location.hash.match(/\d+/)||[1])[0],10);
+    return isNaN(h)?0:h-1;
+  };
+  addEventListener('hashchange',()=>{ const n=desdeHash(); if(n!==i) ir(n); });
+
+  addEventListener('resize',escalar);
+  escalar();
+  ir(desdeHash());
+})();
+</script>
+</body>
+</html>

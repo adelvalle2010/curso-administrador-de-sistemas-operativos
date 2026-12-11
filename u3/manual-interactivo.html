@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual interactivo · Servicios del sistema operativo</title>
+<meta name="claude:search" content="Manual interactivo de Servicios del sistema operativo con terminal de Linux simulada: el estudiante lee una explicación breve, escribe el comando en la terminal y recibe la salida animada, con pistas, soluciones y barra de avance. Incluye explorables animados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--linea);display:flex;gap:14px;align-items:center;font:13px var(--f-mono);color:var(--txt2)}
+.prog .bar{flex:1;height:8px;background:var(--sup);border-radius:99px;overflow:hidden}.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .4s}
+.lec{border:1px solid var(--linea);border-radius:16px;margin:28px 0;overflow:hidden;background:var(--sup)}
+.lec>header{padding:18px 22px 6px}.lec h2{margin:0 0 4px;font-size:22px}
+.lec .num{font:700 12px var(--f-mono);color:var(--uc);letter-spacing:.1em}
+.lec .exp{padding:0 22px 8px}
+.term{background:#0f1016;border-top:1px solid var(--linea);font:14.5px/1.55 var(--f-mono);padding:14px 18px 16px;min-height:150px;max-height:360px;overflow:auto;cursor:text}
+.term .l{white-space:pre-wrap;word-break:break-word}.term .ps{color:var(--ok)}.term .ps b{color:var(--azul);font-weight:400}
+.term .out{color:#cfccc4}.term .err{color:var(--mal)}.term .msg{color:var(--ac)}
+.term input{background:transparent;border:0;outline:0;color:var(--txt);font:inherit;width:60%;caret-color:var(--ac)}
+.tareas{list-style:none;padding:0 22px 6px;margin:6px 0}.tareas li{display:flex;gap:10px;align-items:baseline;font-size:15px;color:var(--txt2)}
+.tareas li::before{content:'○';color:var(--txt2);font-family:var(--f-mono)}.tareas li.hecho{color:var(--txt)}.tareas li.hecho::before{content:'✓';color:var(--ok)}
+.tareas li.actual{color:var(--txt)}.tareas li.actual::before{content:'▸';color:var(--ac)}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;padding:10px 22px 16px}
+.acciones button{font:600 13px var(--f-txt);background:transparent;color:var(--txt2);border:1px solid var(--linea);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:36px}
+.acciones button:hover{color:var(--ac);border-color:var(--ac)}
+.lec.ok{border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
+.flash{animation:flash .6s}@keyframes flash{0%{background:color-mix(in srgb,var(--ok) 25%,#0f1016)}100%{background:#0f1016}}
+.widget{border:1px dashed var(--linea);border-radius:16px;padding:20px;margin:28px 0;background:color-mix(in srgb,var(--sup) 60%,transparent)}
+.widget h2{margin-top:0;font-size:22px}
+</style></head>
+<body style="--uc:#ff7b54">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span><span>U3 · Servicios del sistema operativo</span></nav>
+<header class="hero"><div class="u">U3 · Servicios del sistema operativo · 1.3 Manejo de servicios del sistema operativo</div><h1>Manual interactivo · Servicios del sistema operativo</h1><p>Leé, escribí el comando en la terminal simulada y mirá qué pasa. Tu avance se guarda en este navegador.</p></header>
+<main class="wrap">
+<p>Tres lecciones con terminal simulada (procesos, servicios, logs y SSH) y una animación de estados y señales.</p>
+<div class="prog"><span>Tu avance</span><div class="bar"><i id="pbar"></i></div><span id="ptxt"></span></div>
+<section class="lec" id="lec0"><header><div class="num">LECCIÓN 1</div><h2>Procesos y señales</h2></header>
+<div class="exp"><p>Vamos a encontrar un proceso que consume CPU y terminarlo como corresponde.</p></div><ul class="tareas"><li>Listá todos los procesos con usuario y consumo.</li><li>Buscá el proceso calculo_secreto por nombre con pgrep (mostrando el comando).</li><li>Bajale la prioridad al mínimo (19) con renice.</li><li>Pedile que termine ordenadamente (señal por defecto).</li><li>Comprobá que ya no está.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+<section class="widget"><h2>Animación: estados de un proceso y señales</h2>
+<p>Enviale señales al proceso y mirá cómo cambia de estado. Es el modelo de Silberschatz et al. (2018, cap. 3), simplificado.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0" id="sg-b"></div>
+<svg id="sg" viewBox="0 0 640 230" style="width:100%;max-width:760px;height:auto;display:block"></svg>
+<p id="sg-t" style="font-family:var(--f-mono);font-size:14px;color:var(--txt2)"></p></section>
+<section class="lec" id="lec1"><header><div class="num">LECCIÓN 2</div><h2>Paquetes y servicios</h2></header>
+<div class="exp"><p>Instalamos nginx y lo manejamos con systemctl.</p></div><ul class="tareas"><li>Actualizá la lista de paquetes.</li><li>Instalá nginx sin que pregunte.</li><li>Mirá el estado del servicio.</li><li>Detenelo.</li><li>Preguntá en forma corta si está activo.</li><li>Habilitalo y arrancalo con una sola orden.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+<section class="lec" id="lec2"><header><div class="num">LECCIÓN 3</div><h2>Logs y SSH</h2></header>
+<div class="exp"><p>Leemos el diario de systemd y buscamos intentos de acceso.</p></div><ul class="tareas"><li>Mostrá el registro del servicio ssh.</li><li>Contá los intentos fallidos con una tubería a grep -c.</li><li>Conectate por SSH como ana a 192.168.56.10</li><li>Copiá informe.txt a /tmp del servidor 192.168.56.10 como ana.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+
+const L=[{"titulo": "Procesos y señales", "tareas": [{"txt": "Listá todos los procesos con usuario y consumo.", "re": "^ps\\s+(aux|-aux|-ef)$", "out": "USER   PID %CPU %MEM COMMAND\nroot     1  0.0  0.6 /sbin/init\nroot   512  0.0  0.4 /usr/sbin/sshd -D\nalumno 1337 98.7  0.1 bash ./calculo_secreto.sh\nalumno 1402  0.0  0.1 ps aux", "pista": "ps aux", "sol": "ps aux"}, {"txt": "Buscá el proceso calculo_secreto por nombre con pgrep (mostrando el comando).", "re": "^pgrep\\s+-a\\s+calculo_secreto$|^pgrep\\s+-af\\s+calculo_secreto$|^pgrep\\s+-fa\\s+calculo_secreto$", "out": "1337 bash ./calculo_secreto.sh", "pista": "pgrep -a nombre", "sol": "pgrep -a calculo_secreto"}, {"txt": "Bajale la prioridad al mínimo (19) con renice.", "re": "^(sudo\\s+)?renice\\s+(-n\\s+)?\\+?19\\s+(-p\\s+)?1337$", "out": "1337 (process ID) old priority 0, new priority 19", "pista": "renice 19 -p 1337", "sol": "renice 19 -p 1337"}, {"txt": "Pedile que termine ordenadamente (señal por defecto).", "re": "^kill\\s+(-15\\s+|-TERM\\s+|-SIGTERM\\s+)?1337$", "out": "", "pista": "kill PID manda SIGTERM", "sol": "kill 1337", "nota": "Si no respondiera, recién ahí: kill -9 1337."}, {"txt": "Comprobá que ya no está.", "re": "^pgrep\\s+-a\\s+calculo_secreto$|^ps\\s+aux\\s*\\|\\s*grep\\s+calculo", "out": "", "pista": "Repetí el pgrep", "sol": "pgrep -a calculo_secreto"}]}, {"titulo": "Paquetes y servicios", "tareas": [{"txt": "Actualizá la lista de paquetes.", "re": "^sudo\\s+apt(-get)?\\s+update$", "out": "Obj:1 http://deb.debian.org/debian trixie InRelease\nLeyendo lista de paquetes... Hecho\nTodos los paquetes están actualizados.", "pista": "sudo apt update", "sol": "sudo apt update"}, {"txt": "Instalá nginx sin que pregunte.", "re": "^sudo\\s+apt(-get)?\\s+install\\s+(-y\\s+nginx|nginx\\s+-y)$", "out": "Se instalarán los siguientes paquetes NUEVOS:\n  nginx nginx-common\nConfigurando nginx (1.26.3-3) ...\nCreated symlink '/etc/systemd/system/multi-user.target.wants/nginx.service'", "pista": "sudo apt install -y nginx", "sol": "sudo apt install -y nginx"}, {"txt": "Mirá el estado del servicio.", "re": "^(sudo\\s+)?systemctl\\s+status\\s+nginx(\\.service)?$", "out": "● nginx.service - A high performance web server\n     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled)\n     Active: active (running) since mar 2027-06-08 10:21:03 -03\n   Main PID: 2210 (nginx)", "pista": "systemctl status nginx", "sol": "systemctl status nginx"}, {"txt": "Detenelo.", "re": "^sudo\\s+systemctl\\s+stop\\s+nginx(\\.service)?$", "out": "", "pista": "sudo systemctl stop nginx", "sol": "sudo systemctl stop nginx"}, {"txt": "Preguntá en forma corta si está activo.", "re": "^systemctl\\s+is-active\\s+nginx$", "out": "inactive", "pista": "systemctl is-active nginx", "sol": "systemctl is-active nginx"}, {"txt": "Habilitalo y arrancalo con una sola orden.", "re": "^sudo\\s+systemctl\\s+enable\\s+--now\\s+nginx$", "out": "Synchronizing state of nginx.service with SysV service script...", "pista": "enable --now", "sol": "sudo systemctl enable --now nginx"}]}, {"titulo": "Logs y SSH", "tareas": [{"txt": "Mostrá el registro del servicio ssh.", "re": "^(sudo\\s+)?journalctl\\s+-u\\s+ssh(d)?(\\.service)?$", "out": "jun 08 02:10:01 aso sshd[811]: Failed password for root from 45.9.1.2 port 51122 ssh2\njun 08 02:10:04 aso sshd[811]: Failed password for root from 45.9.1.2 port 51122 ssh2\njun 08 08:00:00 aso sshd[900]: Accepted publickey for ana from 10.0.0.7 port 40022 ssh2", "pista": "journalctl -u ssh", "sol": "journalctl -u ssh"}, {"txt": "Contá los intentos fallidos con una tubería a grep -c.", "re": "^(sudo\\s+)?journalctl\\s+-u\\s+ssh\\s*\\|\\s*grep\\s+-c\\s+['\\\"]?Failed( password)?['\\\"]?$", "out": "2", "pista": "journalctl -u ssh | grep -c Failed", "sol": "journalctl -u ssh | grep -c Failed"}, {"txt": "Conectate por SSH como ana a 192.168.56.10", "re": "^ssh\\s+ana@192\\.168\\.56\\.10$", "out": "ana@192.168.56.10's password: ******\nLinux aso-ana 6.12.38+deb13-amd64\nana@aso-ana:~$ (simulado: cerramos la sesión)", "pista": "ssh usuario@ip", "sol": "ssh ana@192.168.56.10"}, {"txt": "Copiá informe.txt a /tmp del servidor 192.168.56.10 como ana.", "re": "^scp\\s+informe\\.txt\\s+ana@192\\.168\\.56\\.10:/tmp/?$", "out": "informe.txt                 100%  512   410.2KB/s   00:00", "pista": "scp archivo usuario@ip:/ruta", "sol": "scp informe.txt ana@192.168.56.10:/tmp/"}]}], KEY='aso27-int-'+3;
+let estado={};try{estado=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(estado))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function total(){let t=0,h=0;L.forEach((l,i)=>{t+=l.tareas.length;h+=Math.min(estado[i]||0,l.tareas.length)});
+ document.getElementById('pbar').style.width=(h/t*100)+'%';document.getElementById('ptxt').textContent=h+' / '+t+' comandos';}
+L.forEach((lec,i)=>{
+ const box=document.getElementById('lec'+i), term=box.querySelector('.term'), ul=box.querySelector('.tareas');
+ const ps=`<span class="ps">${esc(lec.ps||'alumno@aso:~$')}</span> `;
+ function linea(html,cl){const d=document.createElement('div');d.className='l '+(cl||'');d.innerHTML=html;term.insertBefore(d,fila);term.scrollTop=1e9;return d}
+ function pintarT(){const k=estado[i]||0;[...ul.children].forEach((li,j)=>{li.className=j<k?'hecho':(j===k?'actual':'')});box.classList.toggle('ok',k>=lec.tareas.length);total()}
+ const fila=document.createElement('div');fila.className='l';fila.innerHTML=ps;const inp=document.createElement('input');
+ inp.setAttribute('aria-label','Escribí un comando');inp.autocomplete='off';inp.spellcheck=false;fila.appendChild(inp);term.appendChild(fila);
+ linea('<span class="msg">'+esc(lec.bienvenida||'Escribí el comando de la tarea marcada con ▸ y presioná Enter. Escribí «pista» si te trabás.')+'</span>');
+ term.addEventListener('click',()=>inp.focus());
+ const hist=[];let hp=0;
+ function escribir(txt,cl){return new Promise(r=>{const d=linea('',cl);let n=0;const paso=Math.max(1,Math.ceil(txt.length/60));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){d.textContent=txt;r();return}
+  const t=setInterval(()=>{n+=paso;d.textContent=txt.slice(0,n);term.scrollTop=1e9;if(n>=txt.length){clearInterval(t);r()}},12)})}
+ async function ejecutar(cmd){
+  linea(ps+esc(cmd));hist.push(cmd);hp=hist.length;const c=cmd.trim();if(!c)return;
+  if(c==='clear'){[...term.querySelectorAll('.l')].forEach(x=>{if(x!==fila)x.remove()});return}
+  const k=estado[i]||0, tarea=lec.tareas[k];
+  if(c==='pista'||c==='help'){linea(tarea?'💡 '+esc(tarea.pista):'Ya completaste esta lección. Probá lo que quieras.','msg');return}
+  if(tarea && new RegExp(tarea.re).test(c)){inp.disabled=true;await escribir(tarea.out||'', 'out');inp.disabled=false;inp.focus();
+    if(tarea.nota) linea('✓ '+esc(tarea.nota),'msg');estado[i]=k+1;guardar();term.classList.remove('flash');void term.offsetWidth;term.classList.add('flash');pintarT();
+    if(estado[i]>=lec.tareas.length) linea('★ ¡Lección completa! Seguí con la siguiente.','msg');return}
+  for(const t of lec.tareas.slice(0,k)) if(new RegExp(t.re).test(c)){await escribir(t.out||'','out');return}
+  const otros=lec.extra||{}; for(const r in otros) if(new RegExp(r).test(c)){await escribir(otros[r],'out');return}
+  linea(tarea?'Ese comando no es el de la tarea actual. Escribí «pista» para una ayuda.':'(simulador) Comando no previsto en esta lección.','err');
+ }
+ inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){const v=inp.value;inp.value='';ejecutar(v)}
+  else if(ev.key==='ArrowUp'){if(hp>0){hp--;inp.value=hist[hp]}ev.preventDefault()}else if(ev.key==='ArrowDown'){if(hp<hist.length-1){hp++;inp.value=hist[hp]}else{hp=hist.length;inp.value=''}ev.preventDefault()}});
+ box.querySelector('[data-a=pista]').onclick=()=>{const t=lec.tareas[estado[i]||0];linea(t?'💡 '+esc(t.pista):'Lección completa.','msg')};
+ box.querySelector('[data-a=sol]').onclick=()=>{const t=lec.tareas[estado[i]||0];if(t){inp.value=t.sol;inp.focus()}};
+ box.querySelector('[data-a=reset]').onclick=()=>{estado[i]=0;guardar();pintarT();linea('Lección reiniciada.','msg')};
+ pintarT();
+});
+{
+const E={R:[120,60,'Ejecutando (R)'],S:[320,60,'Durmiendo (S)'],T:[520,60,'Detenido (T)'],X:[320,180,'Terminado']};
+const svg=document.getElementById('sg');let est='R';
+const arcos=[['R','S'],['S','R'],['R','T'],['T','R'],['R','X'],['S','X'],['T','X']];
+function draw(){svg.innerHTML='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b5d68"/></marker></defs>'+arcos.map(([a,b],i)=>{const[x1,y1]=E[a],[x2,y2]=E[b];const off=(i%2?12:-12);return`<line x1="${x1}" y1="${y1+off}" x2="${x2}" y2="${y2+off}" stroke="#5b5d68" stroke-width="2" marker-end="url(#ah)"/>`}).join('')+
+ Object.entries(E).map(([k,[x,y,t]])=>`<g style="transition:all .4s"><circle cx="${x}" cy="${y}" r="${k===est?44:38}" fill="${k===est?'#ffb545':'#21222e'}" stroke="${k===est?'#ffb545':'#32343f'}" stroke-width="2" style="transition:all .4s"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="${k===est?'#191a23':'#e9e6df'}">${t}</text></g>`).join('')}
+const S=[['Espera disco','R','S','El proceso pide leer el disco y se duerme hasta que llegan los datos.'],['Llegaron los datos','S','R','Vuelve a estar listo para usar la CPU.'],['Ctrl+Z / SIGSTOP','R','T','Queda pausado: no usa CPU.'],['fg / SIGCONT','T','R','Continúa donde estaba.'],['kill (SIGTERM)','*','X','Se le pide que termine; cierra archivos y sale.'],['kill -9 (SIGKILL)','*','X','El kernel lo elimina sin aviso.']];
+const bx=document.getElementById('sg-b');
+S.forEach(([n,a,b,t])=>{const btn=document.createElement('button');btn.className='btn sec';btn.textContent=n;btn.onclick=()=>{if(est==='X'){est='R';draw();document.getElementById('sg-t').textContent='Se lanzó un proceso nuevo (estado R).';return}
+ if(a!=='*'&&a!==est){document.getElementById('sg-t').textContent=`Esa transición no sale del estado actual (${E[est][2]}).`;return}est=b;draw();document.getElementById('sg-t').textContent=t};bx.appendChild(btn)});
+draw();document.getElementById('sg-t').textContent='El proceso está ejecutándose. Probá una señal.';
+}}</script>
+</body></html>

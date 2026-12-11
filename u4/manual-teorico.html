@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual teórico · Automatización de tareas</title>
+<meta name="claude:search" content="Manual teórico de la unidad Automatización de tareas del curso de Administración de Sistemas Operativos (bachillerato tecnológico, Linux). Texto de estudio con ejemplos de terminal, recuadros de advertencia y citas bibliográficas en formato APA. Se puede imprimir o guardar como PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+</style></head>
+<body style="--uc:#f25f7a">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span><span>U4 · Automatización de tareas</span></nav>
+<header class="hero"><div class="u">U4 · Automatización de tareas · 1.4 Automatización de tareas administrativas</div><h1>Manual teórico · Automatización de tareas</h1><p>Texto de estudio con ejemplos y referencias bibliográficas. Leelo con una terminal abierta al lado.</p></header>
+<main class="wrap">
+<p>Unidad correspondiente al contenido <strong>1.4 Automatización de tareas administrativas</strong>: tareas programadas con cron y at, respaldos con tar y rsync, servicios y temporizadores de systemd y rotación de registros.</p>
+<p class="no-print"><button class="btn sec" onclick="try{print()}catch(e){}">Imprimir o guardar como PDF</button></p>
+<ul class="toc"><li><a href="#cron">1. Programar tareas con cron</a></li><li><a href="#respaldos">2. Respaldos</a></li><li><a href="#timers">3. Servicios y temporizadores de systemd</a></li><li><a href="#logrotate">4. Rotación de registros</a></li><li><a href="#reporte">5. Un reporte diario automático</a></li><li><a href="#videotutoriales">6. Videotutoriales de la unidad</a></li><li><a href="#referencias">Referencias</a></li></ul>
+<h2 id="cron">1. Programar tareas con cron</h2>
+<p><code>cron</code> es un demonio que se despierta cada minuto, revisa las tablas de tareas programadas y ejecuta las que correspondan. Cada usuario tiene su tabla (<code>crontab -e</code>); el sistema tiene además <code>/etc/crontab</code>, <code>/etc/cron.d/</code> y las carpetas <code>cron.hourly</code>, <code>cron.daily</code>, <code>cron.weekly</code> y <code>cron.monthly</code>. <span class="cita">(Hertzog y Mas, 2020, sec. 9.7)</span></p>
+<style>
+.fig{border:1px solid var(--linea,#32343f);background:var(--sup,#21222e);border-radius:14px;padding:16px 18px;margin:20px 0;color:var(--txt,#e9e6df);font-size:15px;line-height:1.45;text-align:left}
+.fig *{box-sizing:border-box}
+.fig .ft{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ac,#ffb545);margin-bottom:4px}
+.fig .fsub{font-size:13.5px;color:var(--txt2,#a19e96);margin:0 0 12px}
+.fig button,.fig select,.fig input{font:600 13.5px Inter,system-ui,sans-serif;border-radius:8px;border:1px solid var(--linea,#32343f);background:#2a2c3a;color:var(--txt,#e9e6df);padding:6px 11px;cursor:pointer}
+.fig input[type=text]{font-family:'JetBrains Mono',monospace;cursor:text;min-width:220px}
+.fig input[type=range]{padding:0;accent-color:var(--ac,#ffb545)}
+.fig button:hover{border-color:var(--ac,#ffb545)}
+.fig button.pri{background:var(--ac,#ffb545);color:#191a23;border-color:transparent}
+.fig button[aria-pressed=true]{background:color-mix(in srgb,var(--ac,#ffb545) 25%,#2a2c3a);border-color:var(--ac,#ffb545)}
+.fig .barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.fig .panel{background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;font-size:14px;min-height:44px}
+.fig .mono,.fig code{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none}
+.fig pre{margin:0;font:13.5px/1.5 'JetBrains Mono',monospace;background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow:auto;font-variant-ligatures:none}
+.fig pre::before,.fig pre::after{content:none!important;display:none!important}
+.fig table th,.fig table td{text-transform:none;letter-spacing:0}
+.fig .ok{color:#4fd18b}.fig .mal{color:#ff6b7a}.fig .dim{color:var(--txt2,#a19e96)}
+.fig .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.fig .grid2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fig *{transition:none!important;animation:none!important}}
+@media print{.fig .barra,.fig button{display:none!important}.fig{break-inside:avoid}}
+.slide.figslide{padding:34px 56px;justify-content:flex-start;gap:12px}.slide.figslide h2{font-size:34px;margin:0}
+.slide .fig{margin:0;font-size:16px;zoom:1.3;max-height:470px;overflow:auto}
+.slide #fproc,.slide #farbol{zoom:1.05;max-height:500px}
+.slide .fig p,.slide .fig li{font-size:inherit!important;line-height:1.45!important;margin:0 0 6px}.slide .fig p.fsub{font-size:13.5px!important}.slide .fig table{font-size:11px!important;width:100%}.slide .fig th,.slide .fig td{font-size:11px!important;background:none}.slide .fig td{background:#2a2c3a}.slide .fig td.si{background:var(--ac,#ffb545)}.slide .fig .fsub{margin-bottom:6px}.slide .fig pre{font-size:14.5px}
+</style><div class="fig" id="fcron" role="group" aria-label="Probador de crontab"><div class="ft">Figura interactiva · Probador de crontab</div><p class="fsub">Escribí una expresión o elegí un ejemplo y mirá cuándo se ejecutaría la tarea durante una semana de junio de 2027.</p><div class="barra"><input type="text" id="fcron-x" value="30 22 * * 1-5" aria-label="Expresión de cron (5 campos)"><select id="fcron-p" aria-label="Ejemplos"><option value="">Ejemplos…</option><option>30 22 * * 1-5</option><option>*/15 * * * *</option><option>0 8-18/2 * * *</option><option>0 3 * * 0</option><option>0 0 1 * *</option><option>0,30 * 13 * 5</option><option>@daily</option></select></div>
+<div class="campos" id="fcron-c"></div><div class="panel" id="fcron-msg"></div>
+<p class="dim" style="margin:10px 0 4px">Semana de ejemplo (lunes 7 a domingo 13): cada celda es una hora; el número indica cuántas veces corre en esa hora.</p>
+<div style="overflow:auto"><table id="fcron-t"></table></div><style>#fcron table{border-collapse:separate;border-spacing:2px;font:11px 'JetBrains Mono',monospace;width:100%;table-layout:fixed;margin:0}
+#fcron td,#fcron th{padding:0!important;border:0!important;line-height:16px}#fcron tr th:first-child{width:34px}
+#fcron td{height:16px;border-radius:3px;background:#2a2c3a;text-align:center;color:#191a23}#fcron td.si{background:var(--ac,#ffb545)}
+#fcron th{font-weight:400;color:var(--txt2,#a19e96)}#fcron .campos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0;font-size:12.5px}
+#fcron .campos div{background:#191a23;border:1px solid var(--linea,#32343f);border-radius:8px;padding:6px}#fcron .campos b{display:block;font-family:'JetBrains Mono',monospace;color:var(--ac,#ffb545)}</style><script>(function(){var R=document.getElementById("fcron");if(!R||R.dataset.on)return;R.dataset.on=1;(function(R){['click','pointerdown','touchstart','touchend'].forEach(function(t){R.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+R.addEventListener('keydown',function(e){var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||g==='TEXTAREA'||g==='BUTTON')e.stopPropagation()});})(R);
+var LENTO=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(q){return R.querySelector(q)}function $$(q){return Array.prototype.slice.call(R.querySelectorAll(q))}
+function espera(ms){return new Promise(function(r){setTimeout(r,LENTO?0:ms)})}
+var DIAS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],NOM=['minuto','hora','día del mes','mes','día de semana'],RG=[[0,59],[0,23],[1,31],[1,12],[0,7]];
+var ALIAS={'@yearly':'0 0 1 1 *','@annually':'0 0 1 1 *','@monthly':'0 0 1 * *','@weekly':'0 0 * * 0','@daily':'0 0 * * *','@midnight':'0 0 * * *','@hourly':'0 * * * *'};
+function campo(s,k){var a=RG[k][0],b=RG[k][1],set={};var ok=true;s.split(',').forEach(function(p){var m=p.match(/^(\*|\d+(?:-\d+)?)(?:\/(\d+))?$/);if(!m){ok=false;return}var lo,hi,st=m[2]?+m[2]:1;if(m[1]==='*'){lo=a;hi=b}else if(m[1].indexOf('-')>0){lo=+m[1].split('-')[0];hi=+m[1].split('-')[1]}else{lo=+m[1];hi=m[2]?b:lo}
+if(lo<a||hi>b||lo>hi||st<1){ok=false;return}for(var v=lo;v<=hi;v+=st)set[v]=1});if(k===4&&set[7])set[0]=1;return ok?set:null}
+function desc(s,k){if(s==='*')return 'cualquier '+NOM[k];if(/^\*\/\d+$/.test(s))return 'cada '+s.split('/')[1];return s}
+function calc(){var x=$('#fcron-x').value.trim();var orig=x;if(ALIAS[x])x=ALIAS[x];var f=x.split(/\s+/);var msg=$('#fcron-msg');
+if(f.length!==5){msg.innerHTML='<span class="mal">Hacen falta 5 campos: minuto hora día-del-mes mes día-de-semana.</span>';return}
+var S=f.map(campo);var bad=S.indexOf(null);$('#fcron-c').innerHTML=f.map(function(s,k){return '<div><b>'+esc(s)+'</b>'+NOM[k]+'<br><span class="dim">'+esc(desc(s,k))+'</span></div>'}).join('');
+if(bad>=0){msg.innerHTML='<span class="mal">El campo '+NOM[bad]+' no es válido (rango '+RG[bad][0]+'–'+RG[bad][1]+').</span>';return}
+var restrDom=f[2]!=='*',restrDow=f[4]!=='*';var h='<tr><th></th>';for(var hh=0;hh<24;hh++)h+='<th>'+hh+'</th>';h+='</tr>';var tot=0;
+for(var d=0;d<7;d++){var dom=7+d,dow=(d+1)%7;var dia=(restrDom&&restrDow)?(S[2][dom]||S[4][dow]):(S[2][dom]&&S[4][dow]);var mes=S[3][6];h+='<tr><th>'+DIAS[d]+'</th>';
+for(var hh=0;hh<24;hh++){var n=0;if(dia&&mes&&S[1][hh])for(var m in S[0])n++;tot+=n;h+='<td class="'+(n?'si':'')+'" title="'+DIAS[d]+' '+hh+':xx → '+n+' veces">'+(n>1?n:'')+'</td>'}h+='</tr>'}
+$('#fcron-t').innerHTML=h;msg.innerHTML=(ALIAS[orig]?'<code>'+esc(orig)+'</code> equivale a <code>'+ALIAS[orig]+'</code>. ':'')+'Esta semana se ejecutaría <b>'+tot+'</b> '+(tot===1?'vez':'veces')+'.'+(restrDom&&restrDow?' <span class="mal">Ojo: como día del mes y día de semana están restringidos, cron ejecuta cuando se cumple <b>cualquiera</b> de los dos.</span>':'')}
+$('#fcron-x').oninput=calc;$('#fcron-p').onchange=function(){if(this.value){$('#fcron-x').value=this.value;calc()}};calc();
+})();</script></div>
+<div class="scroll"><table><thead><tr><th>Campo</th><th>Valores</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Minuto</td><td>0–59</td><td><code>*/15</code> cada 15 min</td></tr><tr><td>Hora</td><td>0–23</td><td><code>8-18</code> de 8 a 18</td></tr><tr><td>Día del mes</td><td>1–31</td><td><code>1,15</code></td></tr><tr><td>Mes</td><td>1–12</td><td><code>*</code></td></tr><tr><td>Día de la semana</td><td>0–7 (0 y 7 domingo)</td><td><code>1-5</code> lunes a viernes</td></tr></tbody></table></div>
+<pre><code><span class="co"># crontab -e</span>
+SHELL=/bin/bash
+PATH=/usr/<span class="et">local</span>/sbin:/usr/<span class="et">local</span>/bin:/usr/sbin:/usr/bin:/sbin:/bin
+MAILTO=<span class="st">""</span>
+*/5 * * * *  /usr/<span class="et">local</span>/bin/check_servicios.sh
+30 2 * * *   /usr/<span class="et">local</span>/bin/backup.sh &gt;&gt; /var/log/backup_cron.log 2&gt;&amp;1
+0 8 * * 1-5  /usr/<span class="et">local</span>/bin/reporte_diario.sh
+@reboot      /usr/<span class="et">local</span>/bin/aviso_arranque.sh</code></pre>
+<div class="callout alerta"><b>El error clásico</b>cron ejecuta con un entorno mínimo: otro <code>PATH</code>, sin tu carpeta actual y sin variables de tu sesión. Usá rutas absolutas en el script y en la tabla, y redirigí la salida a un archivo para saber qué pasó.</div>
+<p>Si el equipo puede estar apagado a la hora programada, <code>anacron</code> ejecuta las tareas diarias, semanales y mensuales que quedaron pendientes al volver a encenderse. <span class="cita">(Hertzog y Mas, 2020, sec. 9.8)</span></p>
+<h3>at: una sola vez</h3>
+<pre><code>echo <span class="st">"/usr/local/bin/backup.sh"</span> | at 23:00
+at now + 2 hours &lt;&lt;&lt; <span class="st">"systemctl restart nginx"</span>
+atq         <span class="co"> # pendientes</span>
+atrm 4      <span class="co"> # cancelar</span></code></pre>
+<h2 id="respaldos">2. Respaldos</h2>
+<p>Un respaldo es una copia de los datos que permite restaurarlos ante una falla de hardware, un error humano o un ataque. Hertzog y Mas recomiendan definir <strong>qué</strong> respaldar (configuración en <code>/etc</code>, datos de servicios en <code>/var</code>, carpetas de usuarios), <strong>cada cuánto</strong> y <strong>dónde</strong> guardar las copias, y probar la restauración. <span class="cita">(Hertzog y Mas, 2020, sec. 9.10)</span></p>
+<div class="fig" id="fresp" role="group" aria-label="Completo, incremental o diferencial"><div class="ft">Figura interactiva · Completo, incremental o diferencial</div><p class="fsub">El domingo se hace una copia completa de 20 GB. Compará cuánto ocupa cada estrategia y qué copias necesitás para restaurar.</p><div class="barra"><button data-t="full" aria-pressed="true">Completo cada día</button><button data-t="inc">Incremental</button><button data-t="dif">Diferencial</button></div>
+<div class="dias" id="fresp-d"></div><div class="panel" id="fresp-msg" style="margin-top:10px" aria-live="polite"></div><style>#fresp .dias{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:170px;margin-top:6px}
+#fresp .col{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;background:none;border:0;padding:0;height:100%;justify-content:flex-end;color:var(--txt,#e9e6df)}
+#fresp .bar{width:70%;border-radius:6px 6px 0 0;background:#7cc7ff;transition:height .5s,background .3s}#fresp .bar.full{background:var(--ac,#ffb545)}
+#fresp .col.nec .bar{outline:3px solid #4fd18b}#fresp .col span{font-size:12px}</style><script>(function(){var R=document.getElementById("fresp");if(!R||R.dataset.on)return;R.dataset.on=1;(function(R){['click','pointerdown','touchstart','touchend'].forEach(function(t){R.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+R.addEventListener('keydown',function(e){var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||g==='TEXTAREA'||g==='BUTTON')e.stopPropagation()});})(R);
+var LENTO=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(q){return R.querySelector(q)}function $$(q){return Array.prototype.slice.call(R.querySelectorAll(q))}
+function espera(ms){return new Promise(function(r){setTimeout(r,LENTO?0:ms)})}
+var BASE=20,CAMB=[0,2,1,3,2,4,1],DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],tipo='full',dia=6;
+var cont=$('#fresp-d');cont.innerHTML=DIAS.map(function(d,i){return '<button class="col" data-i="'+i+'"><span class="mono"></span><div class="bar"></div><span>'+d+'</span></button>'}).join('');
+var cols=$$('#fresp-d .col');cols.forEach(function(c,i){c.onclick=function(){dia=i;act()}});
+$$('[data-t]').forEach(function(b){b.onclick=function(){tipo=b.dataset.t;$$('[data-t]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});act()}});
+function tam(i){if(i===0||tipo==='full')return BASE+CAMB.slice(1,i+1).reduce(function(a,b){return a+b},0);if(tipo==='inc')return CAMB[i];return CAMB.slice(1,i+1).reduce(function(a,b){return a+b},0)}
+function act(){var tot=0,nec=[];cols.forEach(function(c,i){var t=tam(i);tot+=t;var b=c.querySelector('.bar');b.style.height=(t/35*100)+'%';b.className='bar'+(i===0||tipo==='full'?' full':'');c.querySelector('.mono').textContent=t+' GB'});
+if(tipo==='full')nec=[dia];else if(tipo==='inc'){for(var i=0;i<=dia;i++)nec.push(i)}else nec=dia===0?[0]:[0,dia];
+cols.forEach(function(c,i){c.classList.toggle('nec',nec.indexOf(i)>=0)});
+var N={full:'Completo: cada copia tiene todo. Restaurar es fácil, pero ocupa mucho.',inc:'Incremental: después del completo del domingo, cada día guarda solo lo que cambió desde la copia anterior. Ocupa poco, pero para restaurar hacen falta todas las copias en orden.',dif:'Diferencial: cada día guarda lo que cambió desde el último completo. Para restaurar alcanza con el completo y la última diferencial.'};
+$('#fresp-msg').innerHTML=N[tipo]+'<br>Espacio total de la semana: <b>'+tot+' GB</b>. Para recuperar el <b>'+DIAS[dia]+'</b> necesitás <b>'+nec.length+'</b> copia'+(nec.length>1?'s':'')+' (borde verde). Tocá otro día para probar.'}act();
+})();</script></div>
+<div class="callout info"><b>Regla 3-2-1</b>Tres copias de los datos, en dos medios distintos, con una fuera del lugar físico del servidor.</div>
+<h3>tar</h3>
+<div class="scroll"><table><thead><tr><th>Opción</th><th>Significa</th></tr></thead><tbody><tr><td><code>-c</code></td><td>crear</td></tr><tr><td><code>-x</code></td><td>extraer</td></tr><tr><td><code>-t</code></td><td>listar</td></tr><tr><td><code>-z</code> / <code>-j</code> / <code>-J</code></td><td>comprimir con gzip / bzip2 / xz</td></tr><tr><td><code>-f archivo</code></td><td>nombre del archivo tar</td></tr><tr><td><code>-v</code></td><td>mostrar lo que hace</td></tr><tr><td><code>-C dir</code></td><td>extraer en otra carpeta</td></tr></tbody></table></div>
+<h3>rsync</h3>
+<p><code>rsync</code> sincroniza carpetas transfiriendo solo las diferencias, tanto en local como a otro equipo por SSH. Las opciones más usadas son <code>-a</code> (modo archivo: conserva permisos, fechas y enlaces), <code>-v</code> (detalle), <code>-z</code> (comprime al transferir) y <code>--delete</code> (borra en el destino lo que ya no está en el origen). <span class="cita">(Ortuño, 2025, sec. 10.1)</span></p>
+<pre><code>rsync -av --dry-run /var/www/ /srv/espejo/www/  <span class="co"> # simular primero</span>
+rsync -avz --delete /var/www/ ana@10.0.0.5:/backup/www/</code></pre>
+<h3>Script de respaldo con rotación</h3>
+<pre><code>#!/bin/bash
+<span class="co"># backup.sh: respalda /etc y /var/www con rotación de 7 días</span>
+set -euo pipefail
+destino=/srv/backups
+dias=7
+fecha=$(date +%F_%H%M)
+mkdir -p <span class="st">"$destino"</span>
+tar -czf <span class="st">"$destino/respaldo_$fecha.tar.gz"</span> /etc /var/www 2&gt;/dev/null
+echo <span class="st">"$(date '+%F %T') creado respaldo_$fecha.tar.gz"</span> &gt;&gt; <span class="st">"$destino/backup.log"</span>
+find <span class="st">"$destino"</span> -name <span class="st">'respaldo_*.tar.gz'</span> -mtime +<span class="st">"$dias"</span> -delete</code></pre>
+<p>Para restaurar un solo archivo: <code>tar -xzf respaldo_2027-07-20_0230.tar.gz -C / var/www/index.html</code> (sin la barra inicial, porque tar la quita al crear el archivo).</p>
+<h2 id="timers">3. Servicios y temporizadores de systemd</h2>
+<p>Un <em>unit file</em> de tipo servicio describe cómo arrancar un programa. Con <code>Type=oneshot</code> el servicio se ejecuta una vez y termina, ideal para scripts. Un <em>timer</em> (<code>.timer</code>) activa un servicio del mismo nombre según un calendario (<code>OnCalendar</code>) o un intervalo (<code>OnBootSec</code>, <code>OnUnitActiveSec</code>). <span class="cita">(freedesktop.org, 2026, systemd.timer(5))</span></p>
+<pre><code><span class="co"># /etc/systemd/system/backup.service</span>
+[Unit]
+Description=Respaldo de /etc y /var/www
+
+[Service]
+Type=oneshot
+ExecStart=/usr/<span class="et">local</span>/bin/backup.sh
+
+<span class="co"># /etc/systemd/system/backup.timer</span>
+[Unit]
+Description=Respaldo diario a las 2:30
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target</code></pre>
+<pre><code>sudo systemctl daemon-reload
+sudo systemctl enable --now backup.timer
+systemctl list-timers --all
+sudo systemctl start backup.service   <span class="co"> # probar ya</span>
+journalctl -u backup.service</code></pre>
+<div class="scroll"><table><thead><tr><th>Aspecto</th><th>cron</th><th>timer de systemd</th></tr></thead><tbody><tr><td>Configuración</td><td>una línea</td><td>dos archivos</td></tr><tr><td>Registro de salida</td><td>hay que redirigir</td><td>automático en journal</td></tr><tr><td>Tareas perdidas con el equipo apagado</td><td>requiere anacron</td><td><code>Persistent=true</code></td></tr><tr><td>Dependencias (red, montajes)</td><td>no</td><td>sí</td></tr><tr><td>Precisión</td><td>minuto</td><td>hasta microsegundos</td></tr></tbody></table></div>
+<h2 id="logrotate">4. Rotación de registros</h2>
+<p><code>logrotate</code> se ejecuta una vez por día (con un timer de systemd en Debian) y rota los registros según las reglas de <code>/etc/logrotate.conf</code> y <code>/etc/logrotate.d/</code>: renombra el archivo actual, crea uno nuevo, comprime los viejos y borra los que exceden la cantidad configurada. <span class="cita">(Hertzog y Mas, 2020, sec. 9.5)</span></p>
+<pre><code><span class="co"># /etc/logrotate.d/check_servicios</span>
+/var/log/check_servicios.log {
+    weekly
+    rotate 4
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 root adm
+}</code></pre>
+<p>Probá la regla sin aplicarla con <code>sudo logrotate -d /etc/logrotate.d/check_servicios</code> y forzá una rotación con <code>-f</code>.</p>
+<h2 id="reporte">5. Un reporte diario automático</h2>
+<p>Integrando todo lo de la unidad, este script arma un resumen del estado del servidor. Programado con cron o con un timer, deja una foto diaria del sistema.</p>
+<pre><code>#!/bin/bash
+<span class="co"># reporte_diario.sh</span>
+salida=/var/log/reportes/reporte_$(date +%F).txt
+mkdir -p <span class="st">"$(dirname "</span><span class="nu">$salida</span><span class="st">")"</span>
+{
+  echo <span class="st">"== Reporte de $(hostname) · $(date '+%F %T') =="</span>
+  echo <span class="st">"-- Uptime:"</span>;        uptime -p
+  echo <span class="st">"-- Disco /:"</span>;       df -h / | tail -1
+  echo <span class="st">"-- Memoria:"</span>;       free -h | awk <span class="st">'/^Mem/ {print $3" usados de "$2}'</span>
+  echo <span class="st">"-- Conectados:"</span>;    who
+  echo <span class="st">"-- Servicios:"</span>
+  <span class="et">for</span> s <span class="et">in</span> ssh nginx cron; <span class="et">do</span> printf <span class="st">"   %-8s %s\n"</span> <span class="st">"$s"</span> <span class="st">"$(systemctl is-active $s)"</span>; <span class="et">done</span>
+  echo <span class="st">"-- Top 3 CPU:"</span>;     ps aux --sort=-%cpu | head -4
+} &gt; <span class="st">"$salida"</span></code></pre>
+<h2 id="videotutoriales">6. Videotutoriales de la unidad</h2>
+<style>
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:14px 0 8px}
+.vid{background:var(--sup);border:1px solid var(--linea);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.vid .pant{position:relative;aspect-ratio:16/9;background:#0e0f15 radial-gradient(circle at 50% 50%,#2a2c3a,#0e0f15 70%);border:0;padding:0;width:100%;cursor:pointer;display:block}
+.vid .pant img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .2s}
+.vid .pant:hover img{opacity:1}
+.vid .pant .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:#e62117;display:grid;place-items:center;box-shadow:0 4px 18px #0008}
+.vid .pant .play::after{content:'';border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.vid .pant .dur{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;font:600 12px var(--f-mono);padding:2px 6px;border-radius:5px}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.vid .info b{font-size:15px;line-height:1.35}
+.vid .info .can{font-size:13px;color:var(--txt2)}
+.vid .info p{font-size:14px;margin:4px 0 6px;color:var(--txt)}
+.vid .info a{font-size:13px;margin-top:auto}
+.vclase{font:600 13px var(--f-mono);color:var(--uc,var(--ac));margin:30px 0 0}
+.vclase+h3{margin-top:4px}
+.vaviso{display:none}
+.vaviso.si{display:block}
+</style><p>Videos cortos en español para repasar cada clase de la unidad. Tocá la imagen y el video se reproduce acá mismo. Están todos juntos en <a href="videos.html">la página de videotutoriales de la unidad</a>. Revisados en diciembre de 2026; si alguno deja de estar disponible, avisá al profesor.</p><div class="callout info vaviso"><b>Los videos necesitan que el curso esté en una dirección web</b>YouTube no reproduce videos insertados en páginas abiertas como archivo (doble clic) ni dentro de la vista previa de claude.ai. Abrí el curso desde su dirección web, o en esta computadora con <code>ver-curso-con-videos.bat</code> (Windows) o <code>bash ver-curso-con-videos.sh</code> (Linux/Mac), que lo abren en <code>http://localhost:8000</code>.</div><p class="vclase" id="c16">Clase 16</p><h3>Programar tareas con cron y at</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="SYAsMONYN6k" data-t="Domina cron en Linux en 6 minutos o menos" aria-label="Reproducir: Domina cron en Linux en 6 minutos o menos"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/SYAsMONYN6k/hqdefault.jpg"><span class="play"></span><span class="dur">6:09</span></button><div class="info"><b>Domina cron en Linux en 6 minutos o menos</b><span class="can">etercloud · 6:09</span><p>Los cinco campos de crontab y ejemplos.</p></div></article><article class="vid"><button class="pant" data-id="mSGhSqsLBMM" data-t="Crontab Linux: cómo automatizar tareas" aria-label="Reproducir: Crontab Linux: cómo automatizar tareas"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/mSGhSqsLBMM/hqdefault.jpg"><span class="play"></span><span class="dur">8:47</span></button><div class="info"><b>Crontab Linux: cómo automatizar tareas</b><span class="can">ProfeSantiago · 8:47</span><p>Programar un script real con crontab -e.</p></div></article></div>
+<p class="vclase" id="c17">Clase 17</p><h3>Respaldos con tar y rsync</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="s_ifQHu_h70" data-t="Copias de seguridad en Ubuntu con el comando tar" aria-label="Reproducir: Copias de seguridad en Ubuntu con el comando tar"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/s_ifQHu_h70/hqdefault.jpg"><span class="play"></span><span class="dur">8:54</span></button><div class="info"><b>Copias de seguridad en Ubuntu con el comando tar</b><span class="can">Carlo2366 · 8:54</span><p>Empaquetar y comprimir respaldos con tar.</p></div></article><article class="vid"><button class="pant" data-id="t18-C6f9y5Q" data-t="Rsync: respaldo remoto en Linux y sincronización de directorios" aria-label="Reproducir: Rsync: respaldo remoto en Linux y sincronización de directorios"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/t18-C6f9y5Q/hqdefault.jpg"><span class="play"></span><span class="dur">12:24</span></button><div class="info"><b>Rsync: respaldo remoto en Linux y sincronización de directorios</b><span class="can">ProfeSantiago · 12:24</span><p>Sincronizar carpetas locales y remotas con rsync por SSH.</p></div></article></div>
+<p class="vclase" id="c18">Clase 18</p><h3>Servicios propios y timers de systemd</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="rAYIVi_kKAc" data-t="Systemd para humanos en 10 minutos: servicios, logs y timers" aria-label="Reproducir: Systemd para humanos en 10 minutos: servicios, logs y timers"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/rAYIVi_kKAc/hqdefault.jpg"><span class="play"></span><span class="dur">9:21</span></button><div class="info"><b>Systemd para humanos en 10 minutos: servicios, logs y timers</b><span class="can">La Bitácora de Tomás · 9:21</span><p>La parte final muestra los timers, la alternativa de systemd a cron.</p></div></article></div><script>
+(()=>{const SITIO='https://adelvalle2010.github.io/curso-administrador-de-sistemas-operativos/';const loc=location.protocol==='file:';const bloq=/claude\.ai$|claudeusercontent\.com$|claude\.site$|claudemcpcontent\.com$/.test(location.hostname);
+const sinWeb=(loc&&!SITIO)||bloq;
+document.querySelectorAll('.vaviso').forEach(a=>{if(sinWeb)a.classList.add('si')});
+document.querySelectorAll('.vid .pant').forEach(b=>{b.addEventListener('click',()=>{const id=b.dataset.id;
+const f=document.createElement('iframe');f.title=b.dataset.t;
+f.src=(loc&&SITIO)?SITIO.replace(/\/?$/,'/')+'videos/reproductor.html?v='+encodeURIComponent(id):'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&hl=es';
+f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+b.replaceWith(f)})});
+document.querySelectorAll('.vid img').forEach(i=>{i.addEventListener('error',()=>i.remove())})})();
+</script>
+<h2 id="referencias">Referencias</h2><ul class="refs"><li>Free Software Foundation (2022). <i>GNU Bash Reference Manual</i> (v. 5.2). https://www.gnu.org/software/bash/manual/</li><li>Hertzog, R. y Mas, R. (2020). <i>El manual del Administrador de Debian</i> (ed. Debian Buster). Freexian SARL.</li><li>Ortuño Pérez, M. A. (2025). <i>Laboratorio de Administración y Gestión de Redes y Sistemas</i>. Universidad Rey Juan Carlos, GSyC. Licencia CC BY-SA 4.0.</li><li>freedesktop.org (2026). <i>systemd manual pages</i> (systemd.unit, systemctl, journalctl). https://www.freedesktop.org/software/systemd/man/</li></ul>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+}</script>
+</body></html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual interactivo · Optimización y escalabilidad</title>
+<meta name="claude:search" content="Manual interactivo de Optimización y escalabilidad con terminal de Linux simulada: el estudiante lee una explicación breve, escribe el comando en la terminal y recibe la salida animada, con pistas, soluciones y barra de avance. Incluye explorables animados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--linea);display:flex;gap:14px;align-items:center;font:13px var(--f-mono);color:var(--txt2)}
+.prog .bar{flex:1;height:8px;background:var(--sup);border-radius:99px;overflow:hidden}.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .4s}
+.lec{border:1px solid var(--linea);border-radius:16px;margin:28px 0;overflow:hidden;background:var(--sup)}
+.lec>header{padding:18px 22px 6px}.lec h2{margin:0 0 4px;font-size:22px}
+.lec .num{font:700 12px var(--f-mono);color:var(--uc);letter-spacing:.1em}
+.lec .exp{padding:0 22px 8px}
+.term{background:#0f1016;border-top:1px solid var(--linea);font:14.5px/1.55 var(--f-mono);padding:14px 18px 16px;min-height:150px;max-height:360px;overflow:auto;cursor:text}
+.term .l{white-space:pre-wrap;word-break:break-word}.term .ps{color:var(--ok)}.term .ps b{color:var(--azul);font-weight:400}
+.term .out{color:#cfccc4}.term .err{color:var(--mal)}.term .msg{color:var(--ac)}
+.term input{background:transparent;border:0;outline:0;color:var(--txt);font:inherit;width:60%;caret-color:var(--ac)}
+.tareas{list-style:none;padding:0 22px 6px;margin:6px 0}.tareas li{display:flex;gap:10px;align-items:baseline;font-size:15px;color:var(--txt2)}
+.tareas li::before{content:'○';color:var(--txt2);font-family:var(--f-mono)}.tareas li.hecho{color:var(--txt)}.tareas li.hecho::before{content:'✓';color:var(--ok)}
+.tareas li.actual{color:var(--txt)}.tareas li.actual::before{content:'▸';color:var(--ac)}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;padding:10px 22px 16px}
+.acciones button{font:600 13px var(--f-txt);background:transparent;color:var(--txt2);border:1px solid var(--linea);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:36px}
+.acciones button:hover{color:var(--ac);border-color:var(--ac)}
+.lec.ok{border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
+.flash{animation:flash .6s}@keyframes flash{0%{background:color-mix(in srgb,var(--ok) 25%,#0f1016)}100%{background:#0f1016}}
+.widget{border:1px dashed var(--linea);border-radius:16px;padding:20px;margin:28px 0;background:color-mix(in srgb,var(--sup) 60%,transparent)}
+.widget h2{margin-top:0;font-size:22px}
+</style></head>
+<body style="--uc:#4fd18b">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span><span>U9 · Optimización y escalabilidad</span></nav>
+<header class="hero"><div class="u">U9 · Optimización y escalabilidad · 2.4 Optimización de recursos y escalabilidad</div><h1>Manual interactivo · Optimización y escalabilidad</h1><p>Leé, escribí el comando en la terminal simulada y mirá qué pasa. Tu avance se guarda en este navegador.</p></header>
+<main class="wrap">
+<p>Simulador animado de escalado horizontal y dos lecciones con terminal: medir y limitar, escalar con balanceo.</p>
+<div class="prog"><span>Tu avance</span><div class="bar"><i id="pbar"></i></div><span id="ptxt"></span></div>
+<section class="lec" id="lec0"><header><div class="num">LECCIÓN 1</div><h2>Medir y limitar</h2></header>
+<div class="exp"><p>Medimos el consumo y le ponemos techo a un contenedor.</p></div><ul class="tareas"><li>Mirá la memoria del sistema en formato legible.</li><li>Mirá el consumo de los contenedores una sola vez (sin quedarse).</li><li>Limitá en caliente la memoria de proyecto-web-1 a 256m.</li><li>Volvé a mirar las estadísticas.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+<section class="widget"><h2>Simulador: escalar para el día de inscripciones</h2>
+<p>Mové la cantidad de usuarios y de réplicas. Cada réplica (límite 0,5 CPU) atiende unas 120 peticiones por segundo; si se satura, sube el tiempo de respuesta.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+<label style="font:13px var(--f-mono);color:var(--txt2)">Peticiones por segundo: <b id="es-uv" style="color:var(--ac)"></b><input id="es-u" type="range" min="20" max="900" value="100" style="width:100%;accent-color:#ffb545"></label>
+<label style="font:13px var(--f-mono);color:var(--txt2)">Réplicas de web: <b id="es-rv" style="color:var(--ac)"></b><input id="es-r" type="range" min="1" max="8" value="1" style="width:100%;accent-color:#ffb545"></label></div>
+<div id="es" style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0"></div>
+<div class="fig" style="display:flex;gap:24px;flex-wrap:wrap;font:14px var(--f-mono)"><div>Tiempo de respuesta<br><b id="es-t" style="font-size:28px"></b></div><div>Errores<br><b id="es-e" style="font-size:28px"></b></div><div>Costo relativo<br><b id="es-c" style="font-size:28px;color:var(--ac)"></b></div></div>
+<p id="es-m" style="color:var(--txt2)"></p>
+<style>.es-r{width:90px;border-radius:12px;padding:10px;text-align:center;font:600 13px var(--f-mono);background:#0f1016;border:1px solid var(--linea);animation:esIn .3s}
+.es-r i{display:block;height:8px;border-radius:9px;margin-top:8px;background:var(--linea);overflow:hidden}.es-r i b{display:block;height:100%;transition:width .4s,background .4s}
+@keyframes esIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}</style></section>
+<section class="lec" id="lec1"><header><div class="num">LECCIÓN 2</div><h2>Escalar</h2></header>
+<div class="exp"><p>El compose ya tiene un servicio lb (nginx) que balancea hacia web.</p></div><ul class="tareas"><li>Escalá web a 3 réplicas.</li><li>Pedí 6 veces /host.txt con un for y curl -s a localhost:8080.</li><li>Hacé una prueba de carga: 2000 pedidos, 50 concurrentes.</li></ul>
+<div class="term" role="group" aria-label="Terminal simulada"></div>
+<div class="acciones"><button data-a="pista">Pista</button><button data-a="sol">Escribir la solución</button><button data-a="reset">Reiniciar lección</button></div></section>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+
+const L=[{"titulo": "Medir y limitar", "tareas": [{"txt": "Mirá la memoria del sistema en formato legible.", "re": "^free\\s+-h$", "out": "               total        used        free      shared  buff/cache   available\nMem:           3.8Gi       1.9Gi       310Mi        12Mi       1.6Gi       1.7Gi", "pista": "free -h", "sol": "free -h"}, {"txt": "Mirá el consumo de los contenedores una sola vez (sin quedarse).", "re": "^docker\\s+stats\\s+--no-stream$", "out": "NAME             CPU %     MEM USAGE / LIMIT     MEM %\nproyecto-web-1   38.12%    61MiB / 3.8GiB        1.57%\nproyecto-db-1    2.40%     212MiB / 3.8GiB       5.45%", "pista": "docker stats --no-stream", "sol": "docker stats --no-stream", "nota": "LIMIT 3.8GiB: sin límite, puede usar toda la RAM."}, {"txt": "Limitá en caliente la memoria de proyecto-web-1 a 256m.", "re": "^docker\\s+update\\s+(--memory|-m)\\s+256m\\s+(--memory-swap\\s+256m\\s+)?proyecto-web-1$", "out": "proyecto-web-1", "pista": "docker update --memory 256m contenedor", "sol": "docker update --memory 256m --memory-swap 256m proyecto-web-1"}, {"txt": "Volvé a mirar las estadísticas.", "re": "^docker\\s+stats\\s+--no-stream$", "out": "NAME             CPU %     MEM USAGE / LIMIT     MEM %\nproyecto-web-1   37.90%    61MiB / 256MiB        23.83%\nproyecto-db-1    2.10%     212MiB / 3.8GiB       5.45%", "pista": "docker stats --no-stream", "sol": "docker stats --no-stream"}]}, {"titulo": "Escalar", "tareas": [{"txt": "Escalá web a 3 réplicas.", "re": "^docker\\s+compose\\s+up\\s+-d\\s+--scale\\s+web=3$", "out": "[+] Running 4/4\n ✔ Container proyecto-web-1  Running\n ✔ Container proyecto-web-2  Started\n ✔ Container proyecto-web-3  Started\n ✔ Container proyecto-lb-1   Running", "pista": "docker compose up -d --scale web=3", "sol": "docker compose up -d --scale web=3"}, {"txt": "Pedí 6 veces /host.txt con un for y curl -s a localhost:8080.", "re": "^for\\s+(\\w+)\\s+in\\s+\\{1\\.\\.6\\}\\s*;\\s*do\\s+curl\\s+-s\\s+(http://)?localhost:8080/host\\.txt\\s*;\\s*done$", "out": "web-1\nweb-2\nweb-3\nweb-1\nweb-2\nweb-3", "pista": "for i in {1..6}; do curl -s localhost:8080/host.txt; done", "sol": "for i in {1..6}; do curl -s localhost:8080/host.txt; done", "nota": "El balanceador reparte en round-robin."}, {"txt": "Hacé una prueba de carga: 2000 pedidos, 50 concurrentes.", "re": "^ab\\s+-n\\s*2000\\s+-c\\s*50\\s+http://localhost:8080/$", "out": "Concurrency Level:      50\nComplete requests:      2000\nFailed requests:        0\nRequests per second:    341.27 [#/sec] (mean)\nTime per request:       146.51 [ms] (mean)", "pista": "ab -n 2000 -c 50 http://localhost:8080/", "sol": "ab -n 2000 -c 50 http://localhost:8080/", "nota": "Con 1 réplica habían sido unas 118 peticiones por segundo."}]}], KEY='aso27-int-'+9;
+let estado={};try{estado=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(estado))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function total(){let t=0,h=0;L.forEach((l,i)=>{t+=l.tareas.length;h+=Math.min(estado[i]||0,l.tareas.length)});
+ document.getElementById('pbar').style.width=(h/t*100)+'%';document.getElementById('ptxt').textContent=h+' / '+t+' comandos';}
+L.forEach((lec,i)=>{
+ const box=document.getElementById('lec'+i), term=box.querySelector('.term'), ul=box.querySelector('.tareas');
+ const ps=`<span class="ps">${esc(lec.ps||'alumno@aso:~$')}</span> `;
+ function linea(html,cl){const d=document.createElement('div');d.className='l '+(cl||'');d.innerHTML=html;term.insertBefore(d,fila);term.scrollTop=1e9;return d}
+ function pintarT(){const k=estado[i]||0;[...ul.children].forEach((li,j)=>{li.className=j<k?'hecho':(j===k?'actual':'')});box.classList.toggle('ok',k>=lec.tareas.length);total()}
+ const fila=document.createElement('div');fila.className='l';fila.innerHTML=ps;const inp=document.createElement('input');
+ inp.setAttribute('aria-label','Escribí un comando');inp.autocomplete='off';inp.spellcheck=false;fila.appendChild(inp);term.appendChild(fila);
+ linea('<span class="msg">'+esc(lec.bienvenida||'Escribí el comando de la tarea marcada con ▸ y presioná Enter. Escribí «pista» si te trabás.')+'</span>');
+ term.addEventListener('click',()=>inp.focus());
+ const hist=[];let hp=0;
+ function escribir(txt,cl){return new Promise(r=>{const d=linea('',cl);let n=0;const paso=Math.max(1,Math.ceil(txt.length/60));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){d.textContent=txt;r();return}
+  const t=setInterval(()=>{n+=paso;d.textContent=txt.slice(0,n);term.scrollTop=1e9;if(n>=txt.length){clearInterval(t);r()}},12)})}
+ async function ejecutar(cmd){
+  linea(ps+esc(cmd));hist.push(cmd);hp=hist.length;const c=cmd.trim();if(!c)return;
+  if(c==='clear'){[...term.querySelectorAll('.l')].forEach(x=>{if(x!==fila)x.remove()});return}
+  const k=estado[i]||0, tarea=lec.tareas[k];
+  if(c==='pista'||c==='help'){linea(tarea?'💡 '+esc(tarea.pista):'Ya completaste esta lección. Probá lo que quieras.','msg');return}
+  if(tarea && new RegExp(tarea.re).test(c)){inp.disabled=true;await escribir(tarea.out||'', 'out');inp.disabled=false;inp.focus();
+    if(tarea.nota) linea('✓ '+esc(tarea.nota),'msg');estado[i]=k+1;guardar();term.classList.remove('flash');void term.offsetWidth;term.classList.add('flash');pintarT();
+    if(estado[i]>=lec.tareas.length) linea('★ ¡Lección completa! Seguí con la siguiente.','msg');return}
+  for(const t of lec.tareas.slice(0,k)) if(new RegExp(t.re).test(c)){await escribir(t.out||'','out');return}
+  const otros=lec.extra||{}; for(const r in otros) if(new RegExp(r).test(c)){await escribir(otros[r],'out');return}
+  linea(tarea?'Ese comando no es el de la tarea actual. Escribí «pista» para una ayuda.':'(simulador) Comando no previsto en esta lección.','err');
+ }
+ inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){const v=inp.value;inp.value='';ejecutar(v)}
+  else if(ev.key==='ArrowUp'){if(hp>0){hp--;inp.value=hist[hp]}ev.preventDefault()}else if(ev.key==='ArrowDown'){if(hp<hist.length-1){hp++;inp.value=hist[hp]}else{hp=hist.length;inp.value=''}ev.preventDefault()}});
+ box.querySelector('[data-a=pista]').onclick=()=>{const t=lec.tareas[estado[i]||0];linea(t?'💡 '+esc(t.pista):'Lección completa.','msg')};
+ box.querySelector('[data-a=sol]').onclick=()=>{const t=lec.tareas[estado[i]||0];if(t){inp.value=t.sol;inp.focus()}};
+ box.querySelector('[data-a=reset]').onclick=()=>{estado[i]=0;guardar();pintarT();linea('Lección reiniciada.','msg')};
+ pintarT();
+});
+{
+const u=document.getElementById('es-u'),r=document.getElementById('es-r');
+function upd(){const q=+u.value,n=+r.value,cap=120,carga=q/(n*cap);document.getElementById('es-uv').textContent=q;document.getElementById('es-rv').textContent=n;
+ document.getElementById('es').innerHTML=Array.from({length:n},(_,i)=>{const p=Math.min(100,carga*100);const col=p<70?'#4fd18b':p<95?'#ffb545':'#ff6b7a';return`<div class="es-r">web-${i+1}<i><b style="width:${p}%;background:${col}"></b></i>${Math.round(p)}%</div>`}).join('');
+ const t=carga<0.7?40:carga<1?Math.round(40+(carga-0.7)*600):Math.round(220+(carga-1)*2000);const err=carga>1?Math.round((1-1/carga)*100):0;
+ const T=document.getElementById('es-t');T.textContent=t+' ms';T.style.color=t<100?'#4fd18b':t<300?'#ffb545':'#ff6b7a';
+ const E=document.getElementById('es-e');E.textContent=err+' %';E.style.color=err?'#ff6b7a':'#4fd18b';document.getElementById('es-c').textContent='×'+n;
+ document.getElementById('es-m').textContent=err?`Saturado: faltan al menos ${Math.ceil(q/cap)-n} réplicas.`:(carga<0.35&&n>1?'Sobran réplicas: estás pagando recursos ociosos.':'Equilibrado: buena respuesta con el mínimo de réplicas.')}
+u.oninput=upd;r.oninput=upd;upd();
+}}</script>
+</body></html>

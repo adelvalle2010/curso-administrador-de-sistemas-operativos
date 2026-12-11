@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 08 · Decidir: if, elif, else y operadores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ==== TOKENS DEL THEME (reemplazar por el bloque elegido en references/themes.md) ==== */
+:root{
+  --bg:#191a23; --sup:#21222e; --linea:#32343f;
+  --txt:#e9e6df; --txt2:#9d9a92;
+  --ac:#ffb545; --ac2:#ff7b54;
+  --f-tit:'Inter',system-ui,sans-serif;
+  --f-txt:'Inter',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+/* ==== FIN TOKENS ==== */
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:var(--f-txt);overflow:hidden}
+#escenario{position:fixed;inset:0;display:grid;place-items:center}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;padding:64px 80px;display:none;flex-direction:column;justify-content:center;gap:24px;background:var(--bg);overflow:hidden}
+.slide.activa{display:flex;animation:entra .28s ease}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+h1{font-family:var(--f-tit);font-size:64px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h2{font-family:var(--f-tit);font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+h3{font-family:var(--f-tit);font-size:28px;font-weight:600;color:var(--ac)}
+p,li{font-size:26px;line-height:1.5;color:var(--txt)}
+.chico{font-size:20px;color:var(--txt2)}
+strong{color:var(--ac)}
+em{color:var(--ac2);font-style:normal;font-weight:600}
+ul,ol{padding-left:1.2em;display:flex;flex-direction:column;gap:14px}
+li::marker{color:var(--ac)}
+
+/* --- portada --- */
+.portada{justify-content:center;gap:20px;background:
+  radial-gradient(900px 500px at 80% -10%, color-mix(in srgb,var(--ac) 16%, transparent), transparent 70%),
+  radial-gradient(700px 400px at 0% 110%, color-mix(in srgb,var(--ac2) 14%, transparent), transparent 70%), var(--bg)}
+.portada .kicker{font-family:var(--f-mono);font-size:20px;color:var(--ac);letter-spacing:.18em;text-transform:uppercase}
+.portada .sub{font-size:28px;color:var(--txt2);max-width:900px}
+.portada .pie{margin-top:28px;font-size:20px;color:var(--txt2);font-family:var(--f-mono)}
+
+/* --- divisoria de sección --- */
+.seccion{justify-content:center;background:var(--sup)}
+.seccion .num{font-family:var(--f-mono);font-size:120px;font-weight:700;color:var(--ac);opacity:.35;line-height:1}
+.seccion h2{font-size:56px}
+
+/* --- dos columnas / comparación --- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.caja{background:var(--sup);border:1px solid var(--linea);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.caja h3{font-size:24px}
+.caja.ok{border-color:color-mix(in srgb,var(--ac) 55%,transparent)}
+.caja.mal{border-color:color-mix(in srgb,var(--ac2) 55%,transparent)}
+.caja.mal h3{color:var(--ac2)}
+
+/* --- código estilo terminal --- */
+pre{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:22px 24px;overflow:hidden;
+  font-family:var(--f-mono);font-size:20px;line-height:1.5;position:relative}
+pre.barra{padding-top:44px}
+pre.barra::before{content:'';position:absolute;top:16px;left:20px;width:10px;height:10px;border-radius:50%;
+  background:var(--ac2);box-shadow:18px 0 0 var(--ac), 36px 0 0 var(--txt2)}
+pre .et{color:var(--ac)}      /* etiquetas / keywords */
+pre .st{color:var(--ac2)}     /* strings */
+pre .co{color:var(--txt2);font-style:italic} /* comentarios */
+pre .nu{color:var(--ac2)}
+code{font-family:var(--f-mono);background:var(--sup);border:1px solid var(--linea);
+  border-radius:6px;padding:1px 7px;font-size:.92em;color:var(--ac)}
+pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit}
+
+/* --- tabla --- */
+table{width:100%;border-collapse:collapse;font-size:22px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--linea)}
+th{font-family:var(--f-tit);color:var(--ac);font-size:20px;text-transform:uppercase;letter-spacing:.06em}
+tbody tr:nth-child(even){background:var(--sup)}
+
+/* --- callouts --- */
+.nota{border-left:4px solid var(--ac);background:var(--sup);padding:20px 24px;border-radius:0 14px 14px 0;font-size:23px}
+.nota.alerta{border-color:var(--ac2)}
+.nota b{color:var(--ac)}
+
+/* --- datos / métricas --- */
+.metricas{display:grid;grid-auto-flow:column;gap:28px}
+.metrica{background:var(--sup);border:1px solid var(--linea);border-radius:16px;padding:24px;text-align:center}
+.metrica .n{font-family:var(--f-tit);font-size:56px;font-weight:800;color:var(--ac);line-height:1}
+.metrica .r{font-size:18px;color:var(--txt2);margin-top:8px}
+.barras{display:flex;flex-direction:column;gap:14px}
+.barra-fila{display:grid;grid-template-columns:220px 1fr 90px;align-items:center;gap:16px;font-size:21px}
+.barra-fila .track{height:22px;background:var(--sup);border-radius:99px;overflow:hidden}
+.barra-fila .fill{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:99px}
+
+/* --- cierre --- */
+.cierre{justify-content:center;text-align:center;align-items:center}
+.cierre h2{font-size:52px}
+
+/* --- fragmentos (aparecen de a uno) --- */
+.paso{opacity:.12;transition:opacity .25s ease, transform .25s ease;transform:translateY(6px)}
+.paso.visible{opacity:1;transform:none}
+
+/* --- cromo de la interfaz --- */
+#barra{position:fixed;left:0;right:0;bottom:0;height:4px;background:var(--linea);z-index:10}
+#progreso{height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .25s}
+#contador{position:fixed;right:18px;bottom:16px;font-family:var(--f-mono);font-size:14px;color:var(--txt2);z-index:11}
+#ayuda{position:fixed;left:18px;bottom:16px;font-family:var(--f-mono);font-size:13px;color:var(--txt2);opacity:.55;z-index:11}
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:var(--sup);
+  border-top:2px solid var(--ac);padding:20px 26px 30px;font-size:16px;line-height:1.6;color:var(--txt);display:none;z-index:12}
+#notas.abierto{display:block}
+.notas-slide{display:none}
+#indice{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 94%,#000);z-index:20;display:none;
+  grid-template-columns:repeat(4,1fr);gap:18px;padding:28px;overflow:auto;align-content:start}
+#indice.abierto{display:grid}
+.mini{position:relative;width:100%;aspect-ratio:16/9;border:2px solid var(--linea);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--bg)}
+.mini:hover,.mini.actual{border-color:var(--ac)}
+.mini .wrap{position:absolute;top:0;left:0;width:1280px;height:720px;transform-origin:top left;pointer-events:none}
+.mini .wrap .slide{display:flex}
+.mini .et-num{position:absolute;right:6px;bottom:4px;font-family:var(--f-mono);font-size:11px;color:var(--txt2);z-index:2}
+
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;height:auto}
+  #escenario{position:static;display:block}
+  #deck{transform:none!important;width:1280px;height:auto}
+  .slide{position:relative;display:flex!important;break-after:page;page-break-after:always;height:720px}
+  .paso{opacity:1!important;transform:none!important}
+  #barra,#contador,#ayuda,#notas,#indice{display:none!important}
+}
+
+.reto{background:radial-gradient(700px 360px at 100% 0%, color-mix(in srgb,var(--ac2) 16%, transparent), transparent 70%),var(--bg)}
+.reto .kicker{font-family:var(--f-mono);font-size:18px;color:var(--ac2);letter-spacing:.18em}
+pre .nu{color:#7cc7ff}
+.agenda{display:grid;grid-template-columns:150px 1fr;gap:10px 24px;font-size:22px}
+.agenda .h{font-family:var(--f-mono);color:var(--ac)}
+.cita{font-size:17px;color:var(--txt2);font-family:var(--f-mono)}
+pre,code{font-variant-ligatures:none}
+</style>
+</head>
+<body>
+<div id="escenario"><div id="deck">
+
+<section class="slide portada">
+  <span class="kicker">CLASE 08 · U2 SCRIPTING</span>
+  <h1>Un script que decide es un script que piensa</h1>
+  <p class="sub">if, elif, else y las pruebas sobre archivos.</p>
+  <p class="pie">Prof. Andrés del Valle · UTU · 3.º BT TI Bilingüe · 2027</p>
+</section>
+
+<section class="slide">
+  <h2>Así usamos las 3 horas de hoy</h2>
+  <div class="agenda"><div class="h">0:00–0:15</div><div>Caso: ¿existe este usuario?</div><div class="h">0:15–1:00</div><div>if, elif, else</div><div class="h">1:00–1:30</div><div>Pruebas de archivos y operadores lógicos</div><div class="h">1:30–1:45</div><div>Recreo</div><div class="h">1:45–2:45</div><div>admUserInfo.sh v01 y v02</div><div class="h">2:45–3:00</div><div>Cierre</div></div>
+</section>
+
+<section class="slide">
+  <h2>Antes de borrar un usuario, hay que saber si existe</h2>
+  <p>Un script que no verifica rompe cosas. <code>if</code> permite elegir qué hacer según el resultado de una prueba.</p>
+</section>
+
+<section class="slide">
+  <h2>La forma general</h2>
+<pre class="barra"><code><span class="et">if</span> condicion; <span class="et">then</span>
+   <span class="co"> # si se cumple</span>
+<span class="et">elif</span> otra_condicion; <span class="et">then</span>
+   <span class="co"> # si se cumple la segunda</span>
+<span class="et">else</span>
+   <span class="co"> # si no se cumplió ninguna</span>
+<span class="et">fi</span></code></pre>
+  <p class="chico">La condición es cualquier comando: si devuelve 0, se considera verdadera.</p>
+</section>
+
+<section class="slide">
+  <h2>if con un comando directo</h2>
+<pre class="barra"><code><span class="et">if</span> grep -q <span class="st">"^$1:"</span> /etc/passwd; <span class="et">then</span>
+    echo <span class="st">"$1 existe"</span>
+<span class="et">else</span>
+    echo <span class="st">"$1 no existe"</span>
+<span class="et">fi</span></code></pre>
+  <p class="chico"><code>-q</code> hace que grep no muestre nada: solo nos interesa su código de salida.</p>
+</section>
+
+<section class="slide">
+  <h2>Pruebas sobre archivos</h2>
+  <table>
+    <thead><tr><th>Prueba</th><th>Verdadera si</th></tr></thead>
+    <tbody>
+      <tr><td><code>-e ruta</code></td><td>existe</td></tr>
+      <tr><td><code>-f ruta</code></td><td>es un archivo regular</td></tr>
+      <tr><td><code>-d ruta</code></td><td>es un directorio</td></tr>
+      <tr><td><code>-r / -w / -x</code></td><td>se puede leer / escribir / ejecutar</td></tr>
+      <tr><td><code>-s ruta</code></td><td>existe y no está vacío</td></tr>
+      <tr><td><code>a -nt b</code></td><td>a es más nuevo que b</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <h2>Combinar condiciones</h2>
+  <table>
+    <thead><tr><th>Forma</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td><code>[[ ... &amp;&amp; ... ]]</code></td><td><code>[[ -f $f &amp;&amp; -r $f ]]</code></td></tr>
+      <tr><td><code>[[ ... || ... ]]</code></td><td><code>[[ $op == x || $op == X ]]</code></td></tr>
+      <tr><td><code>!</code></td><td><code>if ! ping -c1 -W1 $ip; then</code></td></tr>
+      <tr><td><code>cmd1 &amp;&amp; cmd2</code></td><td><code>mkdir -p bk &amp;&amp; cp *.conf bk/</code></td></tr>
+      <tr><td><code>cmd1 || cmd2</code></td><td><code>cd /x || exit 1</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <h2>[ ] es un comando; [[ ]] es parte de bash</h2>
+  <div class="cols">
+    <div class="caja ok"><h3>[[ ]] recomendado</h3><p>Acepta <code>&amp;&amp;</code>, <code>||</code>, patrones (<code>== *.log</code>) y no se rompe con variables vacías.</p></div>
+    <div class="caja ok"><h3>[ ] portable</h3><p>Funciona en cualquier shell sh, pero hay que poner comillas a todo.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>admUserInfo.sh v02 (educatica!)</h2>
+<pre class="barra"><code>#!/bin/bash
+<span class="co"># admUserInfo.sh v02 · basado en educatica! (2021)</span>
+usuario=<span class="nu">${1</span>:-<span class="nu">$USER}</span>             <span class="co"> # si no hay parámetro, el actual</span>
+<span class="et">if</span> [ <span class="st">"$usuario"</span> = <span class="st">"-list"</span> ]; <span class="et">then</span>
+    grep <span class="st">'/bin/bash$'</span> /etc/passwd | cut -d: -f1
+    <span class="et">exit</span> 0
+<span class="et">fi</span>
+<span class="co"># ...</span></code></pre>
+  <p class="chico">Ejercicio adaptado de educatica! (2021). Versión completa en el manual teórico.</p>
+</section>
+
+<section class="slide figslide"><h2>La shell entra en la primera condición verdadera</h2><style>
+.fig{border:1px solid var(--linea,#32343f);background:var(--sup,#21222e);border-radius:14px;padding:16px 18px;margin:20px 0;color:var(--txt,#e9e6df);font-size:15px;line-height:1.45;text-align:left}
+.fig *{box-sizing:border-box}
+.fig .ft{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ac,#ffb545);margin-bottom:4px}
+.fig .fsub{font-size:13.5px;color:var(--txt2,#a19e96);margin:0 0 12px}
+.fig button,.fig select,.fig input{font:600 13.5px Inter,system-ui,sans-serif;border-radius:8px;border:1px solid var(--linea,#32343f);background:#2a2c3a;color:var(--txt,#e9e6df);padding:6px 11px;cursor:pointer}
+.fig input[type=text]{font-family:'JetBrains Mono',monospace;cursor:text;min-width:220px}
+.fig input[type=range]{padding:0;accent-color:var(--ac,#ffb545)}
+.fig button:hover{border-color:var(--ac,#ffb545)}
+.fig button.pri{background:var(--ac,#ffb545);color:#191a23;border-color:transparent}
+.fig button[aria-pressed=true]{background:color-mix(in srgb,var(--ac,#ffb545) 25%,#2a2c3a);border-color:var(--ac,#ffb545)}
+.fig .barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.fig .panel{background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;font-size:14px;min-height:44px}
+.fig .mono,.fig code{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none}
+.fig pre{margin:0;font:13.5px/1.5 'JetBrains Mono',monospace;background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow:auto;font-variant-ligatures:none}
+.fig pre::before,.fig pre::after{content:none!important;display:none!important}
+.fig table th,.fig table td{text-transform:none;letter-spacing:0}
+.fig .ok{color:#4fd18b}.fig .mal{color:#ff6b7a}.fig .dim{color:var(--txt2,#a19e96)}
+.fig .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.fig .grid2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fig *{transition:none!important;animation:none!important}}
+@media print{.fig .barra,.fig button{display:none!important}.fig{break-inside:avoid}}
+.slide.figslide{padding:34px 56px;justify-content:flex-start;gap:12px}.slide.figslide h2{font-size:34px;margin:0}
+.slide .fig{margin:0;font-size:16px;zoom:1.3;max-height:470px;overflow:auto}
+.slide #fproc,.slide #farbol{zoom:1.05;max-height:500px}
+.slide .fig p,.slide .fig li{font-size:inherit!important;line-height:1.45!important;margin:0 0 6px}.slide .fig p.fsub{font-size:13.5px!important}.slide .fig table{font-size:11px!important;width:100%}.slide .fig th,.slide .fig td{font-size:11px!important;background:none}.slide .fig td{background:#2a2c3a}.slide .fig td.si{background:var(--ac,#ffb545)}.slide .fig .fsub{margin-bottom:6px}.slide .fig pre{font-size:14.5px}
+</style><div class="fig" id="fif" role="group" aria-label="Cómo decide un if"><div class="ft">Figura interactiva · Cómo decide un if</div><p class="fsub">La shell evalúa las condiciones de arriba hacia abajo y entra en la primera verdadera.</p><div class="grid2"><pre id="fif-code"></pre><div>
+<label class="barra">nota = <input type="range" min="1" max="12" value="7" id="fif-n"> <b class="mono" id="fif-v">7</b></label>
+<div class="barra"><button class="pri" id="fif-go">▶ Ejecutar</button></div>
+<div class="panel" id="fif-out" aria-live="polite">Mové la nota y ejecutá.</div></div></div><style>#fif pre span{display:block;padding:0 6px;border-radius:5px;transition:background .25s}
+#fif pre span.ev{background:rgba(124,199,255,.18)}#fif pre span.si{background:rgba(79,209,139,.25)}#fif pre span.no{background:rgba(255,107,122,.18)}
+#fif .res{font:700 22px 'JetBrains Mono',monospace}</style><script>(function(){var R=document.getElementById("fif");if(!R||R.dataset.on)return;R.dataset.on=1;(function(R){['click','pointerdown','touchstart','touchend'].forEach(function(t){R.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+R.addEventListener('keydown',function(e){var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||g==='TEXTAREA'||g==='BUTTON')e.stopPropagation()});})(R);
+var LENTO=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(q){return R.querySelector(q)}function $$(q){return Array.prototype.slice.call(R.querySelectorAll(q))}
+function espera(ms){return new Promise(function(r){setTimeout(r,LENTO?0:ms)})}
+var L=['nota=$1','if [ "$nota" -ge 10 ]; then','  echo "Excelente"','elif [ "$nota" -ge 6 ]; then','  echo "Aprobado"','else','  echo "A recuperación"','fi'];
+$('#fif-code').innerHTML=L.map(function(l){return '<span>'+esc(l)+'</span>'}).join('');var sp=$$('#fif-code span');
+$('#fif-n').oninput=function(){$('#fif-v').textContent=this.value};
+function lim(){sp.forEach(function(s){s.className=''})}
+var c=false;$('#fif-go').onclick=async function(){if(c)return;c=true;lim();var n=+$('#fif-n').value,o=$('#fif-out');o.innerHTML='';
+sp[0].className='si';o.innerHTML='nota vale <b>'+n+'</b>';await espera(700);
+sp[1].className='ev';await espera(700);if(n>=10){sp[1].className='si';o.innerHTML+='<br>[ '+n+' -ge 10 ] → <span class="ok">verdadero (código 0)</span>';await espera(600);sp[2].className='si';await espera(500);o.innerHTML+='<div class="res">Excelente</div>'}
+else{sp[1].className='no';o.innerHTML+='<br>[ '+n+' -ge 10 ] → <span class="mal">falso (código 1)</span>';await espera(700);sp[3].className='ev';await espera(700);
+if(n>=6){sp[3].className='si';o.innerHTML+='<br>[ '+n+' -ge 6 ] → <span class="ok">verdadero</span>';await espera(600);sp[4].className='si';await espera(500);o.innerHTML+='<div class="res">Aprobado</div>'}
+else{sp[3].className='no';o.innerHTML+='<br>[ '+n+' -ge 6 ] → <span class="mal">falso</span>';await espera(600);sp[5].className='si';sp[6].className='si';await espera(500);o.innerHTML+='<div class="res">A recuperación</div>'}}
+await espera(400);sp[7].className='ev';c=false}
+})();</script></div><div class="notas-slide">Probar con 10, 6 y 3. Preguntar qué pasa con nota=6 si se invierte el orden de los elif.</div></section>
+
+<section class="slide reto">
+  <span class="kicker">MANOS A LA TERMINAL</span>
+  <h2>admUserInfo.sh</h2>
+  <p>Seguí las versiones de educatica! (2021).</p>
+  <ol><li class="paso"><strong>v01:</strong> pedí un usuario con <code>read</code>; si queda vacío, usá el actual.</li><li class="paso">Si escribe <code>-list</code>, mostrá los usuarios con /bin/bash.</li><li class="paso">Si no existe, avisá. Si existe, mostrá nombre, UID, GID, home y shell.</li><li class="paso"><strong>v02:</strong> en vez de <code>read</code>, recibí el usuario como parámetro.</li></ol>
+</section>
+
+<section class="slide cierre">
+  <h2>Verificar antes de actuar</h2>
+  <p>Un buen script pregunta «¿existe?» antes de tocar algo.</p>
+  <p class="chico">Próxima clase: menús con case.</p>
+</section>
+
+</div></div>
+
+<div id="indice"></div>
+<div id="notas"></div>
+<div id="barra"><div id="progreso"></div></div>
+<div id="contador"></div>
+<div id="ayuda">← → navegar · ESC índice · N notas · P imprimir</div>
+
+<script>
+(function(){
+  const deck=document.getElementById('deck');
+  const slides=[...deck.querySelectorAll('.slide')];
+  const elProg=document.getElementById('progreso');
+  const elCont=document.getElementById('contador');
+  const elNotas=document.getElementById('notas');
+  const elIndice=document.getElementById('indice');
+  let i=0, f=0, indiceListo=false;
+
+  const pasos=s=>[...s.querySelectorAll('.paso')];
+
+  function escalar(){
+    const k=Math.min(innerWidth/1280, innerHeight/720);
+    deck.style.transform='scale('+k+')';
+  }
+
+  function pintar(){
+    slides.forEach((s,n)=>s.classList.toggle('activa',n===i));
+    const ps=pasos(slides[i]);
+    ps.forEach((p,n)=>p.classList.toggle('visible',n<f));
+    elProg.style.width=((i)/(slides.length-1||1)*100)+'%';
+    elCont.textContent=(i+1)+' / '+slides.length;
+    const nota=slides[i].querySelector('.notas-slide');
+    elNotas.innerHTML=nota?nota.innerHTML:'<span style="opacity:.5">Sin notas para esta diapositiva.</span>';
+    elIndice.querySelectorAll('.mini').forEach((m,n)=>m.classList.toggle('actual',n===i));
+    if(location.hash!=='#/'+(i+1)) history.replaceState(null,'','#/'+(i+1));
+  }
+
+  function ir(n){ i=Math.max(0,Math.min(slides.length-1,n)); f=pasos(slides[i]).length?0:0; pintar(); }
+
+  function avanzar(){
+    const ps=pasos(slides[i]);
+    if(f<ps.length){ f++; pintar(); return; }
+    if(i<slides.length-1){ i++; f=0; pintar(); }
+  }
+  function retroceder(){
+    if(f>0){ f--; pintar(); return; }
+    if(i>0){ i--; f=pasos(slides[i]).length; pintar(); }
+  }
+
+  function armarIndice(){
+    if(indiceListo) return;
+    slides.forEach((s,n)=>{
+      const box=document.createElement('div');
+      box.className='mini'; box.dataset.n=n;
+      const wrap=document.createElement('div'); wrap.className='wrap';
+      const cl=s.cloneNode(true); cl.classList.add('activa');
+      cl.querySelectorAll('.paso').forEach(p=>p.classList.add('visible'));
+      wrap.appendChild(cl); box.appendChild(wrap);
+      const et=document.createElement('span'); et.className='et-num'; et.textContent=n+1;
+      box.appendChild(et);
+      box.addEventListener('click',()=>{ ir(n); elIndice.classList.remove('abierto'); });
+      elIndice.appendChild(box);
+    });
+    addEventListener('resize',ajustarMinis);
+    indiceListo=true;
+  }
+
+  // Hay que escalar DESPUÉS de que el panel sea visible: si está en display:none,
+  // clientWidth vale 0 y las miniaturas quedan en blanco.
+  function ajustarMinis(){
+    elIndice.querySelectorAll('.mini').forEach(m=>{
+      m.querySelector('.wrap').style.transform='scale('+(m.clientWidth/1280)+')';
+    });
+  }
+
+  addEventListener('keydown',e=>{
+    const k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();avanzar()}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();retroceder()}
+    else if(k==='Home'){ir(0)} else if(k==='End'){ir(slides.length-1)}
+    else if(k==='Escape'){armarIndice();elIndice.classList.toggle('abierto');
+      if(elIndice.classList.contains('abierto')) ajustarMinis();
+      pintar()}
+    else if(k==='n'||k==='N'){elNotas.classList.toggle('abierto')}
+    else if(k==='p'||k==='P'){print()}
+    else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  });
+
+  let x0=null;
+  addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  addEventListener('touchend',e=>{
+    if(x0===null)return; const dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>50){ dx<0?avanzar():retroceder(); } x0=null;
+  },{passive:true});
+  document.getElementById('escenario').addEventListener('click',e=>{
+    if(elIndice.classList.contains('abierto'))return;
+    (e.clientX < innerWidth*0.25) ? retroceder() : avanzar();
+  });
+
+  const desdeHash=()=>{
+    const h=parseInt((location.hash.match(/\d+/)||[1])[0],10);
+    return isNaN(h)?0:h-1;
+  };
+  addEventListener('hashchange',()=>{ const n=desdeHash(); if(n!==i) ir(n); });
+
+  addEventListener('resize',escalar);
+  escalar();
+  ir(desdeHash());
+})();
+</script>
+</body>
+</html>

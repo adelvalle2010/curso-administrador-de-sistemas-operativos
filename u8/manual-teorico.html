@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual teórico · Despliegue de aplicaciones</title>
+<meta name="claude:search" content="Manual teórico de la unidad Despliegue de aplicaciones del curso de Administración de Sistemas Operativos (bachillerato tecnológico, Linux). Texto de estudio con ejemplos de terminal, recuadros de advertencia y citas bibliográficas en formato APA. Se puede imprimir o guardar como PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+</style></head>
+<body style="--uc:#3cc8d8">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span><span>U8 · Despliegue de aplicaciones</span></nav>
+<header class="hero"><div class="u">U8 · Despliegue de aplicaciones · 2.3 Estrategias de despliegue de aplicaciones</div><h1>Manual teórico · Despliegue de aplicaciones</h1><p>Texto de estudio con ejemplos y referencias bibliográficas. Leelo con una terminal abierta al lado.</p></header>
+<main class="wrap">
+<p>Unidad correspondiente al contenido <strong>2.3 Estrategias de despliegue de aplicaciones</strong>.</p>
+<p class="no-print"><button class="btn sec" onclick="try{print()}catch(e){}">Imprimir o guardar como PDF</button></p>
+<ul class="toc"><li><a href="#compose">1. Aplicaciones multicontenedor con Docker Compose</a></li><li><a href="#estrategias">2. Estrategias de despliegue</a></li><li><a href="#cicd">3. Nociones de CI/CD</a></li><li><a href="#videotutoriales">4. Videotutoriales de la unidad</a></li><li><a href="#referencias">Referencias</a></li></ul>
+<h2 id="compose">1. Aplicaciones multicontenedor con Docker Compose</h2>
+<p>Docker Compose permite definir una aplicación formada por varios contenedores en un único archivo YAML (<code>compose.yaml</code>) y gestionarla con un solo comando. El archivo declara servicios, redes y volúmenes; Compose crea una red propia para el proyecto en la que los servicios se resuelven por nombre. <span class="cita">(Docker Inc., 2026, Compose)</span></p>
+<pre><code><span class="co"># compose.yaml: sitio + base de datos + adminer</span>
+<span class="et">services</span>:
+  web:
+    <span class="et">build</span>: ./web
+    <span class="et">ports</span>:
+      - <span class="st">"8080:80"</span>
+    <span class="et">environment</span>:
+      DB_HOST: db
+      DB_PASS: <span class="nu">${DB_PASS}</span>
+    <span class="et">depends_on</span>:
+      db:
+        condition: service_healthy
+  db:
+    <span class="et">image</span>: mariadb:11
+    <span class="et">environment</span>:
+      MARIADB_ROOT_PASSWORD: <span class="nu">${DB_PASS}</span>
+      MARIADB_DATABASE: liceo
+    <span class="et">volumes</span>:
+      - datos_db:/var/lib/mysql
+    healthcheck:
+      test: [<span class="st">"CMD"</span>, <span class="st">"healthcheck.sh"</span>, <span class="st">"--connect"</span>]
+      interval: 10s
+  adminer:
+    <span class="et">image</span>: adminer:4
+    <span class="et">ports</span>:
+      - <span class="st">"8081:8080"</span>
+<span class="et">volumes</span>:
+  datos_db:</code></pre>
+<div class="scroll"><table><thead><tr><th>Clave</th><th>Para qué</th></tr></thead><tbody><tr><td><code>image</code> / <code>build</code></td><td>Usar una imagen existente o construirla desde una carpeta con Dockerfile</td></tr><tr><td><code>ports</code></td><td>Publicar puertos <code>anfitrión:contenedor</code></td></tr><tr><td><code>environment</code></td><td>Variables de entorno; <code>${VAR}</code> se toma del archivo <code>.env</code></td></tr><tr><td><code>volumes</code></td><td>Volúmenes con nombre o bind mounts</td></tr><tr><td><code>depends_on</code></td><td>Orden de arranque (con <code>condition: service_healthy</code> espera el healthcheck)</td></tr><tr><td><code>restart</code></td><td><code>unless-stopped</code> para que el servicio vuelva tras un reinicio</td></tr><tr><td><code>deploy.resources</code></td><td>Límites de CPU y memoria (U9)</td></tr></tbody></table></div>
+<pre><code>docker compose up -d         <span class="co"> # crear y levantar</span>
+docker compose ps
+docker compose logs -f web
+docker compose exec db mariadb -uroot -p
+docker compose up -d --<span class="et">build</span> <span class="co"> # reconstruir tras cambios</span>
+docker compose down          <span class="co"> # bajar (volúmenes quedan)</span>
+docker compose down -v       <span class="co"> # bajar y borrar volúmenes</span></code></pre>
+<div class="callout alerta"><b>Secretos</b>El archivo <code>.env</code> con contraseñas va en <code>.gitignore</code>. En el repositorio se sube un <code>.env.example</code> con los nombres de las variables y valores de ejemplo.</div>
+<h2 id="estrategias">2. Estrategias de despliegue</h2>
+<p>Desplegar es poner en producción una nueva versión de una aplicación. Las prácticas DevOps buscan que ese paso sea frecuente, automático y reversible, minimizando el tiempo de corte y el riesgo para los usuarios. <span class="cita">(Ortuño, 2025, cap. 14)</span></p>
+<style>
+.fig{border:1px solid var(--linea,#32343f);background:var(--sup,#21222e);border-radius:14px;padding:16px 18px;margin:20px 0;color:var(--txt,#e9e6df);font-size:15px;line-height:1.45;text-align:left}
+.fig *{box-sizing:border-box}
+.fig .ft{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ac,#ffb545);margin-bottom:4px}
+.fig .fsub{font-size:13.5px;color:var(--txt2,#a19e96);margin:0 0 12px}
+.fig button,.fig select,.fig input{font:600 13.5px Inter,system-ui,sans-serif;border-radius:8px;border:1px solid var(--linea,#32343f);background:#2a2c3a;color:var(--txt,#e9e6df);padding:6px 11px;cursor:pointer}
+.fig input[type=text]{font-family:'JetBrains Mono',monospace;cursor:text;min-width:220px}
+.fig input[type=range]{padding:0;accent-color:var(--ac,#ffb545)}
+.fig button:hover{border-color:var(--ac,#ffb545)}
+.fig button.pri{background:var(--ac,#ffb545);color:#191a23;border-color:transparent}
+.fig button[aria-pressed=true]{background:color-mix(in srgb,var(--ac,#ffb545) 25%,#2a2c3a);border-color:var(--ac,#ffb545)}
+.fig .barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.fig .panel{background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;font-size:14px;min-height:44px}
+.fig .mono,.fig code{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none}
+.fig pre{margin:0;font:13.5px/1.5 'JetBrains Mono',monospace;background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow:auto;font-variant-ligatures:none}
+.fig pre::before,.fig pre::after{content:none!important;display:none!important}
+.fig table th,.fig table td{text-transform:none;letter-spacing:0}
+.fig .ok{color:#4fd18b}.fig .mal{color:#ff6b7a}.fig .dim{color:var(--txt2,#a19e96)}
+.fig .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.fig .grid2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fig *{transition:none!important;animation:none!important}}
+@media print{.fig .barra,.fig button{display:none!important}.fig{break-inside:avoid}}
+.slide.figslide{padding:34px 56px;justify-content:flex-start;gap:12px}.slide.figslide h2{font-size:34px;margin:0}
+.slide .fig{margin:0;font-size:16px;zoom:1.3;max-height:470px;overflow:auto}
+.slide #fproc,.slide #farbol{zoom:1.05;max-height:500px}
+.slide .fig p,.slide .fig li{font-size:inherit!important;line-height:1.45!important;margin:0 0 6px}.slide .fig p.fsub{font-size:13.5px!important}.slide .fig table{font-size:11px!important;width:100%}.slide .fig th,.slide .fig td{font-size:11px!important;background:none}.slide .fig td{background:#2a2c3a}.slide .fig td.si{background:var(--ac,#ffb545)}.slide .fig .fsub{margin-bottom:6px}.slide .fig pre{font-size:14.5px}
+</style><div class="fig" id="fdep" role="group" aria-label="Cuatro formas de desplegar una versión nueva"><div class="ft">Figura interactiva · Cuatro formas de desplegar una versión nueva</div><p class="fsub">Elegí una estrategia y desplegá. Después repetí marcando que la v2 tiene un error.</p><div class="barra"><select id="fdep-e" aria-label="Estrategia"><option value="rec">Recrear (todo de golpe)</option><option value="rol">Rolling (de a uno)</option><option value="bg">Blue-green</option><option value="can">Canary</option></select><button class="pri" id="fdep-go">▶ Desplegar v2</button><label><input type="checkbox" id="fdep-bug"> v2 tiene un error</label></div>
+<div class="srv" id="fdep-s"></div><div class="tr"><div class="t1" id="fdep-1">v1 100%</div><div class="t2" id="fdep-2"></div><div class="t0" id="fdep-0"></div></div>
+<pre id="fdep-log" style="margin-top:10px" aria-live="polite"></pre><style>#fdep .srv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+#fdep .s{border-radius:10px;padding:12px 6px;text-align:center;font:700 15px 'JetBrains Mono',monospace;transition:all .5s;background:#2b4a63}
+#fdep .s.v2{background:#1f6b45}#fdep .s.off{background:#3a3b46;opacity:.5}#fdep .s.pre{outline:2px dashed #4fd18b}
+#fdep .tr{display:flex;height:26px;border-radius:7px;overflow:hidden;font:12px 'JetBrains Mono',monospace}#fdep .tr div{display:flex;align-items:center;justify-content:center;transition:width .5s}
+#fdep .t1{background:#2b4a63}#fdep .t2{background:#1f6b45}#fdep .t0{background:#ff6b7a;color:#191a23}</style><script>(function(){var R=document.getElementById("fdep");if(!R||R.dataset.on)return;R.dataset.on=1;(function(R){['click','pointerdown','touchstart','touchend'].forEach(function(t){R.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+R.addEventListener('keydown',function(e){var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||g==='TEXTAREA'||g==='BUTTON')e.stopPropagation()});})(R);
+var LENTO=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(q){return R.querySelector(q)}function $$(q){return Array.prototype.slice.call(R.querySelectorAll(q))}
+function espera(ms){return new Promise(function(r){setTimeout(r,LENTO?0:ms)})}
+var ss;function srv(n){$('#fdep-s').innerHTML='';ss=[];for(var i=0;i<n;i++){var d=document.createElement('div');d.className='s';d.textContent='v1';$('#fdep-s').appendChild(d);ss.push(d)}}
+function tr(a,b,c){$('#fdep-1').style.width=a+'%';$('#fdep-1').textContent=a?'v1 '+a+'%':'';$('#fdep-2').style.width=b+'%';$('#fdep-2').textContent=b?'v2 '+b+'%':'';$('#fdep-0').style.width=c+'%';$('#fdep-0').textContent=c?'caído '+c+'%':''}
+function pon(s,v){s.className='s '+v;s.textContent=v==='off'?'···':v}function log(t){$('#fdep-log').textContent+=t+'\n'}
+var c=false;$('#fdep-go').onclick=async function(){if(c)return;c=true;$('#fdep-log').textContent='';var e=$('#fdep-e').value,bug=$('#fdep-bug').checked;
+if(e==='bg'){srv(8);for(var i=4;i<8;i++)pon(ss[i],'off');tr(100,0,0);log('Blue: 4 servidores v1 atienden. Green: 4 servidores apagados.');await espera(900);for(i=4;i<8;i++){pon(ss[i],'v2');ss[i].classList.add('pre');await espera(250)}log('Se levanta v2 en green y se prueba sin usuarios.');await espera(900);
+if(bug){log('Las pruebas en green fallan: no se conmuta. Los usuarios nunca vieron el error.');c=false;return}tr(0,100,0);log('Se cambia el balanceador: todo el tráfico va a green en un instante.');await espera(900);log('Blue queda prendido un rato: si algo falla, se vuelve atrás cambiando el balanceador otra vez.');c=false;return}
+srv(4);tr(100,0,0);await espera(500);
+if(e==='rec'){ss.forEach(function(s){pon(s,'off')});tr(0,0,100);log('Se apagan todos los v1: el servicio queda caído.');await espera(1600);ss.forEach(function(s){pon(s,'v2')});tr(0,100,0);log(bug?'Arranca v2… con el error, para el 100% de los usuarios.':'v2 arriba. Simple, pero hubo corte.')}
+else if(e==='rol'){for(var i=0;i<4;i++){pon(ss[i],'off');tr((3-i)*25,i*25,25);log('Se reemplaza el servidor '+(i+1)+'…');await espera(800);pon(ss[i],'v2');tr((3-i)*25,(i+1)*25,0);if(bug&&i===0){log('Se detecta el error en el primero: se frena el despliegue y se vuelve a v1.');await espera(900);pon(ss[0],'v1');tr(100,0,0);break}await espera(400)}if(!bug)log('Sin corte: siempre hubo servidores atendiendo.')}
+else{pon(ss[3],'v2');tr(90,10,0);log('Canary: v2 recibe solo el 10% del tráfico.');await espera(1300);if(bug){log('Las métricas del 10% muestran errores: se retira v2. Solo afectó a pocos usuarios.');pon(ss[3],'v1');tr(100,0,0)}else{tr(50,50,0);pon(ss[2],'v2');log('Todo bien: se sube al 50%.');await espera(1100);ss.forEach(function(s){pon(s,'v2')});tr(0,100,0);log('…y al 100%.')}}c=false};srv(4);
+})();</script></div>
+<div class="scroll"><table><thead><tr><th>Estrategia</th><th>Descripción</th><th>Ventaja</th><th>Desventaja</th></tr></thead><tbody><tr><td>Recreate</td><td>Se detiene la versión vieja y se arranca la nueva</td><td>Simple</td><td>Hay corte de servicio</td></tr><tr><td>Rolling update</td><td>Se reemplazan las réplicas de a una</td><td>Sin corte</td><td>Conviven dos versiones un rato</td></tr><tr><td>Blue-green</td><td>Dos entornos idénticos; un proxy cambia el tráfico de uno a otro</td><td>Rollback inmediato</td><td>Doble de recursos durante el cambio</td></tr><tr><td>Canary</td><td>Una fracción de los usuarios recibe la nueva versión</td><td>Se detectan errores con poco impacto</td><td>Requiere balanceo y monitoreo finos</td></tr></tbody></table></div>
+<h3>Versionado y rollback</h3>
+<p>Cada versión desplegable es una imagen con etiqueta inmutable (<code>1.0</code>, <code>1.1</code>, o el hash del commit). Volver atrás (<em>rollback</em>) consiste en desplegar la etiqueta anterior. Por eso nunca se despliega <code>latest</code> a producción.</p>
+<h3>Blue-green con un script</h3>
+<pre><code>#!/bin/bash
+<span class="co"># deploy.sh VERSION: despliegue blue-green con nginx como conmutador</span>
+set -euo pipefail
+version=<span class="nu">${1</span>:?Uso: <span class="nu">$0</span> version}
+activo=$(cat /srv/app/activo 2&gt;/dev/null || echo blue)
+nuevo=$([ <span class="st">"$activo"</span> = blue ] &amp;&amp; echo green || echo blue)
+puerto=$([ <span class="st">"$nuevo"</span> = blue ] &amp;&amp; echo 8001 || echo 8002)
+
+echo <span class="st">"Activo: $activo. Desplegando $version en $nuevo ($puerto)..."</span>
+docker rm -f <span class="st">"app_$nuevo"</span> 2&gt;/dev/null || true
+docker run -d --name <span class="st">"app_$nuevo"</span> -p <span class="st">"$puerto:80"</span> <span class="st">"equipo1/sitio:$version"</span>
+
+<span class="et">for</span> i <span class="et">in</span> {1..10}; <span class="et">do</span>                       <span class="co"> # esperar a que responda</span>
+    curl -fs <span class="st">"http://localhost:$puerto"</span> &gt;/dev/null &amp;&amp; <span class="et">break</span>
+    sleep 2
+<span class="et">done</span> || { echo <span class="st">"La versión nueva no responde. Se cancela."</span> &gt;&amp;2; <span class="et">exit</span> 1; }
+
+sed -i <span class="st">"s/127.0.0.1:80[0-9][0-9]/127.0.0.1:$puerto/"</span> /etc/nginx/sites-enabled/app
+nginx -t &amp;&amp; systemctl reload nginx
+echo <span class="st">"$nuevo"</span> &gt; /srv/app/activo
+echo <span class="st">"Listo: $version en producción ($nuevo). Rollback: $0 con la versión anterior."</span></code></pre>
+<pre><code><span class="co"># /etc/nginx/sites-enabled/app  (el proxy que conmuta)</span>
+server {
+    listen 80;
+    location / {
+        proxy_pass http://127.0.0.1:8001;  <span class="co"> # deploy.sh cambia este puerto</span>
+    }
+}</code></pre>
+<h2 id="cicd">3. Nociones de CI/CD</h2>
+<p>La integración continua (CI) ejecuta pruebas automáticas cada vez que se sube un cambio al repositorio; la entrega continua (CD) construye y publica artefactos listos para desplegar; el despliegue continuo lleva esos artefactos a producción sin intervención manual. Ortuño presenta Jenkins como herramienta de CI; hoy también son muy usadas GitHub Actions y GitLab CI. <span class="cita">(Ortuño, 2025, cap. 14)</span></p>
+<pre><code><span class="co"># .github/workflows/imagen.yml (ejemplo mínimo)</span>
+name: imagen
+on: { push: { tags: [<span class="st">"v*"</span>] } }
+jobs:
+  <span class="et">build</span>:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker <span class="et">build</span> -t equipo1/sitio:<span class="nu">${GITHUB_REF_NAME#v}</span> .
+      - run: docker run -d -p 8080:80 equipo1/sitio:<span class="nu">${GITHUB_REF_NAME#v}</span> &amp;&amp; sleep 3 &amp;&amp; curl -f localhost:8080</code></pre>
+<h2 id="videotutoriales">4. Videotutoriales de la unidad</h2>
+<style>
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:14px 0 8px}
+.vid{background:var(--sup);border:1px solid var(--linea);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.vid .pant{position:relative;aspect-ratio:16/9;background:#0e0f15 radial-gradient(circle at 50% 50%,#2a2c3a,#0e0f15 70%);border:0;padding:0;width:100%;cursor:pointer;display:block}
+.vid .pant img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .2s}
+.vid .pant:hover img{opacity:1}
+.vid .pant .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:#e62117;display:grid;place-items:center;box-shadow:0 4px 18px #0008}
+.vid .pant .play::after{content:'';border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.vid .pant .dur{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;font:600 12px var(--f-mono);padding:2px 6px;border-radius:5px}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.vid .info b{font-size:15px;line-height:1.35}
+.vid .info .can{font-size:13px;color:var(--txt2)}
+.vid .info p{font-size:14px;margin:4px 0 6px;color:var(--txt)}
+.vid .info a{font-size:13px;margin-top:auto}
+.vclase{font:600 13px var(--f-mono);color:var(--uc,var(--ac));margin:30px 0 0}
+.vclase+h3{margin-top:4px}
+.vaviso{display:none}
+.vaviso.si{display:block}
+</style><p>Videos cortos en español para repasar cada clase de la unidad. Tocá la imagen y el video se reproduce acá mismo. Están todos juntos en <a href="videos.html">la página de videotutoriales de la unidad</a>. Revisados en diciembre de 2026; si alguno deja de estar disponible, avisá al profesor.</p><div class="callout info vaviso"><b>Los videos necesitan que el curso esté en una dirección web</b>YouTube no reproduce videos insertados en páginas abiertas como archivo (doble clic) ni dentro de la vista previa de claude.ai. Abrí el curso desde su dirección web, o en esta computadora con <code>ver-curso-con-videos.bat</code> (Windows) o <code>bash ver-curso-con-videos.sh</code> (Linux/Mac), que lo abren en <code>http://localhost:8000</code>.</div><p class="vclase" id="c28">Clase 28</p><h3>Aplicaciones multicontenedor con Docker Compose</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="4RyWjz1tRgE" data-t="Docker Compose desde cero: orquesta contenedores en un archivo" aria-label="Reproducir: Docker Compose desde cero: orquesta contenedores en un archivo"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/4RyWjz1tRgE/hqdefault.jpg"><span class="play"></span><span class="dur">13:06</span></button><div class="info"><b>Docker Compose desde cero: orquesta contenedores en un archivo</b><span class="can">Del Código a la Arquitectura · 13:06</span><p>Estructura de docker-compose.yml y comandos básicos.</p></div></article><article class="vid"><button class="pant" data-id="oR0nBx5C9DM" data-t="Docker Compose: orquestar múltiples contenedores y despliegue de servicios" aria-label="Reproducir: Docker Compose: orquestar múltiples contenedores y despliegue de servicios"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/oR0nBx5C9DM/hqdefault.jpg"><span class="play"></span><span class="dur">16:22</span></button><div class="info"><b>Docker Compose: orquestar múltiples contenedores y despliegue de servicios</b><span class="can">Pabpereza · 16:22</span><p>Una app con varios servicios, redes y volúmenes.</p></div></article></div>
+<p class="vclase" id="c29">Clase 29</p><h3>Estrategias de despliegue</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="otGZGyhKpy0" data-t="Cómo hacer un deploy a escala sin downtime: rolling vs blue-green vs canary vs feature toggles" aria-label="Reproducir: Cómo hacer un deploy a escala sin downtime: rolling vs blue-green vs canary vs feature toggles"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/otGZGyhKpy0/hqdefault.jpg"><span class="play"></span><span class="dur">12:59</span></button><div class="info"><b>Cómo hacer un deploy a escala sin downtime: rolling vs blue-green vs canary vs feature toggles</b><span class="can">CodelyTV · 12:59</span><p>Las estrategias de despliegue de la clase, comparadas.</p></div></article></div><script>
+(()=>{const SITIO='https://adelvalle2010.github.io/curso-administrador-de-sistemas-operativos/';const loc=location.protocol==='file:';const bloq=/claude\.ai$|claudeusercontent\.com$|claude\.site$|claudemcpcontent\.com$/.test(location.hostname);
+const sinWeb=(loc&&!SITIO)||bloq;
+document.querySelectorAll('.vaviso').forEach(a=>{if(sinWeb)a.classList.add('si')});
+document.querySelectorAll('.vid .pant').forEach(b=>{b.addEventListener('click',()=>{const id=b.dataset.id;
+const f=document.createElement('iframe');f.title=b.dataset.t;
+f.src=(loc&&SITIO)?SITIO.replace(/\/?$/,'/')+'videos/reproductor.html?v='+encodeURIComponent(id):'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&hl=es';
+f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+b.replaceWith(f)})});
+document.querySelectorAll('.vid img').forEach(i=>{i.addEventListener('error',()=>i.remove())})})();
+</script>
+<h2 id="referencias">Referencias</h2><ul class="refs"><li>Docker Inc. (2026). <i>Docker Docs</i>. https://docs.docker.com/</li><li>Ortuño Pérez, M. A. (2025). <i>Laboratorio de Administración y Gestión de Redes y Sistemas</i>. Universidad Rey Juan Carlos, GSyC. Licencia CC BY-SA 4.0.</li></ul>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+}</script>
+</body></html>

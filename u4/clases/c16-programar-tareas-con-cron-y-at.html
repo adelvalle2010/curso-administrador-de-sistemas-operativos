@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 16 · Programar tareas con cron y at</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ==== TOKENS DEL THEME (reemplazar por el bloque elegido en references/themes.md) ==== */
+:root{
+  --bg:#191a23; --sup:#21222e; --linea:#32343f;
+  --txt:#e9e6df; --txt2:#9d9a92;
+  --ac:#ffb545; --ac2:#ff7b54;
+  --f-tit:'Inter',system-ui,sans-serif;
+  --f-txt:'Inter',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+/* ==== FIN TOKENS ==== */
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:var(--f-txt);overflow:hidden}
+#escenario{position:fixed;inset:0;display:grid;place-items:center}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;padding:64px 80px;display:none;flex-direction:column;justify-content:center;gap:24px;background:var(--bg);overflow:hidden}
+.slide.activa{display:flex;animation:entra .28s ease}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+h1{font-family:var(--f-tit);font-size:64px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h2{font-family:var(--f-tit);font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+h3{font-family:var(--f-tit);font-size:28px;font-weight:600;color:var(--ac)}
+p,li{font-size:26px;line-height:1.5;color:var(--txt)}
+.chico{font-size:20px;color:var(--txt2)}
+strong{color:var(--ac)}
+em{color:var(--ac2);font-style:normal;font-weight:600}
+ul,ol{padding-left:1.2em;display:flex;flex-direction:column;gap:14px}
+li::marker{color:var(--ac)}
+
+/* --- portada --- */
+.portada{justify-content:center;gap:20px;background:
+  radial-gradient(900px 500px at 80% -10%, color-mix(in srgb,var(--ac) 16%, transparent), transparent 70%),
+  radial-gradient(700px 400px at 0% 110%, color-mix(in srgb,var(--ac2) 14%, transparent), transparent 70%), var(--bg)}
+.portada .kicker{font-family:var(--f-mono);font-size:20px;color:var(--ac);letter-spacing:.18em;text-transform:uppercase}
+.portada .sub{font-size:28px;color:var(--txt2);max-width:900px}
+.portada .pie{margin-top:28px;font-size:20px;color:var(--txt2);font-family:var(--f-mono)}
+
+/* --- divisoria de sección --- */
+.seccion{justify-content:center;background:var(--sup)}
+.seccion .num{font-family:var(--f-mono);font-size:120px;font-weight:700;color:var(--ac);opacity:.35;line-height:1}
+.seccion h2{font-size:56px}
+
+/* --- dos columnas / comparación --- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.caja{background:var(--sup);border:1px solid var(--linea);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.caja h3{font-size:24px}
+.caja.ok{border-color:color-mix(in srgb,var(--ac) 55%,transparent)}
+.caja.mal{border-color:color-mix(in srgb,var(--ac2) 55%,transparent)}
+.caja.mal h3{color:var(--ac2)}
+
+/* --- código estilo terminal --- */
+pre{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:22px 24px;overflow:hidden;
+  font-family:var(--f-mono);font-size:20px;line-height:1.5;position:relative}
+pre.barra{padding-top:44px}
+pre.barra::before{content:'';position:absolute;top:16px;left:20px;width:10px;height:10px;border-radius:50%;
+  background:var(--ac2);box-shadow:18px 0 0 var(--ac), 36px 0 0 var(--txt2)}
+pre .et{color:var(--ac)}      /* etiquetas / keywords */
+pre .st{color:var(--ac2)}     /* strings */
+pre .co{color:var(--txt2);font-style:italic} /* comentarios */
+pre .nu{color:var(--ac2)}
+code{font-family:var(--f-mono);background:var(--sup);border:1px solid var(--linea);
+  border-radius:6px;padding:1px 7px;font-size:.92em;color:var(--ac)}
+pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit}
+
+/* --- tabla --- */
+table{width:100%;border-collapse:collapse;font-size:22px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--linea)}
+th{font-family:var(--f-tit);color:var(--ac);font-size:20px;text-transform:uppercase;letter-spacing:.06em}
+tbody tr:nth-child(even){background:var(--sup)}
+
+/* --- callouts --- */
+.nota{border-left:4px solid var(--ac);background:var(--sup);padding:20px 24px;border-radius:0 14px 14px 0;font-size:23px}
+.nota.alerta{border-color:var(--ac2)}
+.nota b{color:var(--ac)}
+
+/* --- datos / métricas --- */
+.metricas{display:grid;grid-auto-flow:column;gap:28px}
+.metrica{background:var(--sup);border:1px solid var(--linea);border-radius:16px;padding:24px;text-align:center}
+.metrica .n{font-family:var(--f-tit);font-size:56px;font-weight:800;color:var(--ac);line-height:1}
+.metrica .r{font-size:18px;color:var(--txt2);margin-top:8px}
+.barras{display:flex;flex-direction:column;gap:14px}
+.barra-fila{display:grid;grid-template-columns:220px 1fr 90px;align-items:center;gap:16px;font-size:21px}
+.barra-fila .track{height:22px;background:var(--sup);border-radius:99px;overflow:hidden}
+.barra-fila .fill{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:99px}
+
+/* --- cierre --- */
+.cierre{justify-content:center;text-align:center;align-items:center}
+.cierre h2{font-size:52px}
+
+/* --- fragmentos (aparecen de a uno) --- */
+.paso{opacity:.12;transition:opacity .25s ease, transform .25s ease;transform:translateY(6px)}
+.paso.visible{opacity:1;transform:none}
+
+/* --- cromo de la interfaz --- */
+#barra{position:fixed;left:0;right:0;bottom:0;height:4px;background:var(--linea);z-index:10}
+#progreso{height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .25s}
+#contador{position:fixed;right:18px;bottom:16px;font-family:var(--f-mono);font-size:14px;color:var(--txt2);z-index:11}
+#ayuda{position:fixed;left:18px;bottom:16px;font-family:var(--f-mono);font-size:13px;color:var(--txt2);opacity:.55;z-index:11}
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:var(--sup);
+  border-top:2px solid var(--ac);padding:20px 26px 30px;font-size:16px;line-height:1.6;color:var(--txt);display:none;z-index:12}
+#notas.abierto{display:block}
+.notas-slide{display:none}
+#indice{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 94%,#000);z-index:20;display:none;
+  grid-template-columns:repeat(4,1fr);gap:18px;padding:28px;overflow:auto;align-content:start}
+#indice.abierto{display:grid}
+.mini{position:relative;width:100%;aspect-ratio:16/9;border:2px solid var(--linea);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--bg)}
+.mini:hover,.mini.actual{border-color:var(--ac)}
+.mini .wrap{position:absolute;top:0;left:0;width:1280px;height:720px;transform-origin:top left;pointer-events:none}
+.mini .wrap .slide{display:flex}
+.mini .et-num{position:absolute;right:6px;bottom:4px;font-family:var(--f-mono);font-size:11px;color:var(--txt2);z-index:2}
+
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;height:auto}
+  #escenario{position:static;display:block}
+  #deck{transform:none!important;width:1280px;height:auto}
+  .slide{position:relative;display:flex!important;break-after:page;page-break-after:always;height:720px}
+  .paso{opacity:1!important;transform:none!important}
+  #barra,#contador,#ayuda,#notas,#indice{display:none!important}
+}
+
+.reto{background:radial-gradient(700px 360px at 100% 0%, color-mix(in srgb,var(--ac2) 16%, transparent), transparent 70%),var(--bg)}
+.reto .kicker{font-family:var(--f-mono);font-size:18px;color:var(--ac2);letter-spacing:.18em}
+pre .nu{color:#7cc7ff}
+.agenda{display:grid;grid-template-columns:150px 1fr;gap:10px 24px;font-size:22px}
+.agenda .h{font-family:var(--f-mono);color:var(--ac)}
+.cita{font-size:17px;color:var(--txt2);font-family:var(--f-mono)}
+pre,code{font-variant-ligatures:none}
+</style>
+</head>
+<body>
+<div id="escenario"><div id="deck">
+
+<section class="slide portada">
+  <span class="kicker">CLASE 16 · U4 AUTOMATIZACIÓN</span>
+  <h1>El mejor administrador es el que duerme tranquilo</h1>
+  <p class="sub">Programar tareas con cron y at para que el servidor trabaje solo.</p>
+  <p class="pie">Prof. Andrés del Valle · UTU · 3.º BT TI Bilingüe · 2027</p>
+</section>
+
+<section class="slide">
+  <h2>Así usamos las 3 horas de hoy</h2>
+  <div class="agenda"><div class="h">0:00–0:15</div><div>Caso: el respaldo que alguien se olvidó de hacer</div><div class="h">0:15–1:00</div><div>Sintaxis de crontab</div><div class="h">1:00–1:30</div><div>cron del sistema y at</div><div class="h">1:30–1:45</div><div>Recreo</div><div class="h">1:45–2:40</div><div>El latido: tarea cada minuto</div><div class="h">2:40–3:00</div><div>Cierre</div></div>
+</section>
+
+<section class="slide">
+  <h2>El respaldo se hacía «cuando alguien se acordaba»</h2>
+  <p>Un día nadie se acordó y se rompió el disco. Las tareas repetitivas no pueden depender de la memoria de una persona.</p>
+</section>
+
+<section class="slide">
+  <h2>cron ejecuta órdenes en momentos programados</h2>
+  <p>El demonio <code>cron</code> revisa cada minuto las tablas (<em>crontabs</em>) y lanza lo que corresponda.</p>
+  <div class="nota">Hertzog y Mas (2020, sec. 9.7).</div>
+</section>
+
+<section class="slide">
+  <h2>Los cinco campos de una línea de crontab</h2>
+<pre class="barra"><code><span class="co"># ┌──── minuto (0-59)</span>
+<span class="co"># │ ┌──── hora (0-23)</span>
+<span class="co"># │ │ ┌──── día del mes (1-31)</span>
+<span class="co"># │ │ │ ┌──── mes (1-12)</span>
+<span class="co"># │ │ │ │ ┌──── día de la semana (0-7, 0 y 7 = domingo)</span>
+<span class="co"># │ │ │ │ │</span>
+  30 2 * * * /usr/<span class="et">local</span>/bin/backup.sh</code></pre>
+</section>
+
+<section class="slide">
+  <h2>Patrones frecuentes</h2>
+  <table>
+    <thead><tr><th>Expresión</th><th>Cuándo</th></tr></thead>
+    <tbody>
+      <tr><td><code><em>/5 </em> <em> </em> *</code></td><td>cada 5 minutos</td></tr>
+      <tr><td><code>0 <em> </em> <em> </em></code></td><td>al inicio de cada hora</td></tr>
+      <tr><td><code>30 2 <em> </em> *</code></td><td>todos los días a las 2:30</td></tr>
+      <tr><td><code>0 8 <em> </em> 1-5</code></td><td>de lunes a viernes a las 8:00</td></tr>
+      <tr><td><code>0 0 1 <em> </em></code></td><td>el primero de cada mes</td></tr>
+      <tr><td><code>@reboot</code></td><td>al arrancar</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <h2>Editar y ver tu tabla</h2>
+<pre class="barra"><code>crontab -e               <span class="co"> # edita la tabla del usuario</span>
+crontab -l               <span class="co"> # la muestra</span>
+sudo crontab -u ana -l   <span class="co"> # la de otro usuario</span>
+ls /etc/cron.d /etc/cron.daily  <span class="co"> # tareas del sistema</span></code></pre>
+</section>
+
+<section class="slide">
+  <h2>cron no tiene tu PATH ni tu carpeta actual</h2>
+  <p>Usá <strong>rutas absolutas</strong> para todo y redirigí la salida a un log: <code>... &gt;&gt; /var/log/tarea.log 2&gt;&amp;1</code>.</p>
+  <div class="notas-slide">El error más común en cron: el script anda a mano y no anda programado. Casi siempre es el PATH o una ruta relativa.</div>
+</section>
+
+<section class="slide">
+  <h2>at: una sola vez, más tarde</h2>
+<pre class="barra"><code>echo <span class="st">"/usr/local/bin/backup.sh"</span> | at 23:00
+at now + 10 minutes &lt;&lt;&lt; <span class="st">"wall 'Se reinicia en 5 min'"</span>
+atq       <span class="co"> # tareas pendientes</span>
+atrm 3    <span class="co"> # cancela la tarea 3</span></code></pre>
+</section>
+
+<section class="slide figslide"><h2>¿Cuándo corre esta tarea?</h2><style>
+.fig{border:1px solid var(--linea,#32343f);background:var(--sup,#21222e);border-radius:14px;padding:16px 18px;margin:20px 0;color:var(--txt,#e9e6df);font-size:15px;line-height:1.45;text-align:left}
+.fig *{box-sizing:border-box}
+.fig .ft{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ac,#ffb545);margin-bottom:4px}
+.fig .fsub{font-size:13.5px;color:var(--txt2,#a19e96);margin:0 0 12px}
+.fig button,.fig select,.fig input{font:600 13.5px Inter,system-ui,sans-serif;border-radius:8px;border:1px solid var(--linea,#32343f);background:#2a2c3a;color:var(--txt,#e9e6df);padding:6px 11px;cursor:pointer}
+.fig input[type=text]{font-family:'JetBrains Mono',monospace;cursor:text;min-width:220px}
+.fig input[type=range]{padding:0;accent-color:var(--ac,#ffb545)}
+.fig button:hover{border-color:var(--ac,#ffb545)}
+.fig button.pri{background:var(--ac,#ffb545);color:#191a23;border-color:transparent}
+.fig button[aria-pressed=true]{background:color-mix(in srgb,var(--ac,#ffb545) 25%,#2a2c3a);border-color:var(--ac,#ffb545)}
+.fig .barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.fig .panel{background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;font-size:14px;min-height:44px}
+.fig .mono,.fig code{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none}
+.fig pre{margin:0;font:13.5px/1.5 'JetBrains Mono',monospace;background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow:auto;font-variant-ligatures:none}
+.fig pre::before,.fig pre::after{content:none!important;display:none!important}
+.fig table th,.fig table td{text-transform:none;letter-spacing:0}
+.fig .ok{color:#4fd18b}.fig .mal{color:#ff6b7a}.fig .dim{color:var(--txt2,#a19e96)}
+.fig .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.fig .grid2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fig *{transition:none!important;animation:none!important}}
+@media print{.fig .barra,.fig button{display:none!important}.fig{break-inside:avoid}}
+.slide.figslide{padding:34px 56px;justify-content:flex-start;gap:12px}.slide.figslide h2{font-size:34px;margin:0}
+.slide .fig{margin:0;font-size:16px;zoom:1.3;max-height:470px;overflow:auto}
+.slide #fproc,.slide #farbol{zoom:1.05;max-height:500px}
+.slide .fig p,.slide .fig li{font-size:inherit!important;line-height:1.45!important;margin:0 0 6px}.slide .fig p.fsub{font-size:13.5px!important}.slide .fig table{font-size:11px!important;width:100%}.slide .fig th,.slide .fig td{font-size:11px!important;background:none}.slide .fig td{background:#2a2c3a}.slide .fig td.si{background:var(--ac,#ffb545)}.slide .fig .fsub{margin-bottom:6px}.slide .fig pre{font-size:14.5px}
+</style><div class="fig" id="fcron" role="group" aria-label="Probador de crontab"><div class="ft">Figura interactiva · Probador de crontab</div><p class="fsub">Escribí una expresión o elegí un ejemplo y mirá cuándo se ejecutaría la tarea durante una semana de junio de 2027.</p><div class="barra"><input type="text" id="fcron-x" value="30 22 * * 1-5" aria-label="Expresión de cron (5 campos)"><select id="fcron-p" aria-label="Ejemplos"><option value="">Ejemplos…</option><option>30 22 * * 1-5</option><option>*/15 * * * *</option><option>0 8-18/2 * * *</option><option>0 3 * * 0</option><option>0 0 1 * *</option><option>0,30 * 13 * 5</option><option>@daily</option></select></div>
+<div class="campos" id="fcron-c"></div><div class="panel" id="fcron-msg"></div>
+<p class="dim" style="margin:10px 0 4px">Semana de ejemplo (lunes 7 a domingo 13): cada celda es una hora; el número indica cuántas veces corre en esa hora.</p>
+<div style="overflow:auto"><table id="fcron-t"></table></div><style>#fcron table{border-collapse:separate;border-spacing:2px;font:11px 'JetBrains Mono',monospace;width:100%;table-layout:fixed;margin:0}
+#fcron td,#fcron th{padding:0!important;border:0!important;line-height:16px}#fcron tr th:first-child{width:34px}
+#fcron td{height:16px;border-radius:3px;background:#2a2c3a;text-align:center;color:#191a23}#fcron td.si{background:var(--ac,#ffb545)}
+#fcron th{font-weight:400;color:var(--txt2,#a19e96)}#fcron .campos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0;font-size:12.5px}
+#fcron .campos div{background:#191a23;border:1px solid var(--linea,#32343f);border-radius:8px;padding:6px}#fcron .campos b{display:block;font-family:'JetBrains Mono',monospace;color:var(--ac,#ffb545)}</style><script>(function(){var R=document.getElementById("fcron");if(!R||R.dataset.on)return;R.dataset.on=1;(function(R){['click','pointerdown','touchstart','touchend'].forEach(function(t){R.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+R.addEventListener('keydown',function(e){var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||g==='TEXTAREA'||g==='BUTTON')e.stopPropagation()});})(R);
+var LENTO=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(q){return R.querySelector(q)}function $$(q){return Array.prototype.slice.call(R.querySelectorAll(q))}
+function espera(ms){return new Promise(function(r){setTimeout(r,LENTO?0:ms)})}
+var DIAS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],NOM=['minuto','hora','día del mes','mes','día de semana'],RG=[[0,59],[0,23],[1,31],[1,12],[0,7]];
+var ALIAS={'@yearly':'0 0 1 1 *','@annually':'0 0 1 1 *','@monthly':'0 0 1 * *','@weekly':'0 0 * * 0','@daily':'0 0 * * *','@midnight':'0 0 * * *','@hourly':'0 * * * *'};
+function campo(s,k){var a=RG[k][0],b=RG[k][1],set={};var ok=true;s.split(',').forEach(function(p){var m=p.match(/^(\*|\d+(?:-\d+)?)(?:\/(\d+))?$/);if(!m){ok=false;return}var lo,hi,st=m[2]?+m[2]:1;if(m[1]==='*'){lo=a;hi=b}else if(m[1].indexOf('-')>0){lo=+m[1].split('-')[0];hi=+m[1].split('-')[1]}else{lo=+m[1];hi=m[2]?b:lo}
+if(lo<a||hi>b||lo>hi||st<1){ok=false;return}for(var v=lo;v<=hi;v+=st)set[v]=1});if(k===4&&set[7])set[0]=1;return ok?set:null}
+function desc(s,k){if(s==='*')return 'cualquier '+NOM[k];if(/^\*\/\d+$/.test(s))return 'cada '+s.split('/')[1];return s}
+function calc(){var x=$('#fcron-x').value.trim();var orig=x;if(ALIAS[x])x=ALIAS[x];var f=x.split(/\s+/);var msg=$('#fcron-msg');
+if(f.length!==5){msg.innerHTML='<span class="mal">Hacen falta 5 campos: minuto hora día-del-mes mes día-de-semana.</span>';return}
+var S=f.map(campo);var bad=S.indexOf(null);$('#fcron-c').innerHTML=f.map(function(s,k){return '<div><b>'+esc(s)+'</b>'+NOM[k]+'<br><span class="dim">'+esc(desc(s,k))+'</span></div>'}).join('');
+if(bad>=0){msg.innerHTML='<span class="mal">El campo '+NOM[bad]+' no es válido (rango '+RG[bad][0]+'–'+RG[bad][1]+').</span>';return}
+var restrDom=f[2]!=='*',restrDow=f[4]!=='*';var h='<tr><th></th>';for(var hh=0;hh<24;hh++)h+='<th>'+hh+'</th>';h+='</tr>';var tot=0;
+for(var d=0;d<7;d++){var dom=7+d,dow=(d+1)%7;var dia=(restrDom&&restrDow)?(S[2][dom]||S[4][dow]):(S[2][dom]&&S[4][dow]);var mes=S[3][6];h+='<tr><th>'+DIAS[d]+'</th>';
+for(var hh=0;hh<24;hh++){var n=0;if(dia&&mes&&S[1][hh])for(var m in S[0])n++;tot+=n;h+='<td class="'+(n?'si':'')+'" title="'+DIAS[d]+' '+hh+':xx → '+n+' veces">'+(n>1?n:'')+'</td>'}h+='</tr>'}
+$('#fcron-t').innerHTML=h;msg.innerHTML=(ALIAS[orig]?'<code>'+esc(orig)+'</code> equivale a <code>'+ALIAS[orig]+'</code>. ':'')+'Esta semana se ejecutaría <b>'+tot+'</b> '+(tot===1?'vez':'veces')+'.'+(restrDom&&restrDow?' <span class="mal">Ojo: como día del mes y día de semana están restringidos, cron ejecuta cuando se cumple <b>cualquiera</b> de los dos.</span>':'')}
+$('#fcron-x').oninput=calc;$('#fcron-p').onchange=function(){if(this.value){$('#fcron-x').value=this.value;calc()}};calc();
+})();</script></div><div class="notas-slide">Dictar expresiones y que la clase prediga la grilla. Cerrar con el caso 0,30 <em> 13 </em> 5.</div></section>
+
+<section class="slide reto">
+  <span class="kicker">MANOS A LA TERMINAL</span>
+  <h2>El latido del servidor</h2>
+  <p>Programá una tarea que demuestre que cron funciona.</p>
+  <ol><li class="paso">Cada minuto, agregá la fecha a <code>~/latido.log</code>.</li><li class="paso">Esperá tres minutos y verificá con <code>tail</code>.</li><li class="paso">Cambiala para que sea cada 5 minutos de lunes a viernes.</li><li class="paso">Programá con <code>at</code> un mensaje dentro de 2 minutos.</li><li class="paso">Extra: programá check_servicios.sh (U3) cada 5 minutos.</li></ol>
+</section>
+
+<section class="slide cierre">
+  <h2>Si es repetitivo, va en cron</h2>
+  <p>Rutas absolutas y log siempre.</p>
+  <p class="chico">Próxima clase: respaldos con tar y rsync.</p>
+</section>
+
+</div></div>
+
+<div id="indice"></div>
+<div id="notas"></div>
+<div id="barra"><div id="progreso"></div></div>
+<div id="contador"></div>
+<div id="ayuda">← → navegar · ESC índice · N notas · P imprimir</div>
+
+<script>
+(function(){
+  const deck=document.getElementById('deck');
+  const slides=[...deck.querySelectorAll('.slide')];
+  const elProg=document.getElementById('progreso');
+  const elCont=document.getElementById('contador');
+  const elNotas=document.getElementById('notas');
+  const elIndice=document.getElementById('indice');
+  let i=0, f=0, indiceListo=false;
+
+  const pasos=s=>[...s.querySelectorAll('.paso')];
+
+  function escalar(){
+    const k=Math.min(innerWidth/1280, innerHeight/720);
+    deck.style.transform='scale('+k+')';
+  }
+
+  function pintar(){
+    slides.forEach((s,n)=>s.classList.toggle('activa',n===i));
+    const ps=pasos(slides[i]);
+    ps.forEach((p,n)=>p.classList.toggle('visible',n<f));
+    elProg.style.width=((i)/(slides.length-1||1)*100)+'%';
+    elCont.textContent=(i+1)+' / '+slides.length;
+    const nota=slides[i].querySelector('.notas-slide');
+    elNotas.innerHTML=nota?nota.innerHTML:'<span style="opacity:.5">Sin notas para esta diapositiva.</span>';
+    elIndice.querySelectorAll('.mini').forEach((m,n)=>m.classList.toggle('actual',n===i));
+    if(location.hash!=='#/'+(i+1)) history.replaceState(null,'','#/'+(i+1));
+  }
+
+  function ir(n){ i=Math.max(0,Math.min(slides.length-1,n)); f=pasos(slides[i]).length?0:0; pintar(); }
+
+  function avanzar(){
+    const ps=pasos(slides[i]);
+    if(f<ps.length){ f++; pintar(); return; }
+    if(i<slides.length-1){ i++; f=0; pintar(); }
+  }
+  function retroceder(){
+    if(f>0){ f--; pintar(); return; }
+    if(i>0){ i--; f=pasos(slides[i]).length; pintar(); }
+  }
+
+  function armarIndice(){
+    if(indiceListo) return;
+    slides.forEach((s,n)=>{
+      const box=document.createElement('div');
+      box.className='mini'; box.dataset.n=n;
+      const wrap=document.createElement('div'); wrap.className='wrap';
+      const cl=s.cloneNode(true); cl.classList.add('activa');
+      cl.querySelectorAll('.paso').forEach(p=>p.classList.add('visible'));
+      wrap.appendChild(cl); box.appendChild(wrap);
+      const et=document.createElement('span'); et.className='et-num'; et.textContent=n+1;
+      box.appendChild(et);
+      box.addEventListener('click',()=>{ ir(n); elIndice.classList.remove('abierto'); });
+      elIndice.appendChild(box);
+    });
+    addEventListener('resize',ajustarMinis);
+    indiceListo=true;
+  }
+
+  // Hay que escalar DESPUÉS de que el panel sea visible: si está en display:none,
+  // clientWidth vale 0 y las miniaturas quedan en blanco.
+  function ajustarMinis(){
+    elIndice.querySelectorAll('.mini').forEach(m=>{
+      m.querySelector('.wrap').style.transform='scale('+(m.clientWidth/1280)+')';
+    });
+  }
+
+  addEventListener('keydown',e=>{
+    const k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();avanzar()}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();retroceder()}
+    else if(k==='Home'){ir(0)} else if(k==='End'){ir(slides.length-1)}
+    else if(k==='Escape'){armarIndice();elIndice.classList.toggle('abierto');
+      if(elIndice.classList.contains('abierto')) ajustarMinis();
+      pintar()}
+    else if(k==='n'||k==='N'){elNotas.classList.toggle('abierto')}
+    else if(k==='p'||k==='P'){print()}
+    else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  });
+
+  let x0=null;
+  addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  addEventListener('touchend',e=>{
+    if(x0===null)return; const dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>50){ dx<0?avanzar():retroceder(); } x0=null;
+  },{passive:true});
+  document.getElementById('escenario').addEventListener('click',e=>{
+    if(elIndice.classList.contains('abierto'))return;
+    (e.clientX < innerWidth*0.25) ? retroceder() : avanzar();
+  });
+
+  const desdeHash=()=>{
+    const h=parseInt((location.hash.match(/\d+/)||[1])[0],10);
+    return isNaN(h)?0:h-1;
+  };
+  addEventListener('hashchange',()=>{ const n=desdeHash(); if(n!==i) ir(n); });
+
+  addEventListener('resize',escalar);
+  escalar();
+  ir(desdeHash());
+})();
+</script>
+</body>
+</html>

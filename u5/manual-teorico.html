@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual teórico · Seguridad y permisos</title>
+<meta name="claude:search" content="Manual teórico de la unidad Seguridad y permisos del curso de Administración de Sistemas Operativos (bachillerato tecnológico, Linux). Texto de estudio con ejemplos de terminal, recuadros de advertencia y citas bibliográficas en formato APA. Se puede imprimir o guardar como PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+</style></head>
+<body style="--uc:#d65db1">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span><span>U5 · Seguridad y permisos</span></nav>
+<header class="hero"><div class="u">U5 · Seguridad y permisos · 1.5 Seguridad y gestión de permisos</div><h1>Manual teórico · Seguridad y permisos</h1><p>Texto de estudio con ejemplos y referencias bibliográficas. Leelo con una terminal abierta al lado.</p></header>
+<main class="wrap">
+<p>Unidad correspondiente al contenido <strong>1.5 Seguridad y gestión de permisos</strong>: cuentas de usuario y grupos, permisos, privilegios con sudo, permisos especiales, ACL y endurecimiento básico de un servidor.</p>
+<p class="no-print"><button class="btn sec" onclick="try{print()}catch(e){}">Imprimir o guardar como PDF</button></p>
+<ul class="toc"><li><a href="#usuarios">1. Usuarios y grupos</a></li><li><a href="#permisos">2. Permisos de archivos</a></li><li><a href="#sudo">3. Privilegios: sudo, permisos especiales y ACL</a></li><li><a href="#endurecer">4. Endurecer el servidor</a></li><li><a href="#videotutoriales">5. Videotutoriales de la unidad</a></li><li><a href="#referencias">Referencias</a></li></ul>
+<h2 id="usuarios">1. Usuarios y grupos</h2>
+<p>Linux es un sistema multiusuario: cada proceso y cada archivo pertenecen a un usuario y a un grupo, identificados por números (UID y GID). El usuario con UID 0, <strong>root</strong>, no tiene restricciones; las cuentas entre 1 y 999 se reservan para servicios, y las personas reciben UID desde 1000. <span class="cita">(Ortuño, 2025, sec. 5.1)</span></p>
+<style>
+.fig{border:1px solid var(--linea,#32343f);background:var(--sup,#21222e);border-radius:14px;padding:16px 18px;margin:20px 0;color:var(--txt,#e9e6df);font-size:15px;line-height:1.45;text-align:left}
+.fig *{box-sizing:border-box}
+.fig .ft{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ac,#ffb545);margin-bottom:4px}
+.fig .fsub{font-size:13.5px;color:var(--txt2,#a19e96);margin:0 0 12px}
+.fig button,.fig select,.fig input{font:600 13.5px Inter,system-ui,sans-serif;border-radius:8px;border:1px solid var(--linea,#32343f);background:#2a2c3a;color:var(--txt,#e9e6df);padding:6px 11px;cursor:pointer}
+.fig input[type=text]{font-family:'JetBrains Mono',monospace;cursor:text;min-width:220px}
+.fig input[type=range]{padding:0;accent-color:var(--ac,#ffb545)}
+.fig button:hover{border-color:var(--ac,#ffb545)}
+.fig button.pri{background:var(--ac,#ffb545);color:#191a23;border-color:transparent}
+.fig button[aria-pressed=true]{background:color-mix(in srgb,var(--ac,#ffb545) 25%,#2a2c3a);border-color:var(--ac,#ffb545)}
+.fig .barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.fig .panel{background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;font-size:14px;min-height:44px}
+.fig .mono,.fig code{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none}
+.fig pre{margin:0;font:13.5px/1.5 'JetBrains Mono',monospace;background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow:auto;font-variant-ligatures:none}
+.fig pre::before,.fig pre::after{content:none!important;display:none!important}
+.fig table th,.fig table td{text-transform:none;letter-spacing:0}
+.fig .ok{color:#4fd18b}.fig .mal{color:#ff6b7a}.fig .dim{color:var(--txt2,#a19e96)}
+.fig .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.fig .grid2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fig *{transition:none!important;animation:none!important}}
+@media print{.fig .barra,.fig button{display:none!important}.fig{break-inside:avoid}}
+.slide.figslide{padding:34px 56px;justify-content:flex-start;gap:12px}.slide.figslide h2{font-size:34px;margin:0}
+.slide .fig{margin:0;font-size:16px;zoom:1.3;max-height:470px;overflow:auto}
+.slide #fproc,.slide #farbol{zoom:1.05;max-height:500px}
+.slide .fig p,.slide .fig li{font-size:inherit!important;line-height:1.45!important;margin:0 0 6px}.slide .fig p.fsub{font-size:13.5px!important}.slide .fig table{font-size:11px!important;width:100%}.slide .fig th,.slide .fig td{font-size:11px!important;background:none}.slide .fig td{background:#2a2c3a}.slide .fig td.si{background:var(--ac,#ffb545)}.slide .fig .fsub{margin-bottom:6px}.slide .fig pre{font-size:14.5px}
+</style><div class="fig" id="fhash" role="group" aria-label="Qué guarda el sistema en lugar de tu contraseña"><div class="ft">Figura interactiva · Qué guarda el sistema en lugar de tu contraseña</div><p class="fsub">El hash es de un solo sentido: no se puede volver atrás, pero sí probar millones de candidatas.</p><div class="barra"><input type="text" id="fhash-x" value="Peñarol1891" aria-label="Contraseña de prueba" autocomplete="off" spellcheck="false"><span class="dim">Probá cambiar una sola letra.</span></div>
+<div class="panel"><div class="dim" style="font-size:12.5px">SHA-256 (lo que se guardaría en vez de la contraseña)</div><div class="hex" id="fhash-h"></div><div class="dim" style="font-size:12.5px;margin-top:6px" id="fhash-d"></div></div>
+<div class="panel" style="margin-top:10px"><div id="fhash-t"></div><div class="medidor"><i id="fhash-m"></i></div><div class="dim" style="font-size:12.5px">Supone un atacante que prueba 10 000 millones de combinaciones por segundo con placas de video. En la práctica, /etc/shadow usa algoritmos lentos a propósito (yescrypt), que bajan mucho esa velocidad.</div></div>
+<p class="dim" style="font-size:12.5px;margin:8px 0 0">No escribas acá una contraseña real.</p><style>#fhash .hex{font:14px 'JetBrains Mono',monospace;word-break:break-all;line-height:1.6}#fhash .hex b{color:#ff6b7a}
+#fhash .medidor{height:10px;border-radius:5px;background:#2a2c3a;overflow:hidden;margin:6px 0}#fhash .medidor i{display:block;height:100%;width:0;transition:width .4s,background .4s}</style><script>(function(){var R=document.getElementById("fhash");if(!R||R.dataset.on)return;R.dataset.on=1;(function(R){['click','pointerdown','touchstart','touchend'].forEach(function(t){R.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+R.addEventListener('keydown',function(e){var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||g==='TEXTAREA'||g==='BUTTON')e.stopPropagation()});})(R);
+var LENTO=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(q){return R.querySelector(q)}function $$(q){return Array.prototype.slice.call(R.querySelectorAll(q))}
+function espera(ms){return new Promise(function(r){setTimeout(r,LENTO?0:ms)})}
+var prev=null;function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+function bits(a,b){var n=0;for(var i=0;i<a.length;i+=2){var x=parseInt(a.substr(i,2),16)^parseInt(b.substr(i,2),16);while(x){n+=x&1;x>>=1}}return n}
+function tiempo(s){var u=[[31536000*1e6,'millones de años'],[31536000*1e3,'miles de años'],[31536000,'años'],[86400,'días'],[3600,'horas'],[60,'minutos'],[1,'segundos']];for(var i=0;i<u.length;i++)if(s>=u[i][0])return Math.round(s/u[i][0]).toLocaleString('es-UY')+' '+u[i][1];return 'menos de un segundo'}
+async function calc(){var x=$('#fhash-x').value;var h;try{h=hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)))}catch(e){$('#fhash-h').textContent='(Este navegador no permite calcular el hash en esta página.)';h=null}
+if(h){$('#fhash-h').innerHTML=prev?h.split('').map(function(c,i){return c!==prev[i]?'<b>'+c+'</b>':c}).join(''):h;$('#fhash-d').textContent=prev&&prev!==h?('Cambiaron '+bits(prev,h)+' de 256 bits (en rojo, los caracteres distintos). Un cambio mínimo da un resultado completamente distinto: por eso no se puede «adivinar de a poco».'):'';prev=h}
+var cs=0;if(/[a-zñ]/.test(x))cs+=27;if(/[A-ZÑ]/.test(x))cs+=27;if(/\d/.test(x))cs+=10;if(/[^a-zA-Z0-9ñÑ]/.test(x))cs+=33;var comb=Math.pow(cs||1,x.length),seg=comb/1e10/2;
+var dic=/^(.*?)(\d{1,4})$/.test(x)&&x.length<14;$('#fhash-t').innerHTML='Fuerza bruta: '+x.length+' caracteres de un alfabeto de '+cs+' → tiempo promedio <b>'+tiempo(seg)+'</b>'+(dic?'<br><span class="mal">Palabra + número al final: es el primer patrón que prueban los diccionarios. En la práctica cae en minutos.</span>':'');
+var p=Math.min(100,Math.log10(seg+1)/14*100);if(dic)p=Math.min(p,15);var m=$('#fhash-m');m.style.width=p+'%';m.style.background=p<35?'#ff6b7a':p<70?'#ffb545':'#4fd18b'}
+$('#fhash-x').oninput=calc;calc();
+})();</script></div>
+<p>La información de las cuentas se guarda en tres archivos de texto: <code>/etc/passwd</code> (datos públicos), <code>/etc/shadow</code> (hash de la contraseña y políticas de vencimiento, legible solo por root) y <code>/etc/group</code> (grupos y miembros). <span class="cita">(Hertzog y Mas, 2020, sec. 8.4)</span></p>
+<div class="scroll"><table><thead><tr><th>Campo de /etc/passwd</th><th>Ejemplo</th></tr></thead><tbody><tr><td>usuario</td><td><code>ana</code></td></tr><tr><td>contraseña</td><td><code>x</code> (está en shadow)</td></tr><tr><td>UID</td><td><code>1000</code></td></tr><tr><td>GID principal</td><td><code>1000</code></td></tr><tr><td>GECOS (comentario)</td><td><code>Ana Pérez</code></td></tr><tr><td>home</td><td><code>/home/ana</code></td></tr><tr><td>shell</td><td><code>/bin/bash</code> (o <code>/usr/sbin/nologin</code> para servicios)</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Comando</th><th>Uso</th></tr></thead><tbody><tr><td><code>useradd -m -s /bin/bash -c "Nombre" usuario</code></td><td>Crear cuenta con carpeta y shell</td></tr><tr><td><code>adduser usuario</code></td><td>Versión interactiva de Debian</td></tr><tr><td><code>passwd usuario</code></td><td>Cambiar contraseña</td></tr><tr><td><code>usermod -aG grupo usuario</code></td><td>Agregar a un grupo secundario</td></tr><tr><td><code>usermod -L usuario</code> / <code>-U</code></td><td>Bloquear / desbloquear</td></tr><tr><td><code>userdel -r usuario</code></td><td>Borrar cuenta y carpeta</td></tr><tr><td><code>groupadd</code>, <code>gpasswd -a</code></td><td>Crear grupo / agregar miembro</td></tr><tr><td><code>chage -l</code>, <code>chage -d 0</code></td><td>Ver vencimiento / forzar cambio</td></tr></tbody></table></div>
+<div class="callout alerta"><b>Cuidado con usermod -G</b>Sin <code>-a</code>, la opción <code>-G</code> reemplaza todos los grupos secundarios. Es la forma más común de quitarle <code>sudo</code> a alguien sin querer.</div>
+<h3>Alta masiva desde un CSV</h3>
+<pre><code>#!/bin/bash
+<span class="co"># alta_usuarios.sh usuarios.csv  (formato: usuario,nombre completo,grupo)</span>
+set -euo pipefail
+[ <span class="nu">$#</span> -eq 1 ] &amp;&amp; [ -r <span class="st">"$1"</span> ] || { echo <span class="st">"Uso: $0 archivo.csv"</span> &gt;&amp;2; <span class="et">exit</span> 1; }
+[ <span class="st">"$(id -u)"</span> -eq 0 ] || { echo <span class="st">"Ejecutar con sudo"</span> &gt;&amp;2; <span class="et">exit</span> 1; }
+<span class="et">while</span> IFS=, read -r usuario nombre grupo; <span class="et">do</span>
+    [ <span class="st">"$usuario"</span> = <span class="st">"usuario"</span> ] &amp;&amp; <span class="et">continue</span>          # saltar encabezado
+    getent group <span class="st">"$grupo"</span> &gt;/dev/null || groupadd <span class="st">"$grupo"</span>
+    <span class="et">if</span> id <span class="st">"$usuario"</span> &amp;&gt;/dev/null; <span class="et">then</span>
+        echo <span class="st">"Ya existe: $usuario"</span>; <span class="et">continue</span>
+    <span class="et">fi</span>
+    useradd -m -s /bin/bash -c <span class="st">"$nombre"</span> -g <span class="st">"$grupo"</span> <span class="st">"$usuario"</span>
+    clave=$(openssl rand -base64 9)
+    echo <span class="st">"$usuario:$clave"</span> | chpasswd
+    chage -d 0 <span class="st">"$usuario"</span>                          # cambiar en el primer ingreso
+    echo <span class="st">"$usuario,$clave"</span> &gt;&gt; /root/claves_iniciales.csv
+<span class="et">done</span> &lt; <span class="st">"$1"</span>
+chmod 600 /root/claves_iniciales.csv</code></pre>
+<h2 id="permisos">2. Permisos de archivos</h2>
+<p>Cada archivo tiene tres conjuntos de permisos —para el dueño (u), el grupo (g) y los demás (o)— y cada conjunto combina lectura (r), escritura (w) y ejecución (x). En un directorio, <code>r</code> permite listar, <code>w</code> crear y borrar entradas, y <code>x</code> atravesarlo. <span class="cita">(Ortuño, 2025, sec. 9.5.2)</span></p>
+<div class="fig" id="facc" role="group" aria-label="¿Quién puede hacer qué?"><div class="ft">Figura interactiva · ¿Quién puede hacer qué?</div><p class="fsub">El kernel decide en orden: root, dueño, grupo y otros. Cambiá los permisos y probá con distintas personas.</p><div class="bits"><span class="dim" style="font-size:22px">-</span><span id="facc-b"></span><span class="mono" style="font-size:15px;margin-left:10px">ana profes informe.sh</span><span class="mono dim" style="font-size:15px;margin-left:8px" id="facc-oct"></span></div>
+<p class="dim" style="margin:4px 0 0;font-size:13px">Tocá cada letra para prender o apagar el permiso. Naranja: dueño · celeste: grupo · rosa: otros.</p>
+<div class="barra"><select id="facc-u" aria-label="Usuario"><option value="ana">ana (dueña)</option><option value="beto">beto (grupo profes)</option><option value="carla">carla (otros)</option><option value="root">root</option></select>
+<select id="facc-a" aria-label="Acción"><option value="0">leer (cat)</option><option value="1">escribir (nano)</option><option value="2">ejecutar (./informe.sh)</option></select><button class="pri" id="facc-go">¿Puede?</button></div>
+<div class="grid2"><div class="pasos" id="facc-p"><div>1 · ¿Es root?</div><div>2 · ¿Es el dueño del archivo?</div><div>3 · ¿Está en el grupo del archivo?</div><div>4 · Si no, usa los permisos de «otros»</div></div><div class="panel" id="facc-r" aria-live="polite"></div></div><style>#facc .bits{display:flex;gap:3px;font:700 22px 'JetBrains Mono',monospace;align-items:center;flex-wrap:wrap}
+#facc .bit{width:34px;height:40px;border-radius:7px;border:1px solid var(--linea,#32343f);background:#2a2c3a;color:var(--txt,#e9e6df);font:inherit;padding:0}
+#facc .bit.g0{box-shadow:inset 0 -4px 0 #ffb545}#facc .bit.g1{box-shadow:inset 0 -4px 0 #7cc7ff}#facc .bit.g2{box-shadow:inset 0 -4px 0 #d65db1}
+#facc .pasos div{padding:5px 8px;border-radius:7px;margin:3px 0;opacity:.4;transition:all .3s}#facc .pasos div.on{opacity:1;background:#2a2c3a}
+#facc .ver{font:800 20px Inter,sans-serif}</style><script>(function(){var R=document.getElementById("facc");if(!R||R.dataset.on)return;R.dataset.on=1;(function(R){['click','pointerdown','touchstart','touchend'].forEach(function(t){R.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+R.addEventListener('keydown',function(e){var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||g==='TEXTAREA'||g==='BUTTON')e.stopPropagation()});})(R);
+var LENTO=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(q){return R.querySelector(q)}function $$(q){return Array.prototype.slice.call(R.querySelectorAll(q))}
+function espera(ms){return new Promise(function(r){setTimeout(r,LENTO?0:ms)})}
+var P=[1,1,1,1,0,1,0,0,0],L='rwxrwxrwx';
+function dib(){$('#facc-b').innerHTML='';P.forEach(function(v,i){var b=document.createElement('button');b.className='bit g'+Math.floor(i/3);b.textContent=v?L[i]:'-';b.setAttribute('aria-label',['dueño','grupo','otros'][Math.floor(i/3)]+' '+['lectura','escritura','ejecución'][i%3]+(v?' activado':' desactivado'));b.onclick=function(){P[i]=1-P[i];dib()};$('#facc-b').appendChild(b)});
+var o='';for(var g=0;g<3;g++)o+=P[g*3]*4+P[g*3+1]*2+P[g*3+2];$('#facc-oct').textContent='('+o+')'}dib();
+var c=false;$('#facc-go').onclick=async function(){if(c)return;c=true;var u=$('#facc-u').value,a=+$('#facc-a').value,ps=$$('#facc-p div'),r=$('#facc-r');ps.forEach(function(p){p.classList.remove('on')});r.innerHTML='';
+var res,porque;ps[0].classList.add('on');await espera(600);
+if(u==='root'){if(a===2){res=P[2]||P[5]||P[8];porque=res?'root ignora los permisos, pero para ejecutar exige que al menos alguien tenga x.':'ni siquiera root ejecuta un archivo que no tiene ninguna x.'}else{res=true;porque='root no está limitado por los permisos de lectura y escritura.'}}
+else{ps[1].classList.add('on');await espera(600);var g;if(u==='ana')g=0;else{ps[2].classList.add('on');await espera(600);if(u==='beto')g=1;else{ps[3].classList.add('on');await espera(600);g=2}}
+res=!!P[g*3+a];porque='Se miran <b>solo</b> los permisos de '+['dueño','grupo','otros'][g]+': <code>'+L.slice(g*3,g*3+3).split('').map(function(ch,k){return P[g*3+k]?ch:'-'}).join('')+'</code>. '+(g>0&&!res&&P[a]?'No importa que el dueño sí pueda: Linux usa la primera categoría que corresponde.':'')}
+r.innerHTML='<div class="ver '+(res?'ok':'mal')+'">'+(res?'✔ Permitido':'✘ Permiso denegado')+'</div>'+porque;c=false}
+})();</script></div>
+<div class="scroll"><table><thead><tr><th>Octal</th><th>Permisos</th><th>Uso típico</th></tr></thead><tbody><tr><td><code>755</code></td><td>rwxr-xr-x</td><td>scripts y carpetas públicas</td></tr><tr><td><code>750</code></td><td>rwxr-x---</td><td>carpeta de un equipo</td></tr><tr><td><code>644</code></td><td>rw-r--r--</td><td>archivos de configuración y web</td></tr><tr><td><code>640</code></td><td>rw-r-----</td><td>archivos con datos del grupo</td></tr><tr><td><code>600</code></td><td>rw-------</td><td>claves privadas, credenciales</td></tr><tr><td><code>700</code></td><td>rwx------</td><td><code>~/.ssh</code></td></tr></tbody></table></div>
+<pre><code>chmod u+x script.sh           <span class="co"> # simbólico: agrega x al dueño</span>
+chmod g-w,o= datos.csv        <span class="co"> # quita w al grupo y todo a otros</span>
+chmod 640 notas.csv           <span class="co"> # octal</span>
+chmod -R g+rwX /srv/proyecto  <span class="co"> # X mayúscula: x solo en carpetas</span>
+sudo chown ana:docentes notas.csv
+sudo chown -R www-data: /var/www/feria</code></pre>
+<p>La <strong>umask</strong> es una máscara que se resta a los permisos por defecto (666 para archivos, 777 para directorios) al crear algo nuevo. Con <code>umask 027</code>, los archivos nacen 640 y las carpetas 750. <span class="cita">(Ortuño, 2025, sec. 9.16.3)</span></p>
+<h2 id="sudo">3. Privilegios: sudo, permisos especiales y ACL</h2>
+<p>El método tradicional de administración es iniciar sesión como root con <code>su</code>, lo que obliga a compartir la contraseña y no deja rastro de quién hizo qué. <code>sudo</code> permite que usuarios autorizados ejecuten órdenes puntuales como root con su propia contraseña, y registra cada uso. <span class="cita">(Ortuño, 2025, sec. 4.2–4.3)</span></p>
+<pre><code><span class="co"># Editar SIEMPRE con visudo (valida la sintaxis)</span>
+sudo visudo -f /etc/sudoers.d/web
+<span class="co"># usuario  equipos=(como_quién)  comandos</span>
+%web    ALL=(root) /usr/bin/systemctl restart nginx, /usr/bin/systemctl reload nginx
+ana     ALL=(ALL:ALL) ALL</code></pre>
+<h3>SUID, SGID y sticky bit</h3>
+<p>El bit <strong>SUID</strong> hace que un ejecutable corra con los privilegios de su dueño (así <code>passwd</code> puede escribir en <code>/etc/shadow</code>). <strong>SGID</strong> en un directorio hace que lo creado adentro herede el grupo de la carpeta. El <strong>sticky bit</strong> en un directorio impide que un usuario borre archivos ajenos, como en <code>/tmp</code>. <span class="cita">(Ortuño, 2025, sec. 9.16)</span></p>
+<pre><code>find / -xdev -perm -4000 -type f 2&gt;/dev/null  <span class="co"> # SUID</span>
+find / -xdev -perm -2000 -type f 2&gt;/dev/null  <span class="co"> # SGID</span>
+sudo chmod 2770 /srv/proyecto/equipo1          <span class="co"> # SGID + rwxrwx---</span>
+sudo chmod 1777 /srv/entregas                  <span class="co"> # sticky + todos escriben</span></code></pre>
+<h3>Listas de control de acceso (ACL)</h3>
+<p>Las ACL amplían el modelo dueño/grupo/otros permitiendo dar permisos a usuarios o grupos concretos. Se gestionan con <code>setfacl</code> y <code>getfacl</code>, y un <code>+</code> al final de los permisos en <code>ls -l</code> indica que el archivo tiene ACL. <span class="cita">(Hertzog y Mas, 2020, sec. 9.3)</span></p>
+<pre><code>setfacl -m u:leo:rw notas.csv
+setfacl -m g:inspeccion:r notas.csv
+setfacl -d -m g:equipo1:rwx /srv/proyecto/equipo1  <span class="co"> # ACL por defecto para lo nuevo</span>
+getfacl notas.csv</code></pre>
+<h2 id="endurecer">4. Endurecer el servidor</h2>
+<p>Hertzog y Mas proponen empezar por una <strong>política de seguridad</strong>: qué se protege, de quién y con qué recursos. A partir de ella se toman medidas concretas: reducir los servicios expuestos, filtrar el tráfico, controlar los accesos y supervisar los registros. <span class="cita">(Hertzog y Mas, 2020, sec. 14.1)</span></p>
+<h3>SSH con claves</h3>
+<pre><code>ssh-keygen -t ed25519 -C <span class="st">"ana@aso"</span>        # en el cliente; la privada queda en ~/.ssh/id_ed25519
+ssh-copy-id ana@servidor                  <span class="co"> # agrega la pública a ~/.ssh/authorized_keys</span>
+<span class="co"># en el servidor: /etc/ssh/sshd_config.d/10-seguro.conf</span>
+PermitRootLogin no
+PasswordAuthentication no
+AllowGroups ssh-users
+sudo sshd -t &amp;&amp; sudo systemctl reload ssh</code></pre>
+<h3>Firewall</h3>
+<p>Debian usa nftables como subsistema de filtrado de paquetes. <code>ufw</code> (<em>Uncomplicated Firewall</em>) ofrece una interfaz simple: política por defecto, reglas por servicio o puerto y registro. <span class="cita">(Hertzog y Mas, 2020, sec. 14.2)</span></p>
+<pre><code>sudo apt install ufw
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow OpenSSH
+sudo ufw allow 80,443/tcp
+sudo ufw enable
+sudo ufw status numbered</code></pre>
+<h3>fail2ban y supervisión</h3>
+<p>Las herramientas de detección leen los registros en busca de patrones de ataque. fail2ban, por ejemplo, bloquea temporalmente las IP que acumulan fallos de autenticación. La supervisión periódica de registros es, según los autores, tan importante como la prevención. <span class="cita">(Hertzog y Mas, 2020, sec. 14.3)</span></p>
+<p>Las obras clásicas de seguridad en Linux insisten en que la mayoría de las intrusiones aprovechan configuraciones por defecto, contraseñas débiles y servicios innecesarios, más que fallas desconocidas. <span class="cita">(Linux máxima seguridad, 2000)</span></p>
+<h3>Script de auditoría</h3>
+<pre><code>#!/bin/bash
+<span class="co"># auditoria.sh: informe básico de seguridad</span>
+echo <span class="st">"== Usuarios con UID 0 =="</span>
+awk -F: <span class="st">'$3==0 {print $1}'</span> /etc/passwd
+echo <span class="st">"== Cuentas sin contraseña =="</span>
+sudo awk -F: <span class="st">'$2=="" {print $1}'</span> /etc/shadow
+echo <span class="st">"== Usuarios con shell de inicio =="</span>
+grep -E <span class="st">'(/bin/bash|/bin/sh)$'</span> /etc/passwd | cut -d: -f1
+echo <span class="st">"== Archivos SUID fuera de lo habitual =="</span>
+find / -xdev -perm -4000 -type f 2&gt;/dev/null | grep -vE <span class="st">'^/usr/(bin|lib|sbin)/'</span>
+echo <span class="st">"== Archivos con escritura para todos en /etc =="</span>
+find /etc -xdev -perm -o+w -type f 2&gt;/dev/null
+echo <span class="st">"== Puertos en escucha =="</span>
+ss -tuln | awk <span class="st">'NR&gt;1 {print $1, $5}'</span>
+echo <span class="st">"== Estado del firewall =="</span>
+sudo ufw status | head -5</code></pre>
+<div class="callout info"><b>Ética</b>Todo lo que se practica en esta unidad se hace sobre máquinas propias del laboratorio. Probar la seguridad de sistemas ajenos sin autorización es un delito: en Uruguay, la Ley 20.327 de 2024 tipifica el acceso ilícito a sistemas informáticos.</div>
+<h2 id="videotutoriales">5. Videotutoriales de la unidad</h2>
+<style>
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:14px 0 8px}
+.vid{background:var(--sup);border:1px solid var(--linea);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.vid .pant{position:relative;aspect-ratio:16/9;background:#0e0f15 radial-gradient(circle at 50% 50%,#2a2c3a,#0e0f15 70%);border:0;padding:0;width:100%;cursor:pointer;display:block}
+.vid .pant img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .2s}
+.vid .pant:hover img{opacity:1}
+.vid .pant .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:#e62117;display:grid;place-items:center;box-shadow:0 4px 18px #0008}
+.vid .pant .play::after{content:'';border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.vid .pant .dur{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;font:600 12px var(--f-mono);padding:2px 6px;border-radius:5px}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.vid .info b{font-size:15px;line-height:1.35}
+.vid .info .can{font-size:13px;color:var(--txt2)}
+.vid .info p{font-size:14px;margin:4px 0 6px;color:var(--txt)}
+.vid .info a{font-size:13px;margin-top:auto}
+.vclase{font:600 13px var(--f-mono);color:var(--uc,var(--ac));margin:30px 0 0}
+.vclase+h3{margin-top:4px}
+.vaviso{display:none}
+.vaviso.si{display:block}
+</style><p>Videos cortos en español para repasar cada clase de la unidad. Tocá la imagen y el video se reproduce acá mismo. Están todos juntos en <a href="videos.html">la página de videotutoriales de la unidad</a>. Revisados en diciembre de 2026; si alguno deja de estar disponible, avisá al profesor.</p><div class="callout info vaviso"><b>Los videos necesitan que el curso esté en una dirección web</b>YouTube no reproduce videos insertados en páginas abiertas como archivo (doble clic) ni dentro de la vista previa de claude.ai. Abrí el curso desde su dirección web, o en esta computadora con <code>ver-curso-con-videos.bat</code> (Windows) o <code>bash ver-curso-con-videos.sh</code> (Linux/Mac), que lo abren en <code>http://localhost:8000</code>.</div><p class="vclase" id="c19">Clase 19</p><h3>Usuarios y grupos</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="u1uoERoS9dU" data-t="Usuarios y grupos en Ubuntu Server" aria-label="Reproducir: Usuarios y grupos en Ubuntu Server"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/u1uoERoS9dU/hqdefault.jpg"><span class="play"></span><span class="dur">15:09</span></button><div class="info"><b>Usuarios y grupos en Ubuntu Server</b><span class="can">La IA Está Cambiando la Informática. · 15:09</span><p>Crear, modificar y borrar usuarios y grupos.</p></div></article><article class="vid"><button class="pant" data-id="6rrWRe_7Y-A" data-t="Usuarios, grupos y permisos en Linux: useradd, sudo y chmod" aria-label="Reproducir: Usuarios, grupos y permisos en Linux: useradd, sudo y chmod"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/6rrWRe_7Y-A/hqdefault.jpg"><span class="play"></span><span class="dur">23:54</span></button><div class="info"><b>Usuarios, grupos y permisos en Linux: useradd, sudo y chmod</b><span class="can">ProfeSantiago · 23:54</span><p>Ejemplos completos de la unidad en un solo video.</p></div></article></div>
+<p class="vclase" id="c20">Clase 20</p><h3>Permisos: rwx, chmod, chown y umask</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="MbdJ42OKdf8" data-t="Chmod y permisos en Linux en menos de 10 minutos" aria-label="Reproducir: Chmod y permisos en Linux en menos de 10 minutos"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/MbdJ42OKdf8/hqdefault.jpg"><span class="play"></span><span class="dur">9:40</span></button><div class="info"><b>Chmod y permisos en Linux en menos de 10 minutos</b><span class="can">etercloud · 9:40</span><p>rwx, modo simbólico y modo octal.</p></div></article><article class="vid"><button class="pant" data-id="T9henJ8dm_8" data-t="Permisos Linux rwx explicados: entiende 755, 644 y 777 desde cero" aria-label="Reproducir: Permisos Linux rwx explicados: entiende 755, 644 y 777 desde cero"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/T9henJ8dm_8/hqdefault.jpg"><span class="play"></span><span class="dur">9:08</span></button><div class="info"><b>Permisos Linux rwx explicados: entiende 755, 644 y 777 desde cero</b><span class="can">UrimDigitalES · 9:08</span><p>Cómo se calcula cada número del modo octal.</p></div></article></div>
+<p class="vclase" id="c21">Clase 21</p><h3>sudo, permisos especiales y ACL</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="WX2F3Vb9RB4" data-t="Sudo en Linux: conoce /etc/sudoers" aria-label="Reproducir: Sudo en Linux: conoce /etc/sudoers"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/WX2F3Vb9RB4/hqdefault.jpg"><span class="play"></span><span class="dur">2:56</span></button><div class="info"><b>Sudo en Linux: conoce /etc/sudoers</b><span class="can">etercloud · 2:56</span><p>Qué es sudo y qué dice el archivo sudoers.</p></div></article><article class="vid"><button class="pant" data-id="-jBwdd0vAis" data-t="Guía de sudoers y visudo: controla qué comandos puede ejecutar cada usuario" aria-label="Reproducir: Guía de sudoers y visudo: controla qué comandos puede ejecutar cada usuario"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/-jBwdd0vAis/hqdefault.jpg"><span class="play"></span><span class="dur">14:08</span></button><div class="info"><b>Guía de sudoers y visudo: controla qué comandos puede ejecutar cada usuario</b><span class="can">ProfeSantiago · 14:08</span><p>Reglas de sudo por usuario y por grupo, editadas con visudo.</p></div></article></div>
+<p class="vclase" id="c22">Clase 22</p><h3>Endurecer el servidor: SSH, firewall y auditoría</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="mYMHalLv_y0" data-t="Instalación y configuración básica de firewall en Debian 12/13 (UFW)" aria-label="Reproducir: Instalación y configuración básica de firewall en Debian 12/13 (UFW)"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/mYMHalLv_y0/hqdefault.jpg"><span class="play"></span><span class="dur">5:10</span></button><div class="info"><b>Instalación y configuración básica de firewall en Debian 12/13 (UFW)</b><span class="can">Zati · 5:10</span><p>Política por defecto, permitir SSH y activar ufw.</p></div></article><article class="vid"><button class="pant" data-id="g0q54pHXnGs" data-t="SSH key: cómo crear llaves SSH" aria-label="Reproducir: SSH key: cómo crear llaves SSH"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/g0q54pHXnGs/hqdefault.jpg"><span class="play"></span><span class="dur">17:21</span></button><div class="info"><b>SSH key: cómo crear llaves SSH</b><span class="can">Arsys · 17:21</span><p>Acceso por claves como parte del endurecimiento del servidor.</p></div></article></div><script>
+(()=>{const SITIO='https://adelvalle2010.github.io/curso-administrador-de-sistemas-operativos/';const loc=location.protocol==='file:';const bloq=/claude\.ai$|claudeusercontent\.com$|claude\.site$|claudemcpcontent\.com$/.test(location.hostname);
+const sinWeb=(loc&&!SITIO)||bloq;
+document.querySelectorAll('.vaviso').forEach(a=>{if(sinWeb)a.classList.add('si')});
+document.querySelectorAll('.vid .pant').forEach(b=>{b.addEventListener('click',()=>{const id=b.dataset.id;
+const f=document.createElement('iframe');f.title=b.dataset.t;
+f.src=(loc&&SITIO)?SITIO.replace(/\/?$/,'/')+'videos/reproductor.html?v='+encodeURIComponent(id):'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&hl=es';
+f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+b.replaceWith(f)})});
+document.querySelectorAll('.vid img').forEach(i=>{i.addEventListener('error',()=>i.remove())})})();
+</script>
+<h2 id="referencias">Referencias</h2><ul class="refs"><li>Anónimo (2000). <i>Linux máxima seguridad</i> (ed. especial). Prentice Hall / Pearson.</li><li>Hertzog, R. y Mas, R. (2020). <i>El manual del Administrador de Debian</i> (ed. Debian Buster). Freexian SARL.</li><li>Ortuño Pérez, M. A. (2025). <i>Laboratorio de Administración y Gestión de Redes y Sistemas</i>. Universidad Rey Juan Carlos, GSyC. Licencia CC BY-SA 4.0.</li><li>Tanenbaum, A. S. y Bos, H. (2015). <i>Modern Operating Systems</i> (4.ª ed.). Pearson / Prentice-Hall.</li></ul>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+}</script>
+</body></html>

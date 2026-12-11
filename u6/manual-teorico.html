@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual teórico · Máquinas virtuales</title>
+<meta name="claude:search" content="Manual teórico de la unidad Máquinas virtuales del curso de Administración de Sistemas Operativos (bachillerato tecnológico, Linux). Texto de estudio con ejemplos de terminal, recuadros de advertencia y citas bibliográficas en formato APA. Se puede imprimir o guardar como PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+</style></head>
+<body style="--uc:#8f7cf6">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span><span>U6 · Máquinas virtuales</span></nav>
+<header class="hero"><div class="u">U6 · Máquinas virtuales · 2.1 Conceptos fundamentales e implementación de máquinas virtuales</div><h1>Manual teórico · Máquinas virtuales</h1><p>Texto de estudio con ejemplos y referencias bibliográficas. Leelo con una terminal abierta al lado.</p></header>
+<main class="wrap">
+<p>Unidad correspondiente al contenido <strong>2.1 Conceptos fundamentales e implementación de máquinas virtuales</strong>.</p>
+<p class="no-print"><button class="btn sec" onclick="try{print()}catch(e){}">Imprimir o guardar como PDF</button></p>
+<ul class="toc"><li><a href="#concepto">1. Qué es una máquina virtual</a></li><li><a href="#hipervisores">2. Tipos de hipervisor y técnicas</a></li><li><a href="#ventajas">3. Ventajas, costos y casos de uso</a></li><li><a href="#virtualbox">4. VirtualBox y VBoxManage</a></li><li><a href="#videotutoriales">5. Videotutoriales de la unidad</a></li><li><a href="#referencias">Referencias</a></li></ul>
+<h2 id="concepto">1. Qué es una máquina virtual</h2>
+<p>Una máquina virtual es una copia eficiente y aislada de una máquina real. Popek y Goldberg (1974) establecieron que un monitor de máquinas virtuales debe cumplir tres propiedades: <strong>seguridad</strong> (el hipervisor controla todos los recursos), <strong>fidelidad</strong> (los programas se comportan igual que en el hardware real) y <strong>eficiencia</strong> (la mayoría de las instrucciones se ejecutan sin intervención del hipervisor). <span class="cita">(Tanenbaum y Bos, 2015, sec. 7.1–7.2)</span></p>
+<p>Ortuño distingue entre máquinas virtuales <strong>de proceso</strong>, que ejecutan un solo programa sobre una plataforma abstracta (como la JVM de Java), y máquinas virtuales <strong>de sistema</strong>, que simulan un equipo completo donde se instala un sistema operativo invitado. <span class="cita">(Ortuño, 2025, sec. 6.3.1)</span></p>
+<div class="scroll"><table><thead><tr><th>Término</th><th>Significado</th></tr></thead><tbody><tr><td>Anfitrión (host)</td><td>Equipo físico y su sistema, que presta los recursos</td></tr><tr><td>Invitado (guest)</td><td>Sistema operativo que corre dentro de la MV</td></tr><tr><td>Hipervisor / VMM</td><td>Software que crea y controla las máquinas virtuales</td></tr><tr><td>Instantánea (snapshot)</td><td>Estado guardado de una MV al que se puede volver</td></tr><tr><td>Imagen / disco virtual</td><td>Archivo que contiene el disco de la MV (VDI, VMDK, QCOW2)</td></tr></tbody></table></div>
+<h2 id="hipervisores">2. Tipos de hipervisor y técnicas</h2>
+<p>Los hipervisores <strong>tipo 1</strong> (nativos o <em>bare metal</em>) se ejecutan directamente sobre el hardware y son los que se usan en centros de datos: VMware ESXi, Microsoft Hyper-V, Xen o KVM. Los <strong>tipo 2</strong> (alojados) son aplicaciones que corren sobre un sistema operativo convencional, como VirtualBox o VMware Workstation. <span class="cita">(Tanenbaum y Bos, 2015, sec. 7.3)</span></p>
+<style>
+.fig{border:1px solid var(--linea,#32343f);background:var(--sup,#21222e);border-radius:14px;padding:16px 18px;margin:20px 0;color:var(--txt,#e9e6df);font-size:15px;line-height:1.45;text-align:left}
+.fig *{box-sizing:border-box}
+.fig .ft{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ac,#ffb545);margin-bottom:4px}
+.fig .fsub{font-size:13.5px;color:var(--txt2,#a19e96);margin:0 0 12px}
+.fig button,.fig select,.fig input{font:600 13.5px Inter,system-ui,sans-serif;border-radius:8px;border:1px solid var(--linea,#32343f);background:#2a2c3a;color:var(--txt,#e9e6df);padding:6px 11px;cursor:pointer}
+.fig input[type=text]{font-family:'JetBrains Mono',monospace;cursor:text;min-width:220px}
+.fig input[type=range]{padding:0;accent-color:var(--ac,#ffb545)}
+.fig button:hover{border-color:var(--ac,#ffb545)}
+.fig button.pri{background:var(--ac,#ffb545);color:#191a23;border-color:transparent}
+.fig button[aria-pressed=true]{background:color-mix(in srgb,var(--ac,#ffb545) 25%,#2a2c3a);border-color:var(--ac,#ffb545)}
+.fig .barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.fig .panel{background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;font-size:14px;min-height:44px}
+.fig .mono,.fig code{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none}
+.fig pre{margin:0;font:13.5px/1.5 'JetBrains Mono',monospace;background:#191a23;border:1px solid var(--linea,#32343f);border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow:auto;font-variant-ligatures:none}
+.fig pre::before,.fig pre::after{content:none!important;display:none!important}
+.fig table th,.fig table td{text-transform:none;letter-spacing:0}
+.fig .ok{color:#4fd18b}.fig .mal{color:#ff6b7a}.fig .dim{color:var(--txt2,#a19e96)}
+.fig .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.fig .grid2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fig *{transition:none!important;animation:none!important}}
+@media print{.fig .barra,.fig button{display:none!important}.fig{break-inside:avoid}}
+.slide.figslide{padding:34px 56px;justify-content:flex-start;gap:12px}.slide.figslide h2{font-size:34px;margin:0}
+.slide .fig{margin:0;font-size:16px;zoom:1.3;max-height:470px;overflow:auto}
+.slide #fproc,.slide #farbol{zoom:1.05;max-height:500px}
+.slide .fig p,.slide .fig li{font-size:inherit!important;line-height:1.45!important;margin:0 0 6px}.slide .fig p.fsub{font-size:13.5px!important}.slide .fig table{font-size:11px!important;width:100%}.slide .fig th,.slide .fig td{font-size:11px!important;background:none}.slide .fig td{background:#2a2c3a}.slide .fig td.si{background:var(--ac,#ffb545)}.slide .fig .fsub{margin-bottom:6px}.slide .fig pre{font-size:14.5px}
+</style><div class="fig" id="fhyp" role="group" aria-label="Hipervisor de tipo 1 y de tipo 2"><div class="ft">Figura interactiva · Hipervisor de tipo 1 y de tipo 2</div><p class="fsub">Cambiá de tipo y mirá dónde queda el hipervisor en la pila.</p><div class="barra"><button data-t="2" aria-pressed="true">Tipo 2 (alojado)</button><button data-t="1">Tipo 1 (nativo)</button></div>
+<div class="grid2"><div class="pila" id="fhyp-p"></div><div class="panel" id="fhyp-i" aria-live="polite"></div></div><style>#fhyp .pila{display:flex;flex-direction:column-reverse;gap:6px}
+#fhyp .c{border-radius:9px;padding:9px 12px;font-size:14px;transition:all .45s ease}#fhyp .hw{background:#2d4f3a}#fhyp .os{background:#2b4a63}#fhyp .hv{background:#5a3b2a;border:2px solid var(--ac,#ffb545)}
+#fhyp .vms{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#fhyp .vm{background:#3a2e5c;border-radius:9px;padding:8px;font-size:13px;text-align:center;animation:fhypin .5s ease both}
+#fhyp .app{background:#46405a;border-radius:9px;padding:6px 10px;font-size:13px}
+@keyframes fhypin{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}</style><script>(function(){var R=document.getElementById("fhyp");if(!R||R.dataset.on)return;R.dataset.on=1;(function(R){['click','pointerdown','touchstart','touchend'].forEach(function(t){R.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+R.addEventListener('keydown',function(e){var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||g==='TEXTAREA'||g==='BUTTON')e.stopPropagation()});})(R);
+var LENTO=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(q){return R.querySelector(q)}function $$(q){return Array.prototype.slice.call(R.querySelectorAll(q))}
+function espera(ms){return new Promise(function(r){setTimeout(r,LENTO?0:ms)})}
+function dib(t){var p=$('#fhyp-p');var vms='<div class="vms"><div class="vm">VM 1<br><b>Debian</b></div><div class="vm">VM 2<br><b>Windows</b></div><div class="vm">VM 3<br><b>Ubuntu</b></div></div>';
+p.innerHTML='<div class="c hw">Hardware: CPU con VT-x / AMD-V · RAM · disco</div>'+(t==='2'?'<div class="c os">Sistema operativo anfitrión (host): Windows, macOS o Linux</div><div class="c hv">Hipervisor: VirtualBox / VMware Workstation</div>'+vms+'<div class="app">Otras aplicaciones del host (navegador, editor…)</div>':'<div class="c hv">Hipervisor: VMware ESXi / Xen / Proxmox (KVM)</div>'+vms);
+$('#fhyp-i').innerHTML=t==='2'?'<b>Tipo 2:</b> el hipervisor es un programa más dentro de un sistema operativo común. Es lo que usamos en clase: fácil de instalar en una PC. Cada acceso al hardware pasa por el host, así que rinde algo menos.':'<b>Tipo 1:</b> el hipervisor se instala directamente sobre el hardware y hace de sistema operativo mínimo. Es lo que usan los centros de datos: más rendimiento y aislamiento, pero la máquina queda dedicada a virtualizar.'}
+$$('[data-t]').forEach(function(b){b.onclick=function(){$$('[data-t]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});dib(b.dataset.t)}});dib('2');
+})();</script></div>
+<p>Según cómo se ejecuta el código del invitado, se distinguen la <strong>emulación completa</strong> (se simula por software otra arquitectura, con mucha pérdida de rendimiento), la <strong>virtualización completa</strong> asistida por hardware (Intel VT-x, AMD-V), la <strong>paravirtualización</strong> (el invitado está modificado para colaborar con el hipervisor) y la <strong>virtualización a nivel de sistema operativo</strong> o contenedores, donde los invitados comparten el kernel del anfitrión. <span class="cita">(Ortuño, 2025, sec. 6.3.2–6.4)</span></p>
+<p>En Debian, la solución de virtualización integrada en el kernel es KVM, administrada habitualmente con libvirt y virt-manager. También se documentan Xen y LXC. <span class="cita">(Hertzog y Mas, 2020, sec. 12.2)</span></p>
+<h2 id="ventajas">3. Ventajas, costos y casos de uso</h2>
+<div class="scroll"><table><thead><tr><th>Ventaja</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Consolidación</td><td>Varios servidores subutilizados en un solo equipo</td></tr><tr><td>Aislamiento</td><td>Una falla o intrusión en una MV no afecta a las demás</td></tr><tr><td>Instantáneas</td><td>Volver atrás antes de una actualización riesgosa</td></tr><tr><td>Portabilidad</td><td>Mover una MV a otro anfitrión copiando archivos</td></tr><tr><td>Laboratorios</td><td>Practicar administración sin riesgo</td></tr></tbody></table></div>
+<p>Entre los inconvenientes, Ortuño señala la pérdida de rendimiento respecto del hardware nativo, el consumo de memoria (cada invitado necesita su propio sistema operativo completo) y la concentración del riesgo: si el anfitrión falla, fallan todas sus máquinas virtuales. <span class="cita">(Ortuño, 2025, sec. 6.2)</span></p>
+<h2 id="virtualbox">4. VirtualBox y VBoxManage</h2>
+<p>VirtualBox es un hipervisor tipo 2 multiplataforma. Todo lo que se hace en su interfaz gráfica puede hacerse con la herramienta de línea de comandos <code>VBoxManage</code>, lo que permite automatizar la creación y administración de máquinas virtuales. <span class="cita">(Oracle, 2026, cap. 8)</span></p>
+<h3>Modos de red</h3>
+<div class="scroll"><table><thead><tr><th>Modo</th><th>Uso recomendado</th></tr></thead><tbody><tr><td>NAT</td><td>Salida a internet simple; la MV queda oculta detrás del anfitrión</td></tr><tr><td>Red NAT</td><td>Varias MVs que se ven entre sí y salen a internet</td></tr><tr><td>Puente</td><td>La MV aparece en la LAN como otro equipo más</td></tr><tr><td>Red interna</td><td>Laboratorios aislados entre MVs</td></tr><tr><td>Solo anfitrión</td><td>Comunicación anfitrión ↔ MVs sin salir a internet</td></tr></tbody></table></div>
+<p>En el laboratorio del curso combinamos un adaptador NAT (para actualizar paquetes) con uno <em>solo anfitrión</em> (para conectarnos por SSH desde el equipo físico y entre máquinas virtuales). <span class="cita">(Ortuño, 2025, sec. 7.3–7.4)</span></p>
+<h3>Crear una máquina virtual con un script</h3>
+<pre><code>#!/bin/bash
+<span class="co"># crear_vm.sh nombre [ram_MB] [disco_MB]: crea y arranca una VM Debian sin interfaz</span>
+set -euo pipefail
+vm=<span class="nu">${1</span>:?Uso: <span class="nu">$0</span> nombre [ram] [disco]}
+ram=<span class="nu">${2</span>:-2048}; disco=<span class="nu">${3</span>:-20000}
+iso=~/isos/debian-13-amd64-netinst.iso
+dir=~/VirtualBox\ VMs/<span class="nu">$vm</span>
+VBoxManage createvm --name <span class="st">"$vm"</span> --ostype Debian_64 --register
+VBoxManage modifyvm <span class="st">"$vm"</span> --memory <span class="st">"$ram"</span> --cpus 2 --nic1 nat --nic2 hostonly --hostonlyadapter2 vboxnet0
+VBoxManage createmedium disk --filename <span class="st">"$dir/$vm.vdi"</span> --size <span class="st">"$disco"</span>
+VBoxManage storagectl <span class="st">"$vm"</span> --name SATA --add sata --controller IntelAhci
+VBoxManage storageattach <span class="st">"$vm"</span> --storagectl SATA --port 0 --device 0 --type hdd --medium <span class="st">"$dir/$vm.vdi"</span>
+VBoxManage storageattach <span class="st">"$vm"</span> --storagectl SATA --port 1 --device 0 --type dvddrive --medium <span class="st">"$iso"</span>
+VBoxManage startvm <span class="st">"$vm"</span> --type headless
+echo <span class="st">"VM $vm creada y arrancada en segundo plano"</span></code></pre>
+<pre><code><span class="co"># Administración cotidiana</span>
+VBoxManage list vms
+VBoxManage list runningvms
+VBoxManage controlvm aso-ana acpipowerbutton
+VBoxManage snapshot aso-ana take antes-docker --description <span class="st">"antes de instalar docker"</span>
+VBoxManage snapshot aso-ana restore antes-docker
+VBoxManage clonevm aso-ana --name aso-leo --register
+VBoxManage <span class="et">export</span> aso-ana -o aso-ana.ova     <span class="co"> # para llevarla a otro equipo</span></code></pre>
+<div class="callout info"><b>Si no hay VirtualBox</b>En Linux, KVM con <code>virt-install</code> y <code>virsh</code> cumple el mismo rol: <code>virsh list --all</code>, <code>virsh start</code>, <code>virsh snapshot-create-as</code>.</div>
+<h2 id="videotutoriales">5. Videotutoriales de la unidad</h2>
+<style>
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:14px 0 8px}
+.vid{background:var(--sup);border:1px solid var(--linea);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.vid .pant{position:relative;aspect-ratio:16/9;background:#0e0f15 radial-gradient(circle at 50% 50%,#2a2c3a,#0e0f15 70%);border:0;padding:0;width:100%;cursor:pointer;display:block}
+.vid .pant img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .2s}
+.vid .pant:hover img{opacity:1}
+.vid .pant .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:#e62117;display:grid;place-items:center;box-shadow:0 4px 18px #0008}
+.vid .pant .play::after{content:'';border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.vid .pant .dur{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;font:600 12px var(--f-mono);padding:2px 6px;border-radius:5px}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.vid .info b{font-size:15px;line-height:1.35}
+.vid .info .can{font-size:13px;color:var(--txt2)}
+.vid .info p{font-size:14px;margin:4px 0 6px;color:var(--txt)}
+.vid .info a{font-size:13px;margin-top:auto}
+.vclase{font:600 13px var(--f-mono);color:var(--uc,var(--ac));margin:30px 0 0}
+.vclase+h3{margin-top:4px}
+.vaviso{display:none}
+.vaviso.si{display:block}
+</style><p>Videos cortos en español para repasar cada clase de la unidad. Tocá la imagen y el video se reproduce acá mismo. Están todos juntos en <a href="videos.html">la página de videotutoriales de la unidad</a>. Revisados en diciembre de 2026; si alguno deja de estar disponible, avisá al profesor.</p><div class="callout info vaviso"><b>Los videos necesitan que el curso esté en una dirección web</b>YouTube no reproduce videos insertados en páginas abiertas como archivo (doble clic) ni dentro de la vista previa de claude.ai. Abrí el curso desde su dirección web, o en esta computadora con <code>ver-curso-con-videos.bat</code> (Windows) o <code>bash ver-curso-con-videos.sh</code> (Linux/Mac), que lo abren en <code>http://localhost:8000</code>.</div><p class="vclase" id="c23">Clase 23</p><h3>Virtualización: ideas fundamentales</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="XAtWJQIoI7Y" data-t="¿Qué es la virtualización? Explicado en menos de 3 minutos" aria-label="Reproducir: ¿Qué es la virtualización? Explicado en menos de 3 minutos"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/XAtWJQIoI7Y/hqdefault.jpg"><span class="play"></span><span class="dur">2:41</span></button><div class="info"><b>¿Qué es la virtualización? Explicado en menos de 3 minutos</b><span class="can">Mark Tech · 2:41</span><p>Hipervisor, anfitrión e invitado en 3 minutos.</p></div></article><article class="vid"><button class="pant" data-id="VMECP5X9mTs" data-t="¿Virtualización vs contenedores? Máquinas virtuales vs Docker explicado" aria-label="Reproducir: ¿Virtualización vs contenedores? Máquinas virtuales vs Docker explicado"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/VMECP5X9mTs/hqdefault.jpg"><span class="play"></span><span class="dur">7:30</span></button><div class="info"><b>¿Virtualización vs contenedores? Máquinas virtuales vs Docker explicado</b><span class="can">Jean Reyes · 7:30</span><p>Puente hacia la unidad de contenedores.</p></div></article></div>
+<p class="vclase" id="c24">Clase 24</p><h3>Administrar VMs con VirtualBox y VBoxManage</h3>
+<div class="vids"><article class="vid"><button class="pant" data-id="JHicitRhnFc" data-t="VirtualBox desde línea de comandos mediante VBoxManage" aria-label="Reproducir: VirtualBox desde línea de comandos mediante VBoxManage"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/JHicitRhnFc/hqdefault.jpg"><span class="play"></span><span class="dur">3:16</span></button><div class="info"><b>VirtualBox desde línea de comandos mediante VBoxManage</b><span class="can">Sebastian Rios Sabogal · 3:16</span><p>Listar, arrancar y apagar VMs sin interfaz gráfica.</p></div></article><article class="vid"><button class="pant" data-id="FT3TCdw3_P0" data-t="VirtualBox: ¿qué es un snapshot y por qué lo necesitas?" aria-label="Reproducir: VirtualBox: ¿qué es un snapshot y por qué lo necesitas?"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/FT3TCdw3_P0/hqdefault.jpg"><span class="play"></span><span class="dur">4:44</span></button><div class="info"><b>VirtualBox: ¿qué es un snapshot y por qué lo necesitas?</b><span class="can">Beny White · 4:44</span><p>Instantáneas para volver atrás después de un error.</p></div></article><article class="vid"><button class="pant" data-id="9M10Ym_i4bQ" data-t="Tipos de adaptadores de red en VirtualBox" aria-label="Reproducir: Tipos de adaptadores de red en VirtualBox"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/9M10Ym_i4bQ/hqdefault.jpg"><span class="play"></span><span class="dur">16:56</span></button><div class="info"><b>Tipos de adaptadores de red en VirtualBox</b><span class="can">Alejandro López · 16:56</span><p>NAT, adaptador puente, red interna y solo anfitrión.</p></div></article></div><script>
+(()=>{const SITIO='https://adelvalle2010.github.io/curso-administrador-de-sistemas-operativos/';const loc=location.protocol==='file:';const bloq=/claude\.ai$|claudeusercontent\.com$|claude\.site$|claudemcpcontent\.com$/.test(location.hostname);
+const sinWeb=(loc&&!SITIO)||bloq;
+document.querySelectorAll('.vaviso').forEach(a=>{if(sinWeb)a.classList.add('si')});
+document.querySelectorAll('.vid .pant').forEach(b=>{b.addEventListener('click',()=>{const id=b.dataset.id;
+const f=document.createElement('iframe');f.title=b.dataset.t;
+f.src=(loc&&SITIO)?SITIO.replace(/\/?$/,'/')+'videos/reproductor.html?v='+encodeURIComponent(id):'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&hl=es';
+f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+b.replaceWith(f)})});
+document.querySelectorAll('.vid img').forEach(i=>{i.addEventListener('error',()=>i.remove())})})();
+</script>
+<h2 id="referencias">Referencias</h2><ul class="refs"><li>Hertzog, R. y Mas, R. (2020). <i>El manual del Administrador de Debian</i> (ed. Debian Buster). Freexian SARL.</li><li>Oracle (2026). <i>Oracle VirtualBox User Guide</i>. https://www.virtualbox.org/manual/</li><li>Ortuño Pérez, M. A. (2025). <i>Laboratorio de Administración y Gestión de Redes y Sistemas</i>. Universidad Rey Juan Carlos, GSyC. Licencia CC BY-SA 4.0.</li><li>Silberschatz, A., Galvin, P. B. y Gagne, G. (2018). <i>Operating System Concepts</i> (10.ª ed.). Wiley.</li><li>Tanenbaum, A. S. y Bos, H. (2015). <i>Modern Operating Systems</i> (4.ª ed.). Pearson / Prentice-Hall.</li></ul>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+}</script>
+</body></html>
