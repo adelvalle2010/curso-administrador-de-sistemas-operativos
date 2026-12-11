@@ -57,7 +57,7 @@ pre,code,.term,input{font-variant-ligatures:none}
 <header class="hero"><div class="u">Administración de Sistemas Operativos · 2027</div><h1>Recursos para el docente</h1><p>Scripts de las actividades y pauta de observación para la evaluación continua.</p></header>
 <main class="wrap">
 <p>Archivos que usan las actividades de clase. Se copian a la VM con <code>scp</code> o se descargan desde el portal.</p>
-<div class="scroll"><table><thead><tr><th>Archivo</th><th>Cuándo</th><th>Para qué</th></tr></thead><tbody><tr><td><a href="tesoro.sh"><code>tesoro.sh</code></a></td><td>Clase 03</td><td>Crea el laberinto de carpetas con pistas para la búsqueda del tesoro.</td></tr><tr><td><a href="generar_caso_logs.sh"><code>generar_caso_logs.sh</code></a></td><td>Clase 04</td><td>Genera logs_caso.tar.gz para la investigación forense (las respuestas se imprimen al final).</td></tr><tr><td><a href="logs_caso.tar.gz"><code>logs_caso.tar.gz</code></a></td><td>Clase 04</td><td>El archivo ya generado, listo para repartir.</td></tr><tr><td><a href="gloton.sh"><code>gloton.sh</code></a></td><td>Clase 12</td><td>Lanza procesos que consumen CPU con nombres disfrazados; se detienen solos a los 15 minutos.</td></tr><tr><td><a href="usuarios.csv"><code>usuarios.csv</code></a></td><td>Clase 19</td><td>CSV de ejemplo para alta_usuarios.sh.</td></tr><tr><td><a href="ctf_setup.sh"><code>ctf_setup.sh</code></a></td><td>Comodín U5</td><td>Planta 5 malas configuraciones con banderas. Solo en una VM descartable; restaurar la instantánea al terminar.</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Archivo</th><th>Cuándo</th><th>Para qué</th></tr></thead><tbody><tr><td><a href="tesoro.sh"><code>tesoro.sh</code></a></td><td>Clase 03</td><td>Crea el laberinto de carpetas con pistas para la búsqueda del tesoro.</td></tr><tr><td><a href="generar_caso_logs.sh"><code>generar_caso_logs.sh</code></a></td><td>Clase 04</td><td>Genera logs_caso.tar.gz para la investigación forense (las respuestas se imprimen al final).</td></tr><tr><td><a href="logs_caso.tar.gz"><code>logs_caso.tar.gz</code></a></td><td>Clase 04</td><td>El archivo ya generado, listo para repartir.</td></tr><tr><td><a href="gloton.sh"><code>gloton.sh</code></a></td><td>Clase 12</td><td>Lanza procesos que consumen CPU con nombres disfrazados; se detienen solos a los 15 minutos.</td></tr><tr><td><a href="generar_access_log.sh"><code>generar_access_log.sh</code></a></td><td>Clase 05</td><td>Genera el access.log de nginx simulado (600 pedidos) para la práctica de tuberías y filtros. Con la semilla por defecto sale siempre igual.</td></tr><tr><td><a href="usuarios.csv"><code>usuarios.csv</code></a></td><td>Clase 19</td><td>CSV de ejemplo para alta_usuarios.sh.</td></tr><tr><td><a href="ctf_setup.sh"><code>ctf_setup.sh</code></a></td><td>Comodín U5</td><td>Planta 5 malas configuraciones con banderas. Solo en una VM descartable; restaurar la instantánea al terminar.</td></tr></tbody></table></div>
 <div class="callout alerta"><b>Seguridad</b><code>gloton.sh</code> y <code>ctf_setup.sh</code> se ejecutan únicamente en máquinas virtuales del laboratorio. Sacar una instantánea antes y restaurarla al terminar.</div>
 <h2>Evaluación continua: pauta de observación</h2>
 <p>El programa pide evaluar «de forma permanente por observación directa la organización y la actitud frente al trabajo, el respeto por el trabajo ajeno, el trabajo cooperativo» <span class="cita">(ANEP–DGETP, 2024, p. 9)</span>. Sugerencia de registro mensual, de 1 a 4:</p>
@@ -100,7 +100,30 @@ echo <span class="st">"Creado logs_caso.tar.gz (respuestas: 48 fallidos, IP 45.9
 <span class="et">done</span>
 cp /bin/sleep /tmp/calculo_secreto
 ( /tmp/calculo_secreto 900 &amp; )
-echo <span class="st">"Hay procesos glotones sueltos. Encontralos con top o ps aux --sort=-%cpu"</span></code></pre><h3>ctf_setup.sh</h3><pre><code>#!/bin/bash
+echo <span class="st">"Hay procesos glotones sueltos. Encontralos con top o ps aux --sort=-%cpu"</span></code></pre><h3>generar_access_log.sh</h3><pre><code>#!/bin/bash
+<span class="co"># generar_access_log.sh · Clase 05 · genera un access.log de nginx simulado (600 líneas).</span>
+<span class="co"># Con la misma semilla sale siempre el mismo archivo: bash generar_access_log.sh &gt; access.log</span>
+RANDOM=<span class="nu">${1</span>:-2027}
+ips=(190.64.12.8 190.64.12.8 190.64.12.8 190.64.12.8 192.168.1.10 192.168.1.10 192.168.1.10 192.168.1.11 192.168.1.11 192.168.1.15 10.0.0.5 10.0.0.5 10.0.0.7 172.16.4.20 200.40.30.12 200.40.30.12 45.33.22.11 185.220.101.4 185.220.101.4 185.220.101.4)
+paginas=(/ / / /index.html /index.html /inscripciones.php /inscripciones.php /css/estilo.css /css/estilo.css /img/logo.png /contacto.html /api/notas)
+raras=(/wp-login.php /.env /admin/login.php /phpmyadmin/ /.git/config)
+agentes=(<span class="st">"Mozilla/5.0 (X11; Linux x86_64) Firefox/133.0"</span> <span class="st">"Mozilla/5.0 (Windows NT 10.0) Chrome/131.0"</span> <span class="st">"curl/8.11.1"</span> <span class="st">"Mozilla/5.0 (Android 14) Chrome/131.0"</span>)
+seg=$((8*3600))
+<span class="et">for</span> i <span class="et">in</span> $(seq 1 600); <span class="et">do</span>
+  seg=$((seg + RANDOM % 40))
+  hora=$(printf <span class="st">'%02d:%02d:%02d'</span> $((seg/3600)) $((seg%3600/60)) $((seg%60)))
+  ip=<span class="nu">${ips</span>[RANDOM % <span class="nu">${#ips</span>[@]}]}
+  <span class="et">if</span> [ <span class="st">"$ip"</span> = 185.220.101.4 ] || [ <span class="st">"$ip"</span> = 45.33.22.11 ]; <span class="et">then</span>
+    pag=<span class="nu">${raras</span>[RANDOM % <span class="nu">${#raras</span>[@]}]}; cod=404; ag=<span class="st">"python-requests/2.32"</span>
+    [ <span class="st">"$pag"</span> = /admin/login.php ] &amp;&amp; cod=403
+  <span class="et">else</span>
+    pag=<span class="nu">${paginas</span>[RANDOM % <span class="nu">${#paginas</span>[@]}]}; ag=<span class="nu">${agentes</span>[RANDOM % <span class="nu">${#agentes</span>[@]}]}
+    r=$((RANDOM % 20))
+    <span class="et">if</span> [ <span class="nu">$r</span> -lt 15 ]; <span class="et">then</span> cod=200; <span class="et">elif</span> [ <span class="nu">$r</span> -lt 18 ]; <span class="et">then</span> cod=304; <span class="et">elif</span> [ <span class="nu">$r</span> -lt 19 ]; <span class="et">then</span> cod=404; <span class="et">else</span> cod=500; <span class="et">fi</span>
+  <span class="et">fi</span>
+  bytes=$(( cod == 200 ? 500 + RANDOM % 9000 : (cod == 304 ? 0 : 150 + RANDOM % 200) ))
+  printf <span class="st">'%s - - [15/Mar/2027:%s -0300] "GET %s HTTP/1.1" %s %s "-" "%s"\n'</span> <span class="st">"$ip"</span> <span class="st">"$hora"</span> <span class="st">"$pag"</span> <span class="st">"$cod"</span> <span class="st">"$bytes"</span> <span class="st">"$ag"</span>
+<span class="et">done</span></code></pre><h3>ctf_setup.sh</h3><pre><code>#!/bin/bash
 <span class="co"># ctf_setup.sh · Comodín U5 · SOLO en una VM de laboratorio descartable. Planta 5 malas configuraciones con banderas.</span>
 [ <span class="st">"$(id -u)"</span> -eq 0 ] || { echo <span class="st">"Ejecutar con sudo en una VM de práctica"</span>; <span class="et">exit</span> 1; }
 read -rp <span class="st">"Esto debilita la seguridad de ESTA máquina. ¿Es una VM de práctica? (si/no) "</span> r; [ <span class="st">"$r"</span> = si ] || <span class="et">exit</span> 1

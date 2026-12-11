@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica · Clase 25 · Explorar un contenedor por dentro</title>
+<meta name="claude:search" content="práctica clase c25 Contenedores y Docker Explorar un contenedor por dentro">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--u:#4d9bff;--txt:#1d1e26;--txt2:#555a66;--linea:#d9d6cf;--papel:#fffdf8;--gris:#f1efe9}
+*{box-sizing:border-box}
+html{background:#e9e6df}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);font-size:14.5px;line-height:1.5;font-variant-ligatures:none}
+.barra{position:sticky;top:0;z-index:5;background:#191a23;color:#e9e6df;padding:10px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.barra a{color:#ffb545;text-decoration:none}.barra .sp{flex:1}
+.barra button{background:#ffb545;color:#191a23;border:0;border-radius:8px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.hoja{max-width:840px;margin:24px auto;background:var(--papel);padding:40px 52px 36px;box-shadow:0 4px 30px rgba(0,0,0,.12)}
+header.cab{border-top:8px solid var(--u);padding-top:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:start}
+.kicker{font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.num{grid-row:1/4;grid-column:2;font:800 40px/1 'JetBrains Mono',monospace;color:var(--u);-webkit-text-stroke:1px #191a2233}
+h1{font-size:25px;line-height:1.15;margin:4px 0 2px;font-weight:800}
+.sub{color:var(--txt2);font-size:13px}
+.esc{background:#191a23;color:#f3f1ea;border-radius:12px;padding:13px 18px;margin:14px 0 10px;font-size:15px;break-inside:avoid}
+.esc b.t{display:block;font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--u);margin-bottom:4px}
+.esc code{background:#ffffff1a;color:#fff}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.caja{border:1px solid var(--linea);border-radius:12px;padding:10px 14px;background:#fff;break-inside:avoid}
+.caja h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.caja ul{margin:0;padding-left:18px;font-size:13.5px}.caja p{margin:0;font-size:13.5px}
+.tiempos{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;padding:0;list-style:none}
+.tiempos li{font-size:12.5px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:2px 10px}
+.tiempos li b{font-family:'JetBrains Mono',monospace;color:var(--txt2);margin-right:4px}
+h2{font-size:17px;margin:22px 0 6px;display:flex;gap:9px;align-items:baseline;break-after:avoid}
+h2 .n{font:800 12px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:6px;padding:2px 8px}
+h2 .min{margin-left:auto;font:600 12px 'JetBrains Mono',monospace;color:var(--txt2);white-space:nowrap}
+p{margin:6px 0}
+ol.sub{margin:6px 0;padding-left:24px}ol.sub li{margin:3px 0}
+code{font:12.5px 'JetBrains Mono',monospace;background:#f1eee6;border:1px solid #e4e0d6;border-radius:4px;padding:0 4px}
+pre{font:12.3px/1.45 'JetBrains Mono',monospace;background:#1e1f29;color:#e9e6df;border-left:4px solid var(--u);border-radius:6px;padding:9px 12px;margin:8px 0;white-space:pre-wrap;break-inside:avoid}
+.ok,.nota,.alerta{border-radius:8px;padding:7px 12px;margin:8px 0;font-size:13.5px;break-inside:avoid}
+.ok{background:#e8f6ee;border-left:4px solid #2e9e5b}.nota{background:#eef3fb;border-left:4px solid #4d7fd1}.alerta{background:#fdeeee;border-left:4px solid #d14d4d}
+.ok b,.nota b,.alerta b{font:700 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;margin-right:8px}
+.preg{display:flex;gap:10px;background:#fff8e6;border:1px dashed #e0c784;border-radius:8px;padding:8px 12px;margin:8px 0;break-inside:avoid}
+.pn{font:800 12px 'JetBrains Mono',monospace;background:#191a23;color:var(--u);border-radius:6px;padding:2px 7px;height:fit-content}
+.preg>div{flex:1}
+.resp{margin-top:6px;border-bottom:1px solid #d9c9a0;height:42px;color:#a08850;font-size:11.5px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.2px;break-inside:avoid}
+th,td{border:1px solid #ddd8cc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f1efe9;font-size:12.3px}
+.entrega{margin-top:20px;border:2px solid var(--u);border-radius:12px;padding:12px 16px;background:#fff;break-inside:avoid}
+.entrega h3,.rub h3,.extra h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.rub{margin-top:14px;break-inside:avoid}
+.rub td.c{width:34px;text-align:center;font-size:16px}.rub td.p{width:60px;text-align:center;font:700 13px 'JetBrains Mono',monospace}
+.rub tfoot td{font-weight:700;background:var(--gris)}
+.extra{margin-top:14px;background:var(--gris);border-radius:12px;padding:10px 16px;break-inside:avoid}
+.extra ul{margin:4px 0;padding-left:20px;font-size:13.5px}
+.mas{margin-top:14px;font-size:12.5px;color:var(--txt2);border-top:1px solid var(--linea);padding-top:8px}
+.mas a{color:var(--txt)}
+.doc{margin:18px 0;border:2px solid #b5452b;border-radius:12px;padding:12px 18px;background:#fff6f2}
+.doc h2{color:#b5452b;margin-top:4px}.doc h3{font:700 12px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#7a3524;margin:12px 0 4px}
+.doc ol,.doc ul{padding-left:22px;margin:4px 0}.doc li{margin:4px 0}
+.sello{display:inline-block;background:#b5452b;color:#fff;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:middle}
+@page{size:A4;margin:13mm 13mm 14mm}
+@media print{html,body{background:#fff}.barra{display:none}.hoja{box-shadow:none;margin:0;max-width:none;padding:0;background:#fff}
+ pre,.esc,h2 .n,.pn,.ok,.nota,.alerta,.preg,.doc,.sello{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:700px){.hoja{padding:22px 16px;margin:0}.meta{grid-template-columns:1fr}header.cab{grid-template-columns:1fr}.num{display:none}}
+</style></head>
+<body>
+<div class="barra"><a href="index.html">← Prácticas</a><a href="../index.html">Portal</a><span>/</span><span>U7 · Contenedores</span><span class="sp"></span><a href="c25-practica.pdf" download>Descargar PDF</a><button type="button" onclick="try{window.print()}catch(_){}">Imprimir</button></div>
+<main class="hoja">
+<header class="cab"><div class="kicker">Práctica guiada · U7 · Contenedores</div>
+<div class="num">C25</div>
+<h1>Explorar un contenedor por dentro</h1>
+<div class="sub">Clase 25 · Contenedores y Docker · Administración de Sistemas Operativos · 3.º BT TI Bilingüe · 2027</div></header>
+<div class="esc"><b class="t">La situación</b>Un contenedor parece una VM chiquita, pero no lo es. Vas a entrar a uno, cambiarle cosas, ver qué pasa al detenerlo y borrarlo, y comprobar desde el anfitrión que sus procesos son procesos comunes del mismo kernel.</div>
+
+<div class="meta"><div class="caja"><h3>Objetivos</h3><ul><li>Crear y entrar a contenedores interactivos.</li><li>Seguir el ciclo de vida: run, stop, start, exec, rm.</li><li>Ver los cambios de un contenedor con docker diff y docker logs.</li><li>Comprobar el aislamiento y que el kernel es compartido.</li></ul></div>
+<div class="caja"><h3>Antes de empezar</h3><ul><li>Docker instalado en la VM y tu usuario en el grupo docker (bloque «Instalar Docker» de la clase).</li></ul></div></div>
+<div class="caja"><h3>Tiempo y momento · 55 min</h3><p>Práctica guiada para los bloques de teoría (0:15–1:30): cada paso se hace en la VM justo después de la diapositiva del tema, con el docente circulando. Después del recreo, el reto de la presentación, «nginx y httpd lado a lado», aplica lo practicado; esta práctica no lo repite.</p><ul class="tiempos"><li><b>15′</b>Entrar a un Debian dentro del Debian</li><li><b>10′</b>Ciclo de vida</li><li><b>10′</b>Procesos vistos desde afuera</li><li><b>10′</b>Logs e inspección</li><li><b>10′</b>Imágenes, espacio y limpieza</li></ul></div>
+<h2><span class="n">1</span>Entrar a un Debian dentro del Debian<span class="min">15 min</span></h2><pre>docker run -it --name explorador debian:trixie bash</pre><p>Ya estás adentro. Probá:</p><pre>hostname
+cat /etc/os-release | head -n 2
+uname -r
+ps aux                 # si no existe: apt update &amp;&amp; apt install -y procps
+ls /home
+echo &quot;estuve acá&quot; &gt; /root/huella.txt
+exit</pre><div class="preg"><span class="pn">P1</span><div>¿Qué PID tiene bash dentro del contenedor? ¿El kernel (<code>uname -r</code>) es el del contenedor o el de tu VM?<div class="resp">Respuesta:</div></div></div><h2><span class="n">2</span>Ciclo de vida<span class="min">10 min</span></h2><pre>docker ps
+docker ps -a
+docker start -ai explorador
+cat /root/huella.txt ; exit
+docker diff explorador</pre><div class="preg"><span class="pn">P2</span><div>¿Sobrevivió <code>huella.txt</code> al detener y arrancar el contenedor? ¿Qué significan las letras A y C de <code>docker diff</code>?<div class="resp">Respuesta:</div></div></div><h2><span class="n">3</span>Procesos vistos desde afuera<span class="min">10 min</span></h2><pre>docker run -d --name dormilon debian:trixie sleep 1000
+docker top dormilon
+ps -ef | grep &#x27;sleep 1000&#x27; | grep -v grep
+docker exec dormilon ps -ef 2&gt;/dev/null || docker exec dormilon cat /proc/1/cmdline</pre><div class="preg"><span class="pn">P3</span><div>¿Qué PID tiene el <code>sleep</code> desde el anfitrión y qué PID dentro del contenedor? ¿Qué mecanismo del kernel explica la diferencia?<div class="resp">Respuesta:</div></div></div><h2><span class="n">4</span>Logs e inspección<span class="min">10 min</span></h2><pre>docker run -d --name charlatan debian:trixie bash -c &#x27;for i in $(seq 1 100); do echo &quot;mensaje $i&quot;; sleep 2; done&#x27;
+docker logs charlatan
+docker logs -f --tail 3 charlatan        # Ctrl+C para salir
+docker inspect --format &#x27;{{.State.Status}} {{.NetworkSettings.IPAddress}}&#x27; charlatan
+docker inspect --format &#x27;{{.Config.Image}} {{.Created}}&#x27; charlatan</pre><h2><span class="n">5</span>Imágenes, espacio y limpieza<span class="min">10 min</span></h2><pre>docker run --rm alpine cat /etc/os-release
+docker images
+docker system df
+docker stop dormilon charlatan
+docker rm explorador dormilon charlatan
+docker ps -a
+docker image prune -f</pre><div class="preg"><span class="pn">P4</span><div>Compará el tamaño de las imágenes <code>debian:trixie</code> y <code>alpine</code>. ¿Qué hizo <code>--rm</code>?<div class="resp">Respuesta:</div></div></div>
+<div class="entrega"><h3>Entregable</h3>Respuestas en la bitácora y un cuadro de comparación propio «VM frente a contenedor» con cinco filas basadas en lo que observaste hoy (kernel, arranque, tamaño, procesos, aislamiento).</div>
+<div class="rub"><h3>Criterios de evaluación · lista de cotejo</h3><table><thead><tr><th></th><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td class="c">☐</td><td>Entra a un contenedor interactivo y lo explora</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Explica el ciclo de vida y docker diff</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Compara PID dentro y fuera y nombra los namespaces</td><td class="p">3</td></tr><tr><td class="c">☐</td><td>Usa logs e inspect</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Limpia contenedores e imágenes</td><td class="p">1</td></tr><tr><td class="c">☐</td><td>Cuadro VM frente a contenedor basado en lo observado</td><td class="p">2</td></tr></tbody>
+<tfoot><tr><td></td><td>Total (escala de 1 a 12)</td><td class="p">12</td></tr></tfoot></table></div>
+<div class="extra"><h3>Para ir más allá (opcional)</h3><ul><li>Mirá <code>ls -l /proc/$(pgrep -f &#x27;sleep 1000&#x27;)/ns</code> desde el anfitrión antes de borrar <code>dormilon</code>: ¿qué namespaces tiene?</li></ul></div>
+<div class="mas">Material de la clase: <a href="../u7/clases/c25-contenedores-y-docker.html">presentación de la clase</a> · <a href="../resumenes/c25-resumen.html">resumen</a> · <a href="../esquemas/c25.html">esquema de pizarrón</a>. Trabajá siempre en la VM del laboratorio (con instantánea) y anotá todo en tu bitácora. Práctica redactada por el docente para el curso 2027 · Prof. Andrés del Valle · UTU.</div>
+</main>
+</body></html>

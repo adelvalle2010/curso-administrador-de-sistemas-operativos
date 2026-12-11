@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica · Clase 30 · Límites de recursos y sus efectos</title>
+<meta name="claude:search" content="práctica clase c30 Optimizar recursos y escalar Límites de recursos y sus efectos">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--u:#4fd18b;--txt:#1d1e26;--txt2:#555a66;--linea:#d9d6cf;--papel:#fffdf8;--gris:#f1efe9}
+*{box-sizing:border-box}
+html{background:#e9e6df}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);font-size:14.5px;line-height:1.5;font-variant-ligatures:none}
+.barra{position:sticky;top:0;z-index:5;background:#191a23;color:#e9e6df;padding:10px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.barra a{color:#ffb545;text-decoration:none}.barra .sp{flex:1}
+.barra button{background:#ffb545;color:#191a23;border:0;border-radius:8px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.hoja{max-width:840px;margin:24px auto;background:var(--papel);padding:40px 52px 36px;box-shadow:0 4px 30px rgba(0,0,0,.12)}
+header.cab{border-top:8px solid var(--u);padding-top:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:start}
+.kicker{font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.num{grid-row:1/4;grid-column:2;font:800 40px/1 'JetBrains Mono',monospace;color:var(--u);-webkit-text-stroke:1px #191a2233}
+h1{font-size:25px;line-height:1.15;margin:4px 0 2px;font-weight:800}
+.sub{color:var(--txt2);font-size:13px}
+.esc{background:#191a23;color:#f3f1ea;border-radius:12px;padding:13px 18px;margin:14px 0 10px;font-size:15px;break-inside:avoid}
+.esc b.t{display:block;font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--u);margin-bottom:4px}
+.esc code{background:#ffffff1a;color:#fff}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.caja{border:1px solid var(--linea);border-radius:12px;padding:10px 14px;background:#fff;break-inside:avoid}
+.caja h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.caja ul{margin:0;padding-left:18px;font-size:13.5px}.caja p{margin:0;font-size:13.5px}
+.tiempos{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;padding:0;list-style:none}
+.tiempos li{font-size:12.5px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:2px 10px}
+.tiempos li b{font-family:'JetBrains Mono',monospace;color:var(--txt2);margin-right:4px}
+h2{font-size:17px;margin:22px 0 6px;display:flex;gap:9px;align-items:baseline;break-after:avoid}
+h2 .n{font:800 12px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:6px;padding:2px 8px}
+h2 .min{margin-left:auto;font:600 12px 'JetBrains Mono',monospace;color:var(--txt2);white-space:nowrap}
+p{margin:6px 0}
+ol.sub{margin:6px 0;padding-left:24px}ol.sub li{margin:3px 0}
+code{font:12.5px 'JetBrains Mono',monospace;background:#f1eee6;border:1px solid #e4e0d6;border-radius:4px;padding:0 4px}
+pre{font:12.3px/1.45 'JetBrains Mono',monospace;background:#1e1f29;color:#e9e6df;border-left:4px solid var(--u);border-radius:6px;padding:9px 12px;margin:8px 0;white-space:pre-wrap;break-inside:avoid}
+.ok,.nota,.alerta{border-radius:8px;padding:7px 12px;margin:8px 0;font-size:13.5px;break-inside:avoid}
+.ok{background:#e8f6ee;border-left:4px solid #2e9e5b}.nota{background:#eef3fb;border-left:4px solid #4d7fd1}.alerta{background:#fdeeee;border-left:4px solid #d14d4d}
+.ok b,.nota b,.alerta b{font:700 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;margin-right:8px}
+.preg{display:flex;gap:10px;background:#fff8e6;border:1px dashed #e0c784;border-radius:8px;padding:8px 12px;margin:8px 0;break-inside:avoid}
+.pn{font:800 12px 'JetBrains Mono',monospace;background:#191a23;color:var(--u);border-radius:6px;padding:2px 7px;height:fit-content}
+.preg>div{flex:1}
+.resp{margin-top:6px;border-bottom:1px solid #d9c9a0;height:42px;color:#a08850;font-size:11.5px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.2px;break-inside:avoid}
+th,td{border:1px solid #ddd8cc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f1efe9;font-size:12.3px}
+.entrega{margin-top:20px;border:2px solid var(--u);border-radius:12px;padding:12px 16px;background:#fff;break-inside:avoid}
+.entrega h3,.rub h3,.extra h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.rub{margin-top:14px;break-inside:avoid}
+.rub td.c{width:34px;text-align:center;font-size:16px}.rub td.p{width:60px;text-align:center;font:700 13px 'JetBrains Mono',monospace}
+.rub tfoot td{font-weight:700;background:var(--gris)}
+.extra{margin-top:14px;background:var(--gris);border-radius:12px;padding:10px 16px;break-inside:avoid}
+.extra ul{margin:4px 0;padding-left:20px;font-size:13.5px}
+.mas{margin-top:14px;font-size:12.5px;color:var(--txt2);border-top:1px solid var(--linea);padding-top:8px}
+.mas a{color:var(--txt)}
+.doc{margin:18px 0;border:2px solid #b5452b;border-radius:12px;padding:12px 18px;background:#fff6f2}
+.doc h2{color:#b5452b;margin-top:4px}.doc h3{font:700 12px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#7a3524;margin:12px 0 4px}
+.doc ol,.doc ul{padding-left:22px;margin:4px 0}.doc li{margin:4px 0}
+.sello{display:inline-block;background:#b5452b;color:#fff;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:middle}
+@page{size:A4;margin:13mm 13mm 14mm}
+@media print{html,body{background:#fff}.barra{display:none}.hoja{box-shadow:none;margin:0;max-width:none;padding:0;background:#fff}
+ pre,.esc,h2 .n,.pn,.ok,.nota,.alerta,.preg,.doc,.sello{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:700px){.hoja{padding:22px 16px;margin:0}.meta{grid-template-columns:1fr}header.cab{grid-template-columns:1fr}.num{display:none}}
+</style></head>
+<body>
+<div class="barra"><a href="index.html">← Prácticas</a><a href="../index.html">Portal</a><span>/</span><span>U9 · Optimización y escalabilidad</span><span class="sp"></span><a href="c30-practica.pdf" download>Descargar PDF</a><button type="button" onclick="try{window.print()}catch(_){}">Imprimir</button></div>
+<main class="hoja">
+<header class="cab"><div class="kicker">Práctica guiada · U9 · Optimización y escalabilidad</div>
+<div class="num">C30</div>
+<h1>Límites de recursos y sus efectos</h1>
+<div class="sub">Clase 30 · Optimizar recursos y escalar · Administración de Sistemas Operativos · 3.º BT TI Bilingüe · 2027</div></header>
+<div class="esc"><b class="t">La situación</b>Escalar no es solo agregar réplicas: también es evitar que un contenedor glotón se coma el servidor. Vas a medir cuánto tarda un trabajo con distintos límites de CPU, provocar a propósito que el kernel mate un contenedor por memoria y fijar límites en compose.</div>
+
+<div class="meta"><div class="caja"><h3>Objetivos</h3><ul><li>Medir recursos con free, vmstat y docker stats.</li><li>Aplicar límites de CPU y comprobar su efecto con tiempos medidos.</li><li>Provocar y reconocer un OOMKill.</li><li>Declarar límites en compose.yaml y verificarlos.</li></ul></div>
+<div class="caja"><h3>Antes de empezar</h3><ul><li>Docker con compose. Imagen <code>alpine</code>.</li></ul></div></div>
+<div class="caja"><h3>Tiempo y momento · 60 min</h3><p>Práctica guiada para los bloques de teoría (0:15–1:30): cada paso se hace en la VM justo después de la diapositiva del tema, con el docente circulando. Después del recreo, el reto de la presentación, «Escalar y medir», aplica lo practicado; esta práctica no lo repite.</p><ul class="tiempos"><li><b>10′</b>Línea de base</li><li><b>20′</b>Límites de CPU medidos</li><li><b>15′</b>Provocar un OOMKill</li><li><b>15′</b>Límites en compose</li></ul></div>
+<h2><span class="n">1</span>Línea de base<span class="min">10 min</span></h2><pre>free -h
+vmstat 1 5
+df -h /
+docker stats --no-stream</pre><div class="preg"><span class="pn">P1</span><div>Anotá: RAM libre y disponible, valor de la columna <code>id</code> (CPU ociosa) en vmstat y espacio libre. ¿Qué diferencia hay entre <i>free</i> y <i>available</i>?<div class="resp">Respuesta:</div></div></div><h2><span class="n">2</span>Límites de CPU medidos<span class="min">20 min</span></h2><p>El mismo trabajo (contar hasta 300 000 en shell) con tres límites distintos:</p><pre>T=&#x27;i=0; while [ $i -lt 300000 ]; do i=$((i+1)); done&#x27;
+time docker run --rm alpine sh -c &quot;$T&quot;
+time docker run --rm --cpus 0.5 alpine sh -c &quot;$T&quot;
+time docker run --rm --cpus 0.25 alpine sh -c &quot;$T&quot;</pre><p>Mientras corre el de 0.25, en otra sesión: <code>docker stats --no-stream</code>.</p><div class="preg"><span class="pn">P2</span><div>Tabla: límite, tiempo real, %CPU en docker stats. ¿Es proporcional?<div class="resp">Respuesta:</div></div></div><h2><span class="n">3</span>Provocar un OOMKill<span class="min">15 min</span></h2><pre>docker run --name glotona --memory 50m --memory-swap 50m alpine sh -c &#x27;x=a; while true; do x=&quot;$x$x&quot;; done&#x27;
+echo &quot;código de salida: $?&quot;
+docker inspect glotona --format &#x27;OOMKilled={{.State.OOMKilled}} ExitCode={{.State.ExitCode}}&#x27;
+sudo dmesg | grep -i -E &#x27;oom|killed process&#x27; | tail -n 3
+docker rm glotona</pre><div class="preg"><span class="pn">P3</span><div>¿Con qué código terminó y qué dice <code>OOMKilled</code>? ¿Qué número de señal es 137 − 128?<div class="resp">Respuesta:</div></div></div><h2><span class="n">4</span>Límites en compose<span class="min">15 min</span></h2><pre>mkdir -p ~/practica30 &amp;&amp; cd ~/practica30
+cat &gt; compose.yaml &lt;&lt;&#x27;FIN&#x27;
+services:
+  trabajador:
+    image: alpine
+    command: sh -c &#x27;i=0; while true; do i=$((i+1)); done&#x27;
+    deploy:
+      resources:
+        limits:
+          cpus: &quot;0.30&quot;
+          memory: 64M
+FIN
+docker compose up -d
+docker stats --no-stream
+docker inspect &quot;$(docker compose ps -q trabajador)&quot; --format &#x27;NanoCpus={{.HostConfig.NanoCpus}} Memory={{.HostConfig.Memory}}&#x27;
+docker compose down</pre><div class="preg"><span class="pn">P4</span><div>¿Qué %CPU y qué límite de memoria muestra <code>docker stats</code>? ¿Cómo se leen <code>NanoCpus</code> y <code>Memory</code> (en qué unidades están)?<div class="resp">Respuesta:</div></div></div>
+<div class="entrega"><h3>Entregable</h3>Tablas de línea de base, CPU y OOM con las respuestas en la bitácora; límites agregados a los servicios del compose del proyecto.</div>
+<div class="rub"><h3>Criterios de evaluación · lista de cotejo</h3><table><thead><tr><th></th><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td class="c">☐</td><td>Línea de base y diferencia free/available</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Experimento de CPU medido e interpretado</td><td class="p">3</td></tr><tr><td class="c">☐</td><td>OOMKill provocado y explicado (137, SIGKILL)</td><td class="p">3</td></tr><tr><td class="c">☐</td><td>Límites en compose verificados con inspect</td><td class="p">3</td></tr><tr><td class="c">☐</td><td>Límites aplicados al proyecto</td><td class="p">1</td></tr></tbody>
+<tfoot><tr><td></td><td>Total (escala de 1 a 12)</td><td class="p">12</td></tr></tfoot></table></div>
+<div class="extra"><h3>Para ir más allá (opcional)</h3><ul><li>Escalá el <code>trabajador</code> a 3 réplicas (<code>docker compose up -d --scale trabajador=3</code>) y observá el uso total con <code>docker stats</code>.</li><li>Repetí la medición de CPU con <code>--cpuset-cpus 0</code> y compará.</li></ul></div>
+<div class="mas">Material de la clase: <a href="../u9/clases/c30-optimizar-recursos-y-escalar.html">presentación de la clase</a> · <a href="../resumenes/c30-resumen.html">resumen</a> · <a href="../esquemas/c30.html">esquema de pizarrón</a>. Trabajá siempre en la VM del laboratorio (con instantánea) y anotá todo en tu bitácora. Práctica redactada por el docente para el curso 2027 · Prof. Andrés del Valle · UTU.</div>
+</main>
+</body></html>

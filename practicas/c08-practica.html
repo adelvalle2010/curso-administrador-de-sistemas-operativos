@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica · Clase 08 · Inspector de rutas y validador de nombres</title>
+<meta name="claude:search" content="práctica clase c08 Decidir: if, elif, else y operadores Inspector de rutas y validador de nombres">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--u:#ff9f45;--txt:#1d1e26;--txt2:#555a66;--linea:#d9d6cf;--papel:#fffdf8;--gris:#f1efe9}
+*{box-sizing:border-box}
+html{background:#e9e6df}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);font-size:14.5px;line-height:1.5;font-variant-ligatures:none}
+.barra{position:sticky;top:0;z-index:5;background:#191a23;color:#e9e6df;padding:10px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.barra a{color:#ffb545;text-decoration:none}.barra .sp{flex:1}
+.barra button{background:#ffb545;color:#191a23;border:0;border-radius:8px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.hoja{max-width:840px;margin:24px auto;background:var(--papel);padding:40px 52px 36px;box-shadow:0 4px 30px rgba(0,0,0,.12)}
+header.cab{border-top:8px solid var(--u);padding-top:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:start}
+.kicker{font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.num{grid-row:1/4;grid-column:2;font:800 40px/1 'JetBrains Mono',monospace;color:var(--u);-webkit-text-stroke:1px #191a2233}
+h1{font-size:25px;line-height:1.15;margin:4px 0 2px;font-weight:800}
+.sub{color:var(--txt2);font-size:13px}
+.esc{background:#191a23;color:#f3f1ea;border-radius:12px;padding:13px 18px;margin:14px 0 10px;font-size:15px;break-inside:avoid}
+.esc b.t{display:block;font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--u);margin-bottom:4px}
+.esc code{background:#ffffff1a;color:#fff}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.caja{border:1px solid var(--linea);border-radius:12px;padding:10px 14px;background:#fff;break-inside:avoid}
+.caja h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.caja ul{margin:0;padding-left:18px;font-size:13.5px}.caja p{margin:0;font-size:13.5px}
+.tiempos{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;padding:0;list-style:none}
+.tiempos li{font-size:12.5px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:2px 10px}
+.tiempos li b{font-family:'JetBrains Mono',monospace;color:var(--txt2);margin-right:4px}
+h2{font-size:17px;margin:22px 0 6px;display:flex;gap:9px;align-items:baseline;break-after:avoid}
+h2 .n{font:800 12px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:6px;padding:2px 8px}
+h2 .min{margin-left:auto;font:600 12px 'JetBrains Mono',monospace;color:var(--txt2);white-space:nowrap}
+p{margin:6px 0}
+ol.sub{margin:6px 0;padding-left:24px}ol.sub li{margin:3px 0}
+code{font:12.5px 'JetBrains Mono',monospace;background:#f1eee6;border:1px solid #e4e0d6;border-radius:4px;padding:0 4px}
+pre{font:12.3px/1.45 'JetBrains Mono',monospace;background:#1e1f29;color:#e9e6df;border-left:4px solid var(--u);border-radius:6px;padding:9px 12px;margin:8px 0;white-space:pre-wrap;break-inside:avoid}
+.ok,.nota,.alerta{border-radius:8px;padding:7px 12px;margin:8px 0;font-size:13.5px;break-inside:avoid}
+.ok{background:#e8f6ee;border-left:4px solid #2e9e5b}.nota{background:#eef3fb;border-left:4px solid #4d7fd1}.alerta{background:#fdeeee;border-left:4px solid #d14d4d}
+.ok b,.nota b,.alerta b{font:700 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;margin-right:8px}
+.preg{display:flex;gap:10px;background:#fff8e6;border:1px dashed #e0c784;border-radius:8px;padding:8px 12px;margin:8px 0;break-inside:avoid}
+.pn{font:800 12px 'JetBrains Mono',monospace;background:#191a23;color:var(--u);border-radius:6px;padding:2px 7px;height:fit-content}
+.preg>div{flex:1}
+.resp{margin-top:6px;border-bottom:1px solid #d9c9a0;height:42px;color:#a08850;font-size:11.5px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.2px;break-inside:avoid}
+th,td{border:1px solid #ddd8cc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f1efe9;font-size:12.3px}
+.entrega{margin-top:20px;border:2px solid var(--u);border-radius:12px;padding:12px 16px;background:#fff;break-inside:avoid}
+.entrega h3,.rub h3,.extra h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.rub{margin-top:14px;break-inside:avoid}
+.rub td.c{width:34px;text-align:center;font-size:16px}.rub td.p{width:60px;text-align:center;font:700 13px 'JetBrains Mono',monospace}
+.rub tfoot td{font-weight:700;background:var(--gris)}
+.extra{margin-top:14px;background:var(--gris);border-radius:12px;padding:10px 16px;break-inside:avoid}
+.extra ul{margin:4px 0;padding-left:20px;font-size:13.5px}
+.mas{margin-top:14px;font-size:12.5px;color:var(--txt2);border-top:1px solid var(--linea);padding-top:8px}
+.mas a{color:var(--txt)}
+.doc{margin:18px 0;border:2px solid #b5452b;border-radius:12px;padding:12px 18px;background:#fff6f2}
+.doc h2{color:#b5452b;margin-top:4px}.doc h3{font:700 12px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#7a3524;margin:12px 0 4px}
+.doc ol,.doc ul{padding-left:22px;margin:4px 0}.doc li{margin:4px 0}
+.sello{display:inline-block;background:#b5452b;color:#fff;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:middle}
+@page{size:A4;margin:13mm 13mm 14mm}
+@media print{html,body{background:#fff}.barra{display:none}.hoja{box-shadow:none;margin:0;max-width:none;padding:0;background:#fff}
+ pre,.esc,h2 .n,.pn,.ok,.nota,.alerta,.preg,.doc,.sello{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:700px){.hoja{padding:22px 16px;margin:0}.meta{grid-template-columns:1fr}header.cab{grid-template-columns:1fr}.num{display:none}}
+</style></head>
+<body>
+<div class="barra"><a href="index.html">← Prácticas</a><a href="../index.html">Portal</a><span>/</span><span>U2 · Scripting y estructuras de control</span><span class="sp"></span><a href="c08-practica.pdf" download>Descargar PDF</a><button type="button" onclick="try{window.print()}catch(_){}">Imprimir</button></div>
+<main class="hoja">
+<header class="cab"><div class="kicker">Práctica guiada · U2 · Scripting y estructuras de control</div>
+<div class="num">C08</div>
+<h1>Inspector de rutas y validador de nombres</h1>
+<div class="sub">Clase 08 · Decidir: if, elif, else y operadores · Administración de Sistemas Operativos · 3.º BT TI Bilingüe · 2027</div></header>
+<div class="esc"><b class="t">La situación</b>En la clase 19 vas a crear cuentas de usuario en masa. Antes necesitás dos herramientas: una que diga qué es exactamente una ruta (y si podés usarla) y otra que valide si un nombre de usuario es aceptable y está libre.</div>
+
+<div class="meta"><div class="caja"><h3>Objetivos</h3><ul><li>Escribir decisiones con if, elif y else.</li><li>Usar pruebas de archivos (-e, -f, -d, -L, -r, -w, -x, -s).</li><li>Combinar condiciones con &amp;&amp;, || y ! y usar [[ ]] con patrones y regex.</li><li>Leer /etc/passwd para comprobar si algo existe.</li></ul></div>
+<div class="caja"><h3>Antes de empezar</h3><ul><li>VM encendida, <code>~/bin</code> en el PATH.</li></ul></div></div>
+<div class="caja"><h3>Tiempo y momento · 65 min</h3><p>Práctica guiada para los bloques de teoría (0:15–1:30): cada paso se hace en la VM justo después de la diapositiva del tema, con el docente circulando. Después del recreo, el reto de la presentación, «admUserInfo.sh», aplica lo practicado; esta práctica no lo repite.</p><ul class="tiempos"><li><b>10′</b>if evalúa códigos de salida</li><li><b>25′</b>Script revisar</li><li><b>10′</b>[[ ]] con patrones y expresiones regulares</li><li><b>20′</b>Script validar_usuario</li></ul></div>
+<h2><span class="n">1</span>if evalúa códigos de salida<span class="min">10 min</span></h2><pre>if grep -q &quot;^$USER:&quot; /etc/passwd; then
+  echo &quot;Tu usuario está en /etc/passwd&quot;
+else
+  echo &quot;Raro: no estás&quot;
+fi</pre><div class="preg"><span class="pn">P1</span><div>En el <code>if</code> de arriba no hay corchetes. ¿Qué está evaluando realmente el <code>if</code>?<div class="resp">Respuesta:</div></div></div><h2><span class="n">2</span>Script revisar<span class="min">25 min</span></h2><pre>nano ~/bin/revisar</pre><pre>#!/bin/bash
+# revisar RUTA — dice qué es una ruta y qué permisos tenés sobre ella
+ruta=$1
+if [ -z &quot;$ruta&quot; ]; then
+  echo &quot;Uso: $0 RUTA&quot; &gt;&amp;2 ; exit 2
+fi
+if [ -L &quot;$ruta&quot; ]; then
+  echo &quot;$ruta es un enlace simbólico a $(readlink &quot;$ruta&quot;)&quot;
+elif [ -f &quot;$ruta&quot; ]; then
+  echo &quot;$ruta es un archivo común&quot;
+  [ -s &quot;$ruta&quot; ] &amp;&amp; echo &quot;  tiene contenido&quot; || echo &quot;  está vacío&quot;
+elif [ -d &quot;$ruta&quot; ]; then
+  echo &quot;$ruta es una carpeta&quot;
+elif [ -e &quot;$ruta&quot; ]; then
+  echo &quot;$ruta existe pero es especial (dispositivo, socket...)&quot;
+else
+  echo &quot;$ruta no existe&quot; ; exit 1
+fi
+permisos=&quot;&quot;
+[ -r &quot;$ruta&quot; ] &amp;&amp; permisos+=&quot;leer &quot;
+[ -w &quot;$ruta&quot; ] &amp;&amp; permisos+=&quot;escribir &quot;
+[ -x &quot;$ruta&quot; ] &amp;&amp; permisos+=&quot;ejecutar/entrar&quot;
+echo &quot;  Vos ($USER) podés: ${permisos:-nada}&quot;</pre><pre>chmod +x ~/bin/revisar
+for r in /etc/passwd /etc/shadow /etc /bin /dev/null /noexiste ; do revisar $r ; done</pre><div class="preg"><span class="pn">P2</span><div>¿Por qué se pregunta <code>-L</code> antes que <code>-f</code>? Probá cambiar el orden y revisar <code>/bin</code>.<div class="resp">Respuesta:</div></div></div><h2><span class="n">3</span>[[ ]] con patrones y expresiones regulares<span class="min">10 min</span></h2><pre>archivo=&quot;backup.tar.gz&quot;
+[[ $archivo == *.tar.gz ]] &amp;&amp; echo &quot;es un tar comprimido&quot;
+x=&quot;2027&quot;
+[[ $x =~ ^[0-9]+$ ]] &amp;&amp; echo &quot;es un número&quot;
+[[ -f /etc/passwd &amp;&amp; ! -w /etc/passwd ]] &amp;&amp; echo &quot;existe y no lo puedo modificar&quot;</pre><h2><span class="n">4</span>Script validar_usuario<span class="min">20 min</span></h2><pre>nano ~/bin/validar_usuario</pre><pre>#!/bin/bash
+# validar_usuario NOMBRE — ¿es un nombre válido y libre?
+nombre=$1
+if [ -z &quot;$nombre&quot; ]; then
+  echo &quot;Uso: $0 NOMBRE&quot; &gt;&amp;2 ; exit 2
+elif [[ ! $nombre =~ ^[a-z][a-z0-9_-]{2,15}$ ]]; then
+  echo &quot;«$nombre» no es válido: minúscula al inicio, 3 a 16 caracteres (a-z 0-9 _ -)&quot; ; exit 1
+elif grep -q &quot;^${nombre}:&quot; /etc/passwd; then
+  echo &quot;«$nombre» ya existe&quot; ; exit 1
+else
+  echo &quot;«$nombre» es válido y está libre&quot;
+fi</pre><pre>chmod +x ~/bin/validar_usuario
+for n in &quot;&quot; Ana ab root ro maria_2 9vidas juan.perez asilva ; do validar_usuario &quot;$n&quot; ; done</pre><div class="preg"><span class="pn">P3</span><div>¿Por qué el grep busca <code>^${nombre}:</code> con el <code>^</code> y los dos puntos? Probá sin ellos con el nombre «ro».<div class="resp">Respuesta:</div></div></div>
+<div class="entrega"><h3>Entregable</h3><code>~/bin/revisar</code> y <code>~/bin/validar_usuario</code> funcionando; en la bitácora, la salida del bucle de prueba de cada uno y las respuestas.</div>
+<div class="rub"><h3>Criterios de evaluación · lista de cotejo</h3><table><thead><tr><th></th><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td class="c">☐</td><td>Explica qué evalúa if (códigos de salida)</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>revisar distingue enlace, archivo, carpeta e inexistente</td><td class="p">3</td></tr><tr><td class="c">☐</td><td>revisar informa permisos con -r -w -x</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Uso correcto de [[ ]] con patrón y regex</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>validar_usuario cubre los cuatro casos y explica el ^ y los :</td><td class="p">3</td></tr></tbody>
+<tfoot><tr><td></td><td>Total (escala de 1 a 12)</td><td class="p">12</td></tr></tfoot></table></div>
+<div class="extra"><h3>Para ir más allá (opcional)</h3><ul><li>Hacé que <code>revisar</code> muestre también el dueño y el tamaño (<code>stat -c &#x27;%U %s&#x27; RUTA</code>).</li><li>Que <code>validar_usuario</code> acepte varios nombres y los revise todos (se ve en la clase 10 con <code>for</code>).</li></ul></div>
+<div class="mas">Material de la clase: <a href="../u2/clases/c08-decidir-if-elif-else-y-operadores.html">presentación de la clase</a> · <a href="../resumenes/c08-resumen.html">resumen</a> · <a href="../esquemas/c08.html">esquema de pizarrón</a>. Trabajá siempre en la VM del laboratorio (con instantánea) y anotá todo en tu bitácora. Práctica redactada por el docente para el curso 2027 · Prof. Andrés del Valle · UTU.</div>
+</main>
+</body></html>

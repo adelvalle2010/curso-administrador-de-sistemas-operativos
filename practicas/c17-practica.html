@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica · Clase 17 · Simulacro de desastre: restaurar, verificar y respaldar incremental</title>
+<meta name="claude:search" content="práctica clase c17 Respaldos con tar y rsync Simulacro de desastre: restaurar, verificar y respaldar incremental">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--u:#f25f7a;--txt:#1d1e26;--txt2:#555a66;--linea:#d9d6cf;--papel:#fffdf8;--gris:#f1efe9}
+*{box-sizing:border-box}
+html{background:#e9e6df}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);font-size:14.5px;line-height:1.5;font-variant-ligatures:none}
+.barra{position:sticky;top:0;z-index:5;background:#191a23;color:#e9e6df;padding:10px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.barra a{color:#ffb545;text-decoration:none}.barra .sp{flex:1}
+.barra button{background:#ffb545;color:#191a23;border:0;border-radius:8px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.hoja{max-width:840px;margin:24px auto;background:var(--papel);padding:40px 52px 36px;box-shadow:0 4px 30px rgba(0,0,0,.12)}
+header.cab{border-top:8px solid var(--u);padding-top:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:start}
+.kicker{font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.num{grid-row:1/4;grid-column:2;font:800 40px/1 'JetBrains Mono',monospace;color:var(--u);-webkit-text-stroke:1px #191a2233}
+h1{font-size:25px;line-height:1.15;margin:4px 0 2px;font-weight:800}
+.sub{color:var(--txt2);font-size:13px}
+.esc{background:#191a23;color:#f3f1ea;border-radius:12px;padding:13px 18px;margin:14px 0 10px;font-size:15px;break-inside:avoid}
+.esc b.t{display:block;font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--u);margin-bottom:4px}
+.esc code{background:#ffffff1a;color:#fff}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.caja{border:1px solid var(--linea);border-radius:12px;padding:10px 14px;background:#fff;break-inside:avoid}
+.caja h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.caja ul{margin:0;padding-left:18px;font-size:13.5px}.caja p{margin:0;font-size:13.5px}
+.tiempos{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;padding:0;list-style:none}
+.tiempos li{font-size:12.5px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:2px 10px}
+.tiempos li b{font-family:'JetBrains Mono',monospace;color:var(--txt2);margin-right:4px}
+h2{font-size:17px;margin:22px 0 6px;display:flex;gap:9px;align-items:baseline;break-after:avoid}
+h2 .n{font:800 12px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:6px;padding:2px 8px}
+h2 .min{margin-left:auto;font:600 12px 'JetBrains Mono',monospace;color:var(--txt2);white-space:nowrap}
+p{margin:6px 0}
+ol.sub{margin:6px 0;padding-left:24px}ol.sub li{margin:3px 0}
+code{font:12.5px 'JetBrains Mono',monospace;background:#f1eee6;border:1px solid #e4e0d6;border-radius:4px;padding:0 4px}
+pre{font:12.3px/1.45 'JetBrains Mono',monospace;background:#1e1f29;color:#e9e6df;border-left:4px solid var(--u);border-radius:6px;padding:9px 12px;margin:8px 0;white-space:pre-wrap;break-inside:avoid}
+.ok,.nota,.alerta{border-radius:8px;padding:7px 12px;margin:8px 0;font-size:13.5px;break-inside:avoid}
+.ok{background:#e8f6ee;border-left:4px solid #2e9e5b}.nota{background:#eef3fb;border-left:4px solid #4d7fd1}.alerta{background:#fdeeee;border-left:4px solid #d14d4d}
+.ok b,.nota b,.alerta b{font:700 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;margin-right:8px}
+.preg{display:flex;gap:10px;background:#fff8e6;border:1px dashed #e0c784;border-radius:8px;padding:8px 12px;margin:8px 0;break-inside:avoid}
+.pn{font:800 12px 'JetBrains Mono',monospace;background:#191a23;color:var(--u);border-radius:6px;padding:2px 7px;height:fit-content}
+.preg>div{flex:1}
+.resp{margin-top:6px;border-bottom:1px solid #d9c9a0;height:42px;color:#a08850;font-size:11.5px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.2px;break-inside:avoid}
+th,td{border:1px solid #ddd8cc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f1efe9;font-size:12.3px}
+.entrega{margin-top:20px;border:2px solid var(--u);border-radius:12px;padding:12px 16px;background:#fff;break-inside:avoid}
+.entrega h3,.rub h3,.extra h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.rub{margin-top:14px;break-inside:avoid}
+.rub td.c{width:34px;text-align:center;font-size:16px}.rub td.p{width:60px;text-align:center;font:700 13px 'JetBrains Mono',monospace}
+.rub tfoot td{font-weight:700;background:var(--gris)}
+.extra{margin-top:14px;background:var(--gris);border-radius:12px;padding:10px 16px;break-inside:avoid}
+.extra ul{margin:4px 0;padding-left:20px;font-size:13.5px}
+.mas{margin-top:14px;font-size:12.5px;color:var(--txt2);border-top:1px solid var(--linea);padding-top:8px}
+.mas a{color:var(--txt)}
+.doc{margin:18px 0;border:2px solid #b5452b;border-radius:12px;padding:12px 18px;background:#fff6f2}
+.doc h2{color:#b5452b;margin-top:4px}.doc h3{font:700 12px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#7a3524;margin:12px 0 4px}
+.doc ol,.doc ul{padding-left:22px;margin:4px 0}.doc li{margin:4px 0}
+.sello{display:inline-block;background:#b5452b;color:#fff;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:middle}
+@page{size:A4;margin:13mm 13mm 14mm}
+@media print{html,body{background:#fff}.barra{display:none}.hoja{box-shadow:none;margin:0;max-width:none;padding:0;background:#fff}
+ pre,.esc,h2 .n,.pn,.ok,.nota,.alerta,.preg,.doc,.sello{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:700px){.hoja{padding:22px 16px;margin:0}.meta{grid-template-columns:1fr}header.cab{grid-template-columns:1fr}.num{display:none}}
+</style></head>
+<body>
+<div class="barra"><a href="index.html">← Prácticas</a><a href="../index.html">Portal</a><span>/</span><span>U4 · Automatización de tareas</span><span class="sp"></span><a href="c17-practica.pdf" download>Descargar PDF</a><button type="button" onclick="try{window.print()}catch(_){}">Imprimir</button></div>
+<main class="hoja">
+<header class="cab"><div class="kicker">Práctica guiada · U4 · Automatización de tareas</div>
+<div class="num">C17</div>
+<h1>Simulacro de desastre: restaurar, verificar y respaldar incremental</h1>
+<div class="sub">Clase 17 · Respaldos con tar y rsync · Administración de Sistemas Operativos · 3.º BT TI Bilingüe · 2027</div></header>
+<div class="esc"><b class="t">La situación</b>Un respaldo que nunca se probó no es un respaldo. Hoy elegís la compresión con datos, restaurás un solo archivo sin desarmar todo, detectás un respaldo corrupto y armás instantáneas incrementales con rsync que casi no ocupan lugar.</div>
+
+<div class="meta"><div class="caja"><h3>Objetivos</h3><ul><li>Comparar gzip, bzip2 y xz en tamaño y tiempo.</li><li>Listar y extraer archivos puntuales de un tar.</li><li>Verificar la integridad de un respaldo con sha256sum.</li><li>Usar rsync con y sin --delete y armar instantáneas con --link-dest.</li></ul></div>
+<div class="caja"><h3>Antes de empezar</h3><ul><li>Unos 200 MB libres en la VM.</li></ul></div></div>
+<div class="caja"><h3>Tiempo y momento · 60 min</h3><p>Práctica guiada para los bloques de teoría (0:15–1:30): cada paso se hace en la VM justo después de la diapositiva del tema, con el docente circulando. Después del recreo, el reto de la presentación, «backup.sh», aplica lo practicado; esta práctica no lo repite.</p><ul class="tiempos"><li><b>5′</b>Datos de prueba</li><li><b>10′</b>Comparar compresiones</li><li><b>10′</b>Restaurar un solo archivo</li><li><b>10′</b>¿Está sano el respaldo?</li><li><b>10′</b>rsync: espejo y el peligro de --delete</li><li><b>15′</b>Instantáneas con --link-dest</li></ul></div>
+<h2><span class="n">1</span>Datos de prueba<span class="min">5 min</span></h2><pre>mkdir -p ~/practica17/datos &amp;&amp; cd ~/practica17
+sudo cp -r /etc/ssh /etc/apt datos/
+sudo chown -R $USER: datos
+seq 1 300000 &gt; datos/numeros.txt
+du -sh datos</pre><h2><span class="n">2</span>Comparar compresiones<span class="min">10 min</span></h2><pre>time tar czf r.tar.gz  datos
+time tar cjf r.tar.bz2 datos
+time tar cJf r.tar.xz  datos
+ls -lh r.tar.*</pre><div class="preg"><span class="pn">P1</span><div>Completá una tabla: formato, tamaño, tiempo <i>real</i>. ¿Cuál elegirías para un respaldo diario y cuál para archivar algo por años?<div class="resp">Respuesta:</div></div></div><h2><span class="n">3</span>Restaurar un solo archivo<span class="min">10 min</span></h2><pre>tar tzf r.tar.gz | head
+rm datos/numeros.txt
+tar xzf r.tar.gz datos/numeros.txt
+wc -l datos/numeros.txt
+mkdir -p /tmp/restaurar &amp;&amp; tar xzf r.tar.gz -C /tmp/restaurar &amp;&amp; ls /tmp/restaurar/datos</pre><div class="preg"><span class="pn">P2</span><div>¿Por qué el nombre del archivo a extraer empieza con <code>datos/</code> y no con <code>/home/...</code>?<div class="resp">Respuesta:</div></div></div><h2><span class="n">4</span>¿Está sano el respaldo?<span class="min">10 min</span></h2><pre>sha256sum r.tar.gz &gt; r.tar.gz.sha256
+sha256sum -c r.tar.gz.sha256
+cp r.tar.gz copia.tar.gz
+printf &#x27;X&#x27; | dd of=copia.tar.gz bs=1 seek=2000 conv=notrunc
+sha256sum r.tar.gz copia.tar.gz
+gzip -t copia.tar.gz ; echo $?
+tar tzf copia.tar.gz &gt; /dev/null ; echo $?</pre><div class="preg"><span class="pn">P3</span><div>¿Qué detectó cada herramienta sobre la copia dañada? ¿Por qué conviene guardar el <code>.sha256</code> en otro lugar que el respaldo?<div class="resp">Respuesta:</div></div></div><h2><span class="n">5</span>rsync: espejo y el peligro de --delete<span class="min">10 min</span></h2><pre>rsync -av datos/ espejo/
+rsync -av datos espejo2/          # sin barra final: ¿qué cambia?
+ls espejo espejo2
+rm datos/numeros.txt
+rsync -av --delete -n datos/ espejo/     # -n = simulación
+rsync -av datos/ espejo/ ; ls espejo</pre><div class="preg"><span class="pn">P4</span><div>Explicá la diferencia de la barra final. ¿Qué hubiera borrado <code>--delete</code> en el espejo? ¿Por qué es peligroso si el origen se borró por error?<div class="resp">Respuesta:</div></div></div><h2><span class="n">6</span>Instantáneas con --link-dest<span class="min">15 min</span></h2><pre>seq 1 300000 &gt; datos/numeros.txt
+rsync -a datos/ snap/2027-06-01/
+echo &quot;cambio&quot; &gt;&gt; datos/numeros.txt
+rsync -a --link-dest=../2027-06-01 datos/ snap/2027-06-02/
+du -sh snap/*
+ls -li snap/*/apt/sources.list snap/*/numeros.txt</pre><div class="preg"><span class="pn">P5</span><div>¿Cuánto ocupa la segunda instantánea según <code>du</code>? ¿Qué muestran los números de inodo de <code>sources.list</code> y de <code>numeros.txt</code> en las dos instantáneas?<div class="resp">Respuesta:</div></div></div>
+<div class="entrega"><h3>Entregable</h3>Tabla de compresión y respuestas en la bitácora; carpeta <code>~/practica17/snap</code> con las dos instantáneas.</div>
+<div class="rub"><h3>Criterios de evaluación · lista de cotejo</h3><table><thead><tr><th></th><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td class="c">☐</td><td>Tabla de compresión y criterio de elección</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Restaura un archivo puntual y en otra carpeta</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Detecta la corrupción con sha256sum y gzip -t</td><td class="p">3</td></tr><tr><td class="c">☐</td><td>Explica la barra final y el riesgo de --delete</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Instantáneas con --link-dest y explicación con inodos</td><td class="p">3</td></tr></tbody>
+<tfoot><tr><td></td><td>Total (escala de 1 a 12)</td><td class="p">12</td></tr></tfoot></table></div>
+<div class="extra"><h3>Para ir más allá (opcional)</h3><ul><li>Escribí <code>snapshot.sh</code> que cree la instantánea del día enlazando contra la última (<code>ls -1d snap/* | tail -n 1</code>) y borre las de más de 7 días.</li></ul></div>
+<div class="mas">Material de la clase: <a href="../u4/clases/c17-respaldos-con-tar-y-rsync.html">presentación de la clase</a> · <a href="../resumenes/c17-resumen.html">resumen</a> · <a href="../esquemas/c17.html">esquema de pizarrón</a>. Trabajá siempre en la VM del laboratorio (con instantánea) y anotá todo en tu bitácora. Práctica redactada por el docente para el curso 2027 · Prof. Andrés del Valle · UTU.</div>
+</main>
+</body></html>

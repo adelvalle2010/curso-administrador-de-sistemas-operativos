@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica · Clase 22 · Checklist de endurecimiento verificado</title>
+<meta name="claude:search" content="práctica clase c22 Endurecer el servidor: SSH, firewall y auditoría Checklist de endurecimiento verificado">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--u:#d65db1;--txt:#1d1e26;--txt2:#555a66;--linea:#d9d6cf;--papel:#fffdf8;--gris:#f1efe9}
+*{box-sizing:border-box}
+html{background:#e9e6df}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);font-size:14.5px;line-height:1.5;font-variant-ligatures:none}
+.barra{position:sticky;top:0;z-index:5;background:#191a23;color:#e9e6df;padding:10px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.barra a{color:#ffb545;text-decoration:none}.barra .sp{flex:1}
+.barra button{background:#ffb545;color:#191a23;border:0;border-radius:8px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.hoja{max-width:840px;margin:24px auto;background:var(--papel);padding:40px 52px 36px;box-shadow:0 4px 30px rgba(0,0,0,.12)}
+header.cab{border-top:8px solid var(--u);padding-top:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:start}
+.kicker{font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.num{grid-row:1/4;grid-column:2;font:800 40px/1 'JetBrains Mono',monospace;color:var(--u);-webkit-text-stroke:1px #191a2233}
+h1{font-size:25px;line-height:1.15;margin:4px 0 2px;font-weight:800}
+.sub{color:var(--txt2);font-size:13px}
+.esc{background:#191a23;color:#f3f1ea;border-radius:12px;padding:13px 18px;margin:14px 0 10px;font-size:15px;break-inside:avoid}
+.esc b.t{display:block;font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--u);margin-bottom:4px}
+.esc code{background:#ffffff1a;color:#fff}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.caja{border:1px solid var(--linea);border-radius:12px;padding:10px 14px;background:#fff;break-inside:avoid}
+.caja h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.caja ul{margin:0;padding-left:18px;font-size:13.5px}.caja p{margin:0;font-size:13.5px}
+.tiempos{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;padding:0;list-style:none}
+.tiempos li{font-size:12.5px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:2px 10px}
+.tiempos li b{font-family:'JetBrains Mono',monospace;color:var(--txt2);margin-right:4px}
+h2{font-size:17px;margin:22px 0 6px;display:flex;gap:9px;align-items:baseline;break-after:avoid}
+h2 .n{font:800 12px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:6px;padding:2px 8px}
+h2 .min{margin-left:auto;font:600 12px 'JetBrains Mono',monospace;color:var(--txt2);white-space:nowrap}
+p{margin:6px 0}
+ol.sub{margin:6px 0;padding-left:24px}ol.sub li{margin:3px 0}
+code{font:12.5px 'JetBrains Mono',monospace;background:#f1eee6;border:1px solid #e4e0d6;border-radius:4px;padding:0 4px}
+pre{font:12.3px/1.45 'JetBrains Mono',monospace;background:#1e1f29;color:#e9e6df;border-left:4px solid var(--u);border-radius:6px;padding:9px 12px;margin:8px 0;white-space:pre-wrap;break-inside:avoid}
+.ok,.nota,.alerta{border-radius:8px;padding:7px 12px;margin:8px 0;font-size:13.5px;break-inside:avoid}
+.ok{background:#e8f6ee;border-left:4px solid #2e9e5b}.nota{background:#eef3fb;border-left:4px solid #4d7fd1}.alerta{background:#fdeeee;border-left:4px solid #d14d4d}
+.ok b,.nota b,.alerta b{font:700 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;margin-right:8px}
+.preg{display:flex;gap:10px;background:#fff8e6;border:1px dashed #e0c784;border-radius:8px;padding:8px 12px;margin:8px 0;break-inside:avoid}
+.pn{font:800 12px 'JetBrains Mono',monospace;background:#191a23;color:var(--u);border-radius:6px;padding:2px 7px;height:fit-content}
+.preg>div{flex:1}
+.resp{margin-top:6px;border-bottom:1px solid #d9c9a0;height:42px;color:#a08850;font-size:11.5px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.2px;break-inside:avoid}
+th,td{border:1px solid #ddd8cc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f1efe9;font-size:12.3px}
+.entrega{margin-top:20px;border:2px solid var(--u);border-radius:12px;padding:12px 16px;background:#fff;break-inside:avoid}
+.entrega h3,.rub h3,.extra h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.rub{margin-top:14px;break-inside:avoid}
+.rub td.c{width:34px;text-align:center;font-size:16px}.rub td.p{width:60px;text-align:center;font:700 13px 'JetBrains Mono',monospace}
+.rub tfoot td{font-weight:700;background:var(--gris)}
+.extra{margin-top:14px;background:var(--gris);border-radius:12px;padding:10px 16px;break-inside:avoid}
+.extra ul{margin:4px 0;padding-left:20px;font-size:13.5px}
+.mas{margin-top:14px;font-size:12.5px;color:var(--txt2);border-top:1px solid var(--linea);padding-top:8px}
+.mas a{color:var(--txt)}
+.doc{margin:18px 0;border:2px solid #b5452b;border-radius:12px;padding:12px 18px;background:#fff6f2}
+.doc h2{color:#b5452b;margin-top:4px}.doc h3{font:700 12px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#7a3524;margin:12px 0 4px}
+.doc ol,.doc ul{padding-left:22px;margin:4px 0}.doc li{margin:4px 0}
+.sello{display:inline-block;background:#b5452b;color:#fff;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:middle}
+@page{size:A4;margin:13mm 13mm 14mm}
+@media print{html,body{background:#fff}.barra{display:none}.hoja{box-shadow:none;margin:0;max-width:none;padding:0;background:#fff}
+ pre,.esc,h2 .n,.pn,.ok,.nota,.alerta,.preg,.doc,.sello{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:700px){.hoja{padding:22px 16px;margin:0}.meta{grid-template-columns:1fr}header.cab{grid-template-columns:1fr}.num{display:none}}
+</style></head>
+<body>
+<div class="barra"><a href="index.html">← Prácticas</a><a href="../index.html">Portal</a><span>/</span><span>U5 · Seguridad y permisos</span><span class="sp"></span><a href="c22-practica.pdf" download>Descargar PDF</a><button type="button" onclick="try{window.print()}catch(_){}">Imprimir</button></div>
+<main class="hoja">
+<header class="cab"><div class="kicker">Práctica guiada · U5 · Seguridad y permisos · PI: entrega parcial 2 (usuarios, permisos y seguridad)</div>
+<div class="num">C22</div>
+<h1>Checklist de endurecimiento verificado</h1>
+<div class="sub">Clase 22 · Endurecer el servidor: SSH, firewall y auditoría · Administración de Sistemas Operativos · 3.º BT TI Bilingüe · 2027</div></header>
+<div class="esc"><b class="t">La situación</b>Un servidor recién instalado recibe miles de intentos de acceso por día. Vas a endurecerlo en el orden correcto (sin dejarte afuera) y a verificar cada medida con un comando, como se hace en una auditoría real.</div>
+
+<div class="meta"><div class="caja"><h3>Objetivos</h3><ul><li>Entrar con claves SSH y desactivar contraseñas y root.</li><li>Configurar un firewall con ufw sin cortar la conexión propia.</li><li>Bloquear ataques de fuerza bruta con fail2ban y probarlo.</li><li>Activar actualizaciones automáticas de seguridad y verificar todo.</li></ul></div>
+<div class="caja"><h3>Antes de empezar</h3><ul><li>Instantánea antes de empezar. Dos sesiones SSH abiertas. Una segunda máquina (anfitrión o VM de un compañero) para las pruebas.</li></ul></div></div>
+<div class="caja"><h3>Tiempo y momento · 65 min</h3><p>Es la guía para el bloque «SSH con claves» y «Firewall con ufw y fail2ban»; su resultado se suma a la entrega 2.</p><ul class="tiempos"><li><b>15′</b>Claves SSH</li><li><b>15′</b>Endurecer sshd</li><li><b>10′</b>Firewall con ufw</li><li><b>15′</b>fail2ban</li><li><b>5′</b>Actualizaciones automáticas</li><li><b>5′</b>Verificación final</li></ul></div>
+<h2><span class="n">1</span>Claves SSH<span class="min">15 min</span></h2><p>Desde el anfitrión (o la VM del compañero):</p><pre>ssh-keygen -t ed25519 -C &quot;TU_USUARIO@aso2027&quot;
+ssh-copy-id -p 2222 TU_USUARIO@127.0.0.1
+ssh -p 2222 TU_USUARIO@127.0.0.1           # ya no pide contraseña</pre><div class="nota"><b>Nota</b>En Windows sin ssh-copy-id: <code>type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh -p 2222 TU_USUARIO@127.0.0.1 &quot;cat &gt;&gt; ~/.ssh/authorized_keys&quot;</code>.</div><div class="preg"><span class="pn">P1</span><div>¿Qué archivo quedó en el servidor y cuál nunca debe salir del cliente?<div class="resp">Respuesta:</div></div></div><h2><span class="n">2</span>Endurecer sshd<span class="min">15 min</span></h2><pre>sudo nano /etc/ssh/sshd_config.d/10-endurecer.conf</pre><pre>PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+MaxAuthTries 3
+LoginGraceTime 30</pre><pre>sudo sshd -t &amp;&amp; sudo systemctl reload ssh
+sudo sshd -T | grep -Ei &#x27;^(permitrootlogin|passwordauthentication|maxauthtries)&#x27;</pre><p>Sin cerrar las sesiones abiertas, probá una conexión nueva con clave (debe entrar) y una desde una cuenta sin clave, por ejemplo <code>ssh -p 2222 ana@127.0.0.1</code> (debe decir <i>Permission denied (publickey)</i>).</p><div class="alerta"><b>Cuidado</b>Si la conexión nueva con clave falla, no cierres nada: borrá el archivo <code>10-endurecer.conf</code>, recargá y revisá.</div><h2><span class="n">3</span>Firewall con ufw<span class="min">10 min</span></h2><pre>sudo apt install -y ufw
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow OpenSSH
+sudo ufw allow 80/tcp
+sudo ufw enable
+sudo ufw status verbose
+sudo ss -tlpn</pre><div class="preg"><span class="pn">P2</span><div>¿Por qué hay que permitir OpenSSH antes de <code>ufw enable</code>? Compará los puertos que escuchan (ss) con los permitidos (ufw): ¿cuál quedó escuchando pero bloqueado?<div class="resp">Respuesta:</div></div></div><h2><span class="n">4</span>fail2ban<span class="min">15 min</span></h2><pre>sudo apt install -y fail2ban python3-systemd
+sudo tee /etc/fail2ban/jail.local &gt; /dev/null &lt;&lt;&#x27;FIN&#x27;
+[sshd]
+enabled  = true
+backend  = systemd
+maxretry = 3
+findtime = 10m
+bantime  = 10m
+FIN
+sudo systemctl restart fail2ban
+sudo fail2ban-client status sshd</pre><p>Desde la VM de un compañero (no desde tu anfitrión, ¡te bloquearías!), intentá entrar 4 veces con un usuario que no existe: <code>ssh noexiste@IP_DE_TU_VM</code>.</p><pre>sudo fail2ban-client status sshd
+sudo fail2ban-client set sshd unbanip IP_DEL_COMPANERO</pre><div class="preg"><span class="pn">P3</span><div>¿Qué IP quedó en <i>Banned IP list</i> y después de cuántos intentos?<div class="resp">Respuesta:</div></div></div><h2><span class="n">5</span>Actualizaciones automáticas<span class="min">5 min</span></h2><pre>sudo apt install -y unattended-upgrades
+sudo dpkg-reconfigure -plow unattended-upgrades
+cat /etc/apt/apt.conf.d/20auto-upgrades
+sudo unattended-upgrade --dry-run -d 2&gt;&amp;1 | tail -n 5</pre><h2><span class="n">6</span>Verificación final<span class="min">5 min</span></h2><pre>sudo sshd -T | grep -Ei &#x27;^(permitrootlogin|passwordauthentication)&#x27;
+sudo ufw status | head -n 6
+sudo fail2ban-client status sshd | grep -i &#x27;currently banned&#x27;
+systemctl is-enabled unattended-upgrades</pre>
+<div class="entrega"><h3>Entregable</h3>Salida de la verificación final en <code>docs/endurecimiento.md</code> del proyecto, con las respuestas y una línea por medida: qué hace y con qué comando se verifica.</div>
+<div class="rub"><h3>Criterios de evaluación · lista de cotejo</h3><table><thead><tr><th></th><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td class="c">☐</td><td>Acceso con clave funcionando</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>sshd endurecido y verificado con sshd -T sin perder acceso</td><td class="p">3</td></tr><tr><td class="c">☐</td><td>ufw con política por defecto y puertos justos</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>fail2ban probado con un bloqueo real</td><td class="p">3</td></tr><tr><td class="c">☐</td><td>Actualizaciones automáticas activas</td><td class="p">1</td></tr><tr><td class="c">☐</td><td>Verificación documentada</td><td class="p">1</td></tr></tbody>
+<tfoot><tr><td></td><td>Total (escala de 1 a 12)</td><td class="p">12</td></tr></tfoot></table></div>
+<div class="extra"><h3>Para ir más allá (opcional)</h3><ul><li>Agregá a <code>auditoria.sh</code> (reto de la clase) una sección que revise estas cinco medidas y diga OK o FALTA.</li><li>Limitá SSH a la red del laboratorio: <code>sudo ufw allow from 192.168.56.0/24 to any port 22</code>.</li></ul></div>
+<div class="mas">Material de la clase: <a href="../u5/clases/c22-endurecer-el-servidor-ssh-firewall-y-auditoria.html">presentación de la clase</a> · <a href="../resumenes/c22-resumen.html">resumen</a> · <a href="../esquemas/c22.html">esquema de pizarrón</a>. Trabajá siempre en la VM del laboratorio (con instantánea) y anotá todo en tu bitácora. Práctica redactada por el docente para el curso 2027 · Prof. Andrés del Valle · UTU.</div>
+</main>
+</body></html>

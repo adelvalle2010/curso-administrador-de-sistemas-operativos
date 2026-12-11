@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica · Clase 04 · Detective de configuración</title>
+<meta name="claude:search" content="práctica clase c04 Ver, buscar y editar archivos de texto Detective de configuración">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--u:#ffb545;--txt:#1d1e26;--txt2:#555a66;--linea:#d9d6cf;--papel:#fffdf8;--gris:#f1efe9}
+*{box-sizing:border-box}
+html{background:#e9e6df}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);font-size:14.5px;line-height:1.5;font-variant-ligatures:none}
+.barra{position:sticky;top:0;z-index:5;background:#191a23;color:#e9e6df;padding:10px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.barra a{color:#ffb545;text-decoration:none}.barra .sp{flex:1}
+.barra button{background:#ffb545;color:#191a23;border:0;border-radius:8px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.hoja{max-width:840px;margin:24px auto;background:var(--papel);padding:40px 52px 36px;box-shadow:0 4px 30px rgba(0,0,0,.12)}
+header.cab{border-top:8px solid var(--u);padding-top:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:start}
+.kicker{font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.num{grid-row:1/4;grid-column:2;font:800 40px/1 'JetBrains Mono',monospace;color:var(--u);-webkit-text-stroke:1px #191a2233}
+h1{font-size:25px;line-height:1.15;margin:4px 0 2px;font-weight:800}
+.sub{color:var(--txt2);font-size:13px}
+.esc{background:#191a23;color:#f3f1ea;border-radius:12px;padding:13px 18px;margin:14px 0 10px;font-size:15px;break-inside:avoid}
+.esc b.t{display:block;font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--u);margin-bottom:4px}
+.esc code{background:#ffffff1a;color:#fff}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.caja{border:1px solid var(--linea);border-radius:12px;padding:10px 14px;background:#fff;break-inside:avoid}
+.caja h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.caja ul{margin:0;padding-left:18px;font-size:13.5px}.caja p{margin:0;font-size:13.5px}
+.tiempos{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;padding:0;list-style:none}
+.tiempos li{font-size:12.5px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:2px 10px}
+.tiempos li b{font-family:'JetBrains Mono',monospace;color:var(--txt2);margin-right:4px}
+h2{font-size:17px;margin:22px 0 6px;display:flex;gap:9px;align-items:baseline;break-after:avoid}
+h2 .n{font:800 12px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:6px;padding:2px 8px}
+h2 .min{margin-left:auto;font:600 12px 'JetBrains Mono',monospace;color:var(--txt2);white-space:nowrap}
+p{margin:6px 0}
+ol.sub{margin:6px 0;padding-left:24px}ol.sub li{margin:3px 0}
+code{font:12.5px 'JetBrains Mono',monospace;background:#f1eee6;border:1px solid #e4e0d6;border-radius:4px;padding:0 4px}
+pre{font:12.3px/1.45 'JetBrains Mono',monospace;background:#1e1f29;color:#e9e6df;border-left:4px solid var(--u);border-radius:6px;padding:9px 12px;margin:8px 0;white-space:pre-wrap;break-inside:avoid}
+.ok,.nota,.alerta{border-radius:8px;padding:7px 12px;margin:8px 0;font-size:13.5px;break-inside:avoid}
+.ok{background:#e8f6ee;border-left:4px solid #2e9e5b}.nota{background:#eef3fb;border-left:4px solid #4d7fd1}.alerta{background:#fdeeee;border-left:4px solid #d14d4d}
+.ok b,.nota b,.alerta b{font:700 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;margin-right:8px}
+.preg{display:flex;gap:10px;background:#fff8e6;border:1px dashed #e0c784;border-radius:8px;padding:8px 12px;margin:8px 0;break-inside:avoid}
+.pn{font:800 12px 'JetBrains Mono',monospace;background:#191a23;color:var(--u);border-radius:6px;padding:2px 7px;height:fit-content}
+.preg>div{flex:1}
+.resp{margin-top:6px;border-bottom:1px solid #d9c9a0;height:42px;color:#a08850;font-size:11.5px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.2px;break-inside:avoid}
+th,td{border:1px solid #ddd8cc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f1efe9;font-size:12.3px}
+.entrega{margin-top:20px;border:2px solid var(--u);border-radius:12px;padding:12px 16px;background:#fff;break-inside:avoid}
+.entrega h3,.rub h3,.extra h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.rub{margin-top:14px;break-inside:avoid}
+.rub td.c{width:34px;text-align:center;font-size:16px}.rub td.p{width:60px;text-align:center;font:700 13px 'JetBrains Mono',monospace}
+.rub tfoot td{font-weight:700;background:var(--gris)}
+.extra{margin-top:14px;background:var(--gris);border-radius:12px;padding:10px 16px;break-inside:avoid}
+.extra ul{margin:4px 0;padding-left:20px;font-size:13.5px}
+.mas{margin-top:14px;font-size:12.5px;color:var(--txt2);border-top:1px solid var(--linea);padding-top:8px}
+.mas a{color:var(--txt)}
+.doc{margin:18px 0;border:2px solid #b5452b;border-radius:12px;padding:12px 18px;background:#fff6f2}
+.doc h2{color:#b5452b;margin-top:4px}.doc h3{font:700 12px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#7a3524;margin:12px 0 4px}
+.doc ol,.doc ul{padding-left:22px;margin:4px 0}.doc li{margin:4px 0}
+.sello{display:inline-block;background:#b5452b;color:#fff;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:middle}
+@page{size:A4;margin:13mm 13mm 14mm}
+@media print{html,body{background:#fff}.barra{display:none}.hoja{box-shadow:none;margin:0;max-width:none;padding:0;background:#fff}
+ pre,.esc,h2 .n,.pn,.ok,.nota,.alerta,.preg,.doc,.sello{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:700px){.hoja{padding:22px 16px;margin:0}.meta{grid-template-columns:1fr}header.cab{grid-template-columns:1fr}.num{display:none}}
+</style></head>
+<body>
+<div class="barra"><a href="index.html">← Prácticas</a><a href="../index.html">Portal</a><span>/</span><span>U1 · La terminal bash</span><span class="sp"></span><a href="c04-practica.pdf" download>Descargar PDF</a><button type="button" onclick="try{window.print()}catch(_){}">Imprimir</button></div>
+<main class="hoja">
+<header class="cab"><div class="kicker">Práctica guiada · U1 · La terminal bash</div>
+<div class="num">C04</div>
+<h1>Detective de configuración</h1>
+<div class="sub">Clase 04 · Ver, buscar y editar archivos de texto · Administración de Sistemas Operativos · 3.º BT TI Bilingüe · 2027</div></header>
+<div class="esc"><b class="t">La situación</b>Un servidor heredado tiene cientos de archivos de configuración y nadie sabe dónde está cada ajuste. Vas a leer, buscar por nombre y por contenido, editar sin interfaz gráfica y entender los enlaces.</div>
+
+<div class="meta"><div class="caja"><h3>Objetivos</h3><ul><li>Leer archivos con cat, less, head, tail y wc.</li><li>Buscar archivos con find por nombre, tipo, tamaño y fecha.</li><li>Buscar texto con grep y expresiones regulares básicas.</li><li>Editar con nano (y salir de vim) y distinguir enlaces duros y simbólicos.</li></ul></div>
+<div class="caja"><h3>Antes de empezar</h3><ul><li>VM con openssh-server instalado (clase 01).</li></ul></div></div>
+<div class="caja"><h3>Tiempo y momento · 65 min</h3><p>Práctica guiada para los bloques de teoría (0:15–1:30): cada paso se hace en la VM justo después de la diapositiva del tema, con el docente circulando. Después del recreo, el reto de la presentación, «Investigación forense», aplica lo practicado; esta práctica no lo repite.</p><ul class="tiempos"><li><b>10′</b>Leer sin editor</li><li><b>15′</b>Buscar archivos con find</li><li><b>20′</b>Buscar texto con grep</li><li><b>10′</b>Editar con nano (y escapar de vim)</li><li><b>10′</b>Enlaces duros y simbólicos</li></ul></div>
+<h2><span class="n">1</span>Leer sin editor<span class="min">10 min</span></h2><pre>cat /etc/hostname
+head -n 5 /etc/passwd
+tail -n 3 /etc/passwd
+wc -l /etc/passwd
+less /usr/share/common-licenses/GPL-3     # /warranty · n · q</pre><div class="preg"><span class="pn">P1</span><div>¿Cuántas líneas tiene <code>/etc/passwd</code>? ¿Cuál es el primer usuario de la lista?<div class="resp">Respuesta:</div></div></div><h2><span class="n">2</span>Buscar archivos con find<span class="min">15 min</span></h2><pre>find /etc -name &quot;*.conf&quot; | wc -l
+find /etc -maxdepth 1 -type d | head
+find /usr/bin -size +5M
+find ~ -mmin -60
+find /var/log -name &quot;*.log&quot; 2&gt;/dev/null</pre><div class="nota"><b>Nota</b><code>2&gt;/dev/null</code> descarta los mensajes de error (por ejemplo, <i>Permiso denegado</i>). Lo vemos en la clase 05.</div><div class="preg"><span class="pn">P2</span><div>¿Cuántos archivos <code>.conf</code> hay en <code>/etc</code>? ¿Qué programas de <code>/usr/bin</code> pesan más de 5 MB?<div class="resp">Respuesta:</div></div></div><h2><span class="n">3</span>Buscar texto con grep<span class="min">20 min</span></h2><pre>grep root /etc/passwd
+grep -n bash /etc/passwd
+grep -c nologin /etc/passwd
+grep -v nologin /etc/passwd
+grep -i &quot;port&quot; /etc/ssh/sshd_config
+grep -r &quot;PermitRootLogin&quot; /etc/ssh/ 2&gt;/dev/null</pre><p>Expresiones regulares: <code>^</code> es el comienzo de la línea y <code>$</code> el final.</p><pre>grep &#x27;^s&#x27; /etc/passwd
+grep &#x27;bash$&#x27; /etc/passwd
+grep -E &#x27;^(root|daemon):&#x27; /etc/passwd
+grep -E &#x27;^#?Port [0-9]+&#x27; /etc/ssh/sshd_config</pre><div class="preg"><span class="pn">P3</span><div>¿Cuántas cuentas tienen <code>nologin</code>? ¿Qué usuarios usan bash? ¿Qué puerto usa SSH y cómo lo supiste?<div class="resp">Respuesta:</div></div></div><h2><span class="n">4</span>Editar con nano (y escapar de vim)<span class="min">10 min</span></h2><pre>mkdir -p ~/practica04 &amp;&amp; cd ~/practica04
+nano config.txt</pre><p>Escribí tres líneas <code>clave=valor</code>. Atajos: <b>Ctrl+O</b> guarda, <b>Ctrl+W</b> busca, <b>Alt+U</b> deshace, <b>Ctrl+X</b> sale.</p><p>Ahora cambiá el mensaje que aparece al entrar por SSH:</p><pre>sudo cp /etc/motd /etc/motd.bak
+sudo nano /etc/motd</pre><p>Salí y volvé a entrar por SSH para verlo. Por último, abrí <code>vim notas.txt</code>, tocá <b>i</b>, escribí algo, <b>Esc</b> y <code>:wq</code> para guardar y salir (<code>:q!</code> sale sin guardar).</p><h2><span class="n">5</span>Enlaces duros y simbólicos<span class="min">10 min</span></h2><pre>echo &quot;hola&quot; &gt; original.txt
+ln original.txt duro.txt
+ln -s original.txt simbolico.txt
+ls -li
+rm original.txt
+cat duro.txt
+cat simbolico.txt
+ls -l /bin</pre><div class="preg"><span class="pn">P4</span><div>¿Por qué <code>duro.txt</code> sigue funcionando y <code>simbolico.txt</code> no? Mirá el número de inodo en <code>ls -li</code>. ¿Qué es <code>/bin</code> en Debian?<div class="resp">Respuesta:</div></div></div>
+<div class="entrega"><h3>Entregable</h3><code>~/practica04/respuestas.txt</code> con las respuestas, más el <code>/etc/motd</code> modificado (el docente lo ve al entrar por SSH).</div>
+<div class="rub"><h3>Criterios de evaluación · lista de cotejo</h3><table><thead><tr><th></th><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td class="c">☐</td><td>Lee archivos con la herramienta adecuada</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Búsquedas con find correctas</td><td class="p">3</td></tr><tr><td class="c">☐</td><td>Búsquedas con grep y expresiones regulares correctas</td><td class="p">3</td></tr><tr><td class="c">☐</td><td>Edita con nano y sale de vim</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Explica enlaces duros y simbólicos con el inodo</td><td class="p">2</td></tr></tbody>
+<tfoot><tr><td></td><td>Total (escala de 1 a 12)</td><td class="p">12</td></tr></tfoot></table></div>
+<div class="extra"><h3>Para ir más allá (opcional)</h3><ul><li>¿En cuántos archivos de <code>/etc</code> aparece la palabra <i>debian</i>? (<code>grep -rli debian /etc 2&gt;/dev/null | wc -l</code>).</li><li>Escribí un <code>grep -E</code> que muestre solo las líneas de <code>/etc/hosts</code> que empiezan con una IP.</li></ul></div>
+<div class="mas">Material de la clase: <a href="../u1/clases/c04-ver-buscar-y-editar-archivos-de-texto.html">presentación de la clase</a> · <a href="../resumenes/c04-resumen.html">resumen</a> · <a href="../esquemas/c04.html">esquema de pizarrón</a>. Trabajá siempre en la VM del laboratorio (con instantánea) y anotá todo en tu bitácora. Práctica redactada por el docente para el curso 2027 · Prof. Andrés del Valle · UTU.</div>
+</main>
+</body></html>

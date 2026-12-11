@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica · Clase 19 · El ciclo de vida de una cuenta</title>
+<meta name="claude:search" content="práctica clase c19 Usuarios y grupos El ciclo de vida de una cuenta">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--u:#d65db1;--txt:#1d1e26;--txt2:#555a66;--linea:#d9d6cf;--papel:#fffdf8;--gris:#f1efe9}
+*{box-sizing:border-box}
+html{background:#e9e6df}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);font-size:14.5px;line-height:1.5;font-variant-ligatures:none}
+.barra{position:sticky;top:0;z-index:5;background:#191a23;color:#e9e6df;padding:10px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.barra a{color:#ffb545;text-decoration:none}.barra .sp{flex:1}
+.barra button{background:#ffb545;color:#191a23;border:0;border-radius:8px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.hoja{max-width:840px;margin:24px auto;background:var(--papel);padding:40px 52px 36px;box-shadow:0 4px 30px rgba(0,0,0,.12)}
+header.cab{border-top:8px solid var(--u);padding-top:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:start}
+.kicker{font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.num{grid-row:1/4;grid-column:2;font:800 40px/1 'JetBrains Mono',monospace;color:var(--u);-webkit-text-stroke:1px #191a2233}
+h1{font-size:25px;line-height:1.15;margin:4px 0 2px;font-weight:800}
+.sub{color:var(--txt2);font-size:13px}
+.esc{background:#191a23;color:#f3f1ea;border-radius:12px;padding:13px 18px;margin:14px 0 10px;font-size:15px;break-inside:avoid}
+.esc b.t{display:block;font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--u);margin-bottom:4px}
+.esc code{background:#ffffff1a;color:#fff}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.caja{border:1px solid var(--linea);border-radius:12px;padding:10px 14px;background:#fff;break-inside:avoid}
+.caja h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.caja ul{margin:0;padding-left:18px;font-size:13.5px}.caja p{margin:0;font-size:13.5px}
+.tiempos{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;padding:0;list-style:none}
+.tiempos li{font-size:12.5px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:2px 10px}
+.tiempos li b{font-family:'JetBrains Mono',monospace;color:var(--txt2);margin-right:4px}
+h2{font-size:17px;margin:22px 0 6px;display:flex;gap:9px;align-items:baseline;break-after:avoid}
+h2 .n{font:800 12px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:6px;padding:2px 8px}
+h2 .min{margin-left:auto;font:600 12px 'JetBrains Mono',monospace;color:var(--txt2);white-space:nowrap}
+p{margin:6px 0}
+ol.sub{margin:6px 0;padding-left:24px}ol.sub li{margin:3px 0}
+code{font:12.5px 'JetBrains Mono',monospace;background:#f1eee6;border:1px solid #e4e0d6;border-radius:4px;padding:0 4px}
+pre{font:12.3px/1.45 'JetBrains Mono',monospace;background:#1e1f29;color:#e9e6df;border-left:4px solid var(--u);border-radius:6px;padding:9px 12px;margin:8px 0;white-space:pre-wrap;break-inside:avoid}
+.ok,.nota,.alerta{border-radius:8px;padding:7px 12px;margin:8px 0;font-size:13.5px;break-inside:avoid}
+.ok{background:#e8f6ee;border-left:4px solid #2e9e5b}.nota{background:#eef3fb;border-left:4px solid #4d7fd1}.alerta{background:#fdeeee;border-left:4px solid #d14d4d}
+.ok b,.nota b,.alerta b{font:700 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;margin-right:8px}
+.preg{display:flex;gap:10px;background:#fff8e6;border:1px dashed #e0c784;border-radius:8px;padding:8px 12px;margin:8px 0;break-inside:avoid}
+.pn{font:800 12px 'JetBrains Mono',monospace;background:#191a23;color:var(--u);border-radius:6px;padding:2px 7px;height:fit-content}
+.preg>div{flex:1}
+.resp{margin-top:6px;border-bottom:1px solid #d9c9a0;height:42px;color:#a08850;font-size:11.5px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.2px;break-inside:avoid}
+th,td{border:1px solid #ddd8cc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f1efe9;font-size:12.3px}
+.entrega{margin-top:20px;border:2px solid var(--u);border-radius:12px;padding:12px 16px;background:#fff;break-inside:avoid}
+.entrega h3,.rub h3,.extra h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.rub{margin-top:14px;break-inside:avoid}
+.rub td.c{width:34px;text-align:center;font-size:16px}.rub td.p{width:60px;text-align:center;font:700 13px 'JetBrains Mono',monospace}
+.rub tfoot td{font-weight:700;background:var(--gris)}
+.extra{margin-top:14px;background:var(--gris);border-radius:12px;padding:10px 16px;break-inside:avoid}
+.extra ul{margin:4px 0;padding-left:20px;font-size:13.5px}
+.mas{margin-top:14px;font-size:12.5px;color:var(--txt2);border-top:1px solid var(--linea);padding-top:8px}
+.mas a{color:var(--txt)}
+.doc{margin:18px 0;border:2px solid #b5452b;border-radius:12px;padding:12px 18px;background:#fff6f2}
+.doc h2{color:#b5452b;margin-top:4px}.doc h3{font:700 12px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#7a3524;margin:12px 0 4px}
+.doc ol,.doc ul{padding-left:22px;margin:4px 0}.doc li{margin:4px 0}
+.sello{display:inline-block;background:#b5452b;color:#fff;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:middle}
+@page{size:A4;margin:13mm 13mm 14mm}
+@media print{html,body{background:#fff}.barra{display:none}.hoja{box-shadow:none;margin:0;max-width:none;padding:0;background:#fff}
+ pre,.esc,h2 .n,.pn,.ok,.nota,.alerta,.preg,.doc,.sello{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:700px){.hoja{padding:22px 16px;margin:0}.meta{grid-template-columns:1fr}header.cab{grid-template-columns:1fr}.num{display:none}}
+</style></head>
+<body>
+<div class="barra"><a href="index.html">← Prácticas</a><a href="../index.html">Portal</a><span>/</span><span>U5 · Seguridad y permisos</span><span class="sp"></span><a href="c19-practica.pdf" download>Descargar PDF</a><button type="button" onclick="try{window.print()}catch(_){}">Imprimir</button></div>
+<main class="hoja">
+<header class="cab"><div class="kicker">Práctica guiada · U5 · Seguridad y permisos</div>
+<div class="num">C19</div>
+<h1>El ciclo de vida de una cuenta</h1>
+<div class="sub">Clase 19 · Usuarios y grupos · Administración de Sistemas Operativos · 3.º BT TI Bilingüe · 2027</div></header>
+<div class="esc"><b class="t">La situación</b>El reto de hoy crea cuentas en masa. Pero una cuenta vive mucho más: se crea, se agrega a grupos, se le pone vencimiento a la contraseña, se bloquea cuando alguien se va de licencia y se borra cuando se va del todo. Vas a recorrer todo ese ciclo a mano.</div>
+
+<div class="meta"><div class="caja"><h3>Objetivos</h3><ul><li>Leer passwd, shadow y group con getent.</li><li>Crear cuentas con useradd y adduser y personalizar /etc/skel.</li><li>Administrar grupos sin perder membresías.</li><li>Aplicar políticas de contraseña, bloquear, expirar y borrar cuentas.</li></ul></div>
+<div class="caja"><h3>Antes de empezar</h3><ul><li>VM con sudo. Instantánea recomendada.</li></ul></div></div>
+<div class="caja"><h3>Tiempo y momento · 60 min</h3><p>Práctica guiada para los bloques de teoría (0:15–1:30): cada paso se hace en la VM justo después de la diapositiva del tema, con el docente circulando. Después del recreo, el reto de la presentación, «alta_usuarios.sh», aplica lo practicado; esta práctica no lo repite.</p><ul class="tiempos"><li><b>10′</b>Leer las bases de cuentas</li><li><b>5′</b>Personalizar /etc/skel</li><li><b>10′</b>Crear cuentas de dos maneras</li><li><b>10′</b>Grupos sin accidentes</li><li><b>10′</b>Políticas de contraseña</li><li><b>15′</b>Bloquear, expirar y borrar</li></ul></div>
+<h2><span class="n">1</span>Leer las bases de cuentas<span class="min">10 min</span></h2><pre>getent passwd $USER
+sudo getent shadow $USER
+getent group sudo
+id</pre><div class="preg"><span class="pn">P1</span><div>Escribí qué significa cada campo de tu línea de passwd. En shadow, ¿qué indica el campo 3 y qué algoritmo usa tu contraseña (lo que va entre los primeros <code>$</code>)?<div class="resp">Respuesta:</div></div></div><h2><span class="n">2</span>Personalizar /etc/skel<span class="min">5 min</span></h2><pre>ls -la /etc/skel
+echo &quot;Bienvenido al servidor del curso ASO. Reglas en /srv/reglas.txt&quot; | sudo tee /etc/skel/LEEME.txt</pre><h2><span class="n">3</span>Crear cuentas de dos maneras<span class="min">10 min</span></h2><pre>sudo useradd -m -s /bin/bash -c &quot;Ana Prueba&quot; ana
+sudo passwd ana
+sudo adduser beto            # interactivo: completá los datos
+ls -la /home/ana /home/beto
+getent passwd ana beto</pre><div class="preg"><span class="pn">P2</span><div>¿Qué diferencia notaste entre <code>useradd</code> y <code>adduser</code>? ¿Por qué apareció <code>LEEME.txt</code> en las carpetas nuevas?<div class="resp">Respuesta:</div></div></div><h2><span class="n">4</span>Grupos sin accidentes<span class="min">10 min</span></h2><pre>sudo groupadd soporte
+sudo usermod -aG soporte ana
+id ana
+sudo usermod -G soporte beto      # sin -a, a propósito
+id beto
+sudo gpasswd -d ana soporte
+id ana</pre><div class="preg"><span class="pn">P3</span><div>¿Qué pasó con los grupos de beto al usar <code>-G</code> sin <code>-a</code>? ¿Por qué es peligroso hacerlo con tu propio usuario?<div class="resp">Respuesta:</div></div></div><h2><span class="n">5</span>Políticas de contraseña<span class="min">10 min</span></h2><pre>sudo chage -l ana
+sudo chage -M 90 -W 7 ana
+sudo chage -d 0 ana          # obliga a cambiarla al entrar
+sudo chage -l ana
+su - ana                     # te pide cambiarla
+exit</pre><div class="preg"><span class="pn">P4</span><div>¿Qué hacen <code>-M 90</code>, <code>-W 7</code> y <code>-d 0</code>?<div class="resp">Respuesta:</div></div></div><h2><span class="n">6</span>Bloquear, expirar y borrar<span class="min">15 min</span></h2><pre>sudo usermod -L ana
+sudo getent shadow ana | cut -d: -f1,2 | cut -c1-20
+su - ana                     # falla
+sudo usermod -U ana
+sudo usermod -e 2027-12-31 ana
+sudo chage -l ana | grep -i expira
+sudo deluser --remove-home beto
+ls /home ; getent passwd beto</pre><div class="preg"><span class="pn">P5</span><div>¿Qué cambió en shadow al bloquear? ¿Bloquear con <code>-L</code> impide también entrar con una clave SSH? (Investigá <code>usermod -L</code> y <code>chage -E 0</code> en el manual.)<div class="resp">Respuesta:</div></div></div>
+<div class="entrega"><h3>Entregable</h3>En la bitácora: las respuestas y el historial de comandos (<code>history | tail -n 40 &gt; ~/bitacora/practica19.txt</code>). La cuenta <code>ana</code> debe quedar con vencimiento 2027-12-31 y en ningún grupo extra.</div>
+<div class="rub"><h3>Criterios de evaluación · lista de cotejo</h3><table><thead><tr><th></th><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td class="c">☐</td><td>Interpreta los campos de passwd y shadow</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Crea cuentas con useradd y adduser usando /etc/skel</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Maneja grupos con -aG y explica el riesgo de -G</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Aplica políticas con chage</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Bloquea, expira y borra cuentas correctamente</td><td class="p">3</td></tr><tr><td class="c">☐</td><td>Estado final de la cuenta ana correcto</td><td class="p">1</td></tr></tbody>
+<tfoot><tr><td></td><td>Total (escala de 1 a 12)</td><td class="p">12</td></tr></tfoot></table></div>
+<div class="extra"><h3>Para ir más allá (opcional)</h3><ul><li>Escribí <code>baja_usuarios.sh</code> que lea <code>usuarios.csv</code> y, para cada cuenta, la bloquee y archive su carpeta en <code>/srv/bajas/USUARIO.tar.gz</code> antes de borrarla.</li><li>Mirá <code>/etc/login.defs</code>: ¿qué rango de UID se usa para cuentas normales?</li></ul></div>
+<div class="mas">Material de la clase: <a href="../u5/clases/c19-usuarios-y-grupos.html">presentación de la clase</a> · <a href="../resumenes/c19-resumen.html">resumen</a> · <a href="../esquemas/c19.html">esquema de pizarrón</a>. Trabajá siempre en la VM del laboratorio (con instantánea) y anotá todo en tu bitácora. Práctica redactada por el docente para el curso 2027 · Prof. Andrés del Valle · UTU.</div>
+</main>
+</body></html>

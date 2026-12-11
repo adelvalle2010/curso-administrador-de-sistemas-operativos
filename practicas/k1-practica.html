@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica · Taller (clase comodín) · Rally de scripting en cinco estaciones</title>
+<meta name="claude:search" content="práctica clase k1 Taller y repaso lúdico de scripting Rally de scripting en cinco estaciones">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--u:#ff9f45;--txt:#1d1e26;--txt2:#555a66;--linea:#d9d6cf;--papel:#fffdf8;--gris:#f1efe9}
+*{box-sizing:border-box}
+html{background:#e9e6df}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);font-size:14.5px;line-height:1.5;font-variant-ligatures:none}
+.barra{position:sticky;top:0;z-index:5;background:#191a23;color:#e9e6df;padding:10px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.barra a{color:#ffb545;text-decoration:none}.barra .sp{flex:1}
+.barra button{background:#ffb545;color:#191a23;border:0;border-radius:8px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.hoja{max-width:840px;margin:24px auto;background:var(--papel);padding:40px 52px 36px;box-shadow:0 4px 30px rgba(0,0,0,.12)}
+header.cab{border-top:8px solid var(--u);padding-top:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:start}
+.kicker{font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.num{grid-row:1/4;grid-column:2;font:800 40px/1 'JetBrains Mono',monospace;color:var(--u);-webkit-text-stroke:1px #191a2233}
+h1{font-size:25px;line-height:1.15;margin:4px 0 2px;font-weight:800}
+.sub{color:var(--txt2);font-size:13px}
+.esc{background:#191a23;color:#f3f1ea;border-radius:12px;padding:13px 18px;margin:14px 0 10px;font-size:15px;break-inside:avoid}
+.esc b.t{display:block;font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--u);margin-bottom:4px}
+.esc code{background:#ffffff1a;color:#fff}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.caja{border:1px solid var(--linea);border-radius:12px;padding:10px 14px;background:#fff;break-inside:avoid}
+.caja h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.caja ul{margin:0;padding-left:18px;font-size:13.5px}.caja p{margin:0;font-size:13.5px}
+.tiempos{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;padding:0;list-style:none}
+.tiempos li{font-size:12.5px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:2px 10px}
+.tiempos li b{font-family:'JetBrains Mono',monospace;color:var(--txt2);margin-right:4px}
+h2{font-size:17px;margin:22px 0 6px;display:flex;gap:9px;align-items:baseline;break-after:avoid}
+h2 .n{font:800 12px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:6px;padding:2px 8px}
+h2 .min{margin-left:auto;font:600 12px 'JetBrains Mono',monospace;color:var(--txt2);white-space:nowrap}
+p{margin:6px 0}
+ol.sub{margin:6px 0;padding-left:24px}ol.sub li{margin:3px 0}
+code{font:12.5px 'JetBrains Mono',monospace;background:#f1eee6;border:1px solid #e4e0d6;border-radius:4px;padding:0 4px}
+pre{font:12.3px/1.45 'JetBrains Mono',monospace;background:#1e1f29;color:#e9e6df;border-left:4px solid var(--u);border-radius:6px;padding:9px 12px;margin:8px 0;white-space:pre-wrap;break-inside:avoid}
+.ok,.nota,.alerta{border-radius:8px;padding:7px 12px;margin:8px 0;font-size:13.5px;break-inside:avoid}
+.ok{background:#e8f6ee;border-left:4px solid #2e9e5b}.nota{background:#eef3fb;border-left:4px solid #4d7fd1}.alerta{background:#fdeeee;border-left:4px solid #d14d4d}
+.ok b,.nota b,.alerta b{font:700 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;margin-right:8px}
+.preg{display:flex;gap:10px;background:#fff8e6;border:1px dashed #e0c784;border-radius:8px;padding:8px 12px;margin:8px 0;break-inside:avoid}
+.pn{font:800 12px 'JetBrains Mono',monospace;background:#191a23;color:var(--u);border-radius:6px;padding:2px 7px;height:fit-content}
+.preg>div{flex:1}
+.resp{margin-top:6px;border-bottom:1px solid #d9c9a0;height:42px;color:#a08850;font-size:11.5px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.2px;break-inside:avoid}
+th,td{border:1px solid #ddd8cc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f1efe9;font-size:12.3px}
+.entrega{margin-top:20px;border:2px solid var(--u);border-radius:12px;padding:12px 16px;background:#fff;break-inside:avoid}
+.entrega h3,.rub h3,.extra h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.rub{margin-top:14px;break-inside:avoid}
+.rub td.c{width:34px;text-align:center;font-size:16px}.rub td.p{width:60px;text-align:center;font:700 13px 'JetBrains Mono',monospace}
+.rub tfoot td{font-weight:700;background:var(--gris)}
+.extra{margin-top:14px;background:var(--gris);border-radius:12px;padding:10px 16px;break-inside:avoid}
+.extra ul{margin:4px 0;padding-left:20px;font-size:13.5px}
+.mas{margin-top:14px;font-size:12.5px;color:var(--txt2);border-top:1px solid var(--linea);padding-top:8px}
+.mas a{color:var(--txt)}
+.doc{margin:18px 0;border:2px solid #b5452b;border-radius:12px;padding:12px 18px;background:#fff6f2}
+.doc h2{color:#b5452b;margin-top:4px}.doc h3{font:700 12px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#7a3524;margin:12px 0 4px}
+.doc ol,.doc ul{padding-left:22px;margin:4px 0}.doc li{margin:4px 0}
+.sello{display:inline-block;background:#b5452b;color:#fff;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:middle}
+@page{size:A4;margin:13mm 13mm 14mm}
+@media print{html,body{background:#fff}.barra{display:none}.hoja{box-shadow:none;margin:0;max-width:none;padding:0;background:#fff}
+ pre,.esc,h2 .n,.pn,.ok,.nota,.alerta,.preg,.doc,.sello{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:700px){.hoja{padding:22px 16px;margin:0}.meta{grid-template-columns:1fr}header.cab{grid-template-columns:1fr}.num{display:none}}
+</style></head>
+<body>
+<div class="barra"><a href="index.html">← Prácticas</a><a href="../index.html">Portal</a><span>/</span><span>U2 · Scripting y estructuras de control</span><span class="sp"></span><a href="k1-practica.pdf" download>Descargar PDF</a><button type="button" onclick="try{window.print()}catch(_){}">Imprimir</button></div>
+<main class="hoja">
+<header class="cab"><div class="kicker">Práctica guiada · U2 · Scripting y estructuras de control</div>
+<div class="num">K1</div>
+<h1>Rally de scripting en cinco estaciones</h1>
+<div class="sub">Taller (clase comodín) · Taller y repaso lúdico de scripting · Administración de Sistemas Operativos · 3.º BT TI Bilingüe · 2027</div></header>
+<div class="esc"><b class="t">La situación</b>Taller de repaso: cada equipo recorre cinco estaciones con un problema corto. Cada estación trae sus pruebas: la estación está superada cuando todas las pruebas dan el resultado esperado.</div>
+
+<div class="meta"><div class="caja"><h3>Objetivos</h3><ul><li>Integrar parámetros, condiciones, bucles y funciones en scripts cortos.</li><li>Probar un script con casos normales y casos borde.</li><li>Trabajar en equipo con roles rotativos (teclado, revisión, pruebas).</li></ul></div>
+<div class="caja"><h3>Antes de empezar</h3><ul><li>VM de cada equipo, <code>~/bin</code> en el PATH. Hoja de puntaje del equipo (una línea por estación).</li></ul></div></div>
+<div class="caja"><h3>Tiempo y momento · 65 min</h3><p>Ocupa el bloque de recuperación y consultas (después del recreo). Equipos de 2 o 3; el rol de teclado rota en cada estación.</p><ul class="tiempos"><li><b>12′</b>Estación 1 · cuenta_ext</li><li><b>10′</b>Estación 2 · mayor</li><li><b>12′</b>Estación 3 · adivina</li><li><b>10′</b>Estación 4 · usuarios_shell</li><li><b>12′</b>Estación 5 · respaldo_rapido</li><li><b>9′</b>Cierre: ShellCheck y puntaje</li></ul></div>
+<h2><span class="n">1</span>Estación 1 · cuenta_ext<span class="min">12 min</span></h2><p><code>cuenta_ext CARPETA</code> muestra cuántos archivos hay de cada extensión en la carpeta (sin entrar en subcarpetas).</p><pre># Pruebas
+mkdir -p /tmp/e1 &amp;&amp; touch /tmp/e1/{a,b,c}.txt /tmp/e1/{x,y}.sh /tmp/e1/sinext
+cuenta_ext /tmp/e1        # 3 txt · 2 sh · 1 (sin extensión)
+cuenta_ext /noexiste      # mensaje de error y código 1
+cuenta_ext                # uso y código 2</pre><h2><span class="n">2</span>Estación 2 · mayor<span class="min">10 min</span></h2><p><code>mayor N1 N2 [N3...]</code> muestra el mayor de los números recibidos. Valida que sean enteros.</p><pre>mayor 4 19 7        # 19
+mayor -3 -8         # -3
+mayor 5 x           # error: «x» no es un número (código 1)
+mayor               # uso (código 2)</pre><h2><span class="n">3</span>Estación 3 · adivina<span class="min">12 min</span></h2><p><code>adivina</code> elige un número al azar del 1 al 50 (<code>$((RANDOM % 50 + 1))</code>) y lo pide hasta acertar, diciendo «más alto» o «más bajo». Al final muestra la cantidad de intentos.</p><pre>adivina      # jugar dos veces; con búsqueda binaria se gana en 6 intentos o menos</pre><h2><span class="n">4</span>Estación 4 · usuarios_shell<span class="min">10 min</span></h2><p><code>usuarios_shell SHELL</code> lista las cuentas de <code>/etc/passwd</code> que usan esa shell (por ejemplo <code>/bin/bash</code>), con un total al final.</p><pre>usuarios_shell /bin/bash          # root, tu usuario… Total: N
+usuarios_shell /usr/sbin/nologin  # muchas cuentas de sistema
+usuarios_shell /bin/fish          # Total: 0</pre><h2><span class="n">5</span>Estación 5 · respaldo_rapido<span class="min">12 min</span></h2><p><code>respaldo_rapido ARCHIVO...</code> copia cada archivo como <code>ARCHIVO.bak-AAAAMMDD-HHMM</code> en la misma carpeta. Si un archivo no existe, avisa y sigue con los demás; al final devuelve 1 si hubo algún error.</p><pre>cd /tmp &amp;&amp; echo hola &gt; uno.txt &amp;&amp; echo chau &gt; &quot;dos con espacio.txt&quot;
+respaldo_rapido uno.txt &quot;dos con espacio.txt&quot; fantasma.txt ; echo $?   # 2 copias, 1 aviso, código 1
+ls /tmp/*.bak-*</pre><h2><span class="n">6</span>Cierre: ShellCheck y puntaje<span class="min">9 min</span></h2><p>Cada estación vale 2 puntos si pasa todas las pruebas y 1 si pasa algunas. Se suma 1 punto por cada script que ShellCheck deja sin advertencias.</p><pre>shellcheck ~/bin/{cuenta_ext,mayor,adivina,usuarios_shell,respaldo_rapido}</pre>
+<div class="entrega"><h3>Entregable</h3>Los cinco scripts en <code>~/bin</code> de la VM del equipo y la hoja de puntaje firmada por el docente.</div>
+<div class="rub"><h3>Criterios de evaluación · lista de cotejo</h3><table><thead><tr><th></th><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td class="c">☐</td><td>Estación 1 (cuenta_ext)</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Estación 2 (mayor)</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Estación 3 (adivina)</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Estación 4 (usuarios_shell)</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Estación 5 (respaldo_rapido)</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Scripts sin advertencias de ShellCheck</td><td class="p">2</td></tr></tbody>
+<tfoot><tr><td></td><td>Total (escala de 1 a 12)</td><td class="p">12</td></tr></tfoot></table></div>
+<div class="extra"><h3>Para ir más allá (opcional)</h3><ul><li>Juntá las cinco herramientas en un solo script con subcomandos (<code>caja cuenta_ext ...</code>) usando case, como en la clase 09.</li></ul></div>
+<div class="mas">Material de la clase: <a href="../u2/clases/k1-taller-y-repaso-ludico-de-scripting.html">presentación de la clase</a> · <a href="../resumenes/k1-resumen.html">resumen</a> · <a href="../esquemas/k1.html">esquema de pizarrón</a>. Trabajá siempre en la VM del laboratorio (con instantánea) y anotá todo en tu bitácora. Práctica redactada por el docente para el curso 2027 · Prof. Andrés del Valle · UTU.</div>
+</main>
+</body></html>

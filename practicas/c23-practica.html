@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica · Clase 23 · ¿Dónde estoy corriendo? Medir la virtualización</title>
+<meta name="claude:search" content="práctica clase c23 Virtualización: ideas fundamentales ¿Dónde estoy corriendo? Medir la virtualización">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--u:#8f7cf6;--txt:#1d1e26;--txt2:#555a66;--linea:#d9d6cf;--papel:#fffdf8;--gris:#f1efe9}
+*{box-sizing:border-box}
+html{background:#e9e6df}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);font-size:14.5px;line-height:1.5;font-variant-ligatures:none}
+.barra{position:sticky;top:0;z-index:5;background:#191a23;color:#e9e6df;padding:10px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.barra a{color:#ffb545;text-decoration:none}.barra .sp{flex:1}
+.barra button{background:#ffb545;color:#191a23;border:0;border-radius:8px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.hoja{max-width:840px;margin:24px auto;background:var(--papel);padding:40px 52px 36px;box-shadow:0 4px 30px rgba(0,0,0,.12)}
+header.cab{border-top:8px solid var(--u);padding-top:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:start}
+.kicker{font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.num{grid-row:1/4;grid-column:2;font:800 40px/1 'JetBrains Mono',monospace;color:var(--u);-webkit-text-stroke:1px #191a2233}
+h1{font-size:25px;line-height:1.15;margin:4px 0 2px;font-weight:800}
+.sub{color:var(--txt2);font-size:13px}
+.esc{background:#191a23;color:#f3f1ea;border-radius:12px;padding:13px 18px;margin:14px 0 10px;font-size:15px;break-inside:avoid}
+.esc b.t{display:block;font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--u);margin-bottom:4px}
+.esc code{background:#ffffff1a;color:#fff}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.caja{border:1px solid var(--linea);border-radius:12px;padding:10px 14px;background:#fff;break-inside:avoid}
+.caja h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.caja ul{margin:0;padding-left:18px;font-size:13.5px}.caja p{margin:0;font-size:13.5px}
+.tiempos{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;padding:0;list-style:none}
+.tiempos li{font-size:12.5px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:2px 10px}
+.tiempos li b{font-family:'JetBrains Mono',monospace;color:var(--txt2);margin-right:4px}
+h2{font-size:17px;margin:22px 0 6px;display:flex;gap:9px;align-items:baseline;break-after:avoid}
+h2 .n{font:800 12px 'JetBrains Mono',monospace;background:var(--u);color:#191a23;border-radius:6px;padding:2px 8px}
+h2 .min{margin-left:auto;font:600 12px 'JetBrains Mono',monospace;color:var(--txt2);white-space:nowrap}
+p{margin:6px 0}
+ol.sub{margin:6px 0;padding-left:24px}ol.sub li{margin:3px 0}
+code{font:12.5px 'JetBrains Mono',monospace;background:#f1eee6;border:1px solid #e4e0d6;border-radius:4px;padding:0 4px}
+pre{font:12.3px/1.45 'JetBrains Mono',monospace;background:#1e1f29;color:#e9e6df;border-left:4px solid var(--u);border-radius:6px;padding:9px 12px;margin:8px 0;white-space:pre-wrap;break-inside:avoid}
+.ok,.nota,.alerta{border-radius:8px;padding:7px 12px;margin:8px 0;font-size:13.5px;break-inside:avoid}
+.ok{background:#e8f6ee;border-left:4px solid #2e9e5b}.nota{background:#eef3fb;border-left:4px solid #4d7fd1}.alerta{background:#fdeeee;border-left:4px solid #d14d4d}
+.ok b,.nota b,.alerta b{font:700 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;margin-right:8px}
+.preg{display:flex;gap:10px;background:#fff8e6;border:1px dashed #e0c784;border-radius:8px;padding:8px 12px;margin:8px 0;break-inside:avoid}
+.pn{font:800 12px 'JetBrains Mono',monospace;background:#191a23;color:var(--u);border-radius:6px;padding:2px 7px;height:fit-content}
+.preg>div{flex:1}
+.resp{margin-top:6px;border-bottom:1px solid #d9c9a0;height:42px;color:#a08850;font-size:11.5px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.2px;break-inside:avoid}
+th,td{border:1px solid #ddd8cc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f1efe9;font-size:12.3px}
+.entrega{margin-top:20px;border:2px solid var(--u);border-radius:12px;padding:12px 16px;background:#fff;break-inside:avoid}
+.entrega h3,.rub h3,.extra h3{margin:0 0 6px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+.rub{margin-top:14px;break-inside:avoid}
+.rub td.c{width:34px;text-align:center;font-size:16px}.rub td.p{width:60px;text-align:center;font:700 13px 'JetBrains Mono',monospace}
+.rub tfoot td{font-weight:700;background:var(--gris)}
+.extra{margin-top:14px;background:var(--gris);border-radius:12px;padding:10px 16px;break-inside:avoid}
+.extra ul{margin:4px 0;padding-left:20px;font-size:13.5px}
+.mas{margin-top:14px;font-size:12.5px;color:var(--txt2);border-top:1px solid var(--linea);padding-top:8px}
+.mas a{color:var(--txt)}
+.doc{margin:18px 0;border:2px solid #b5452b;border-radius:12px;padding:12px 18px;background:#fff6f2}
+.doc h2{color:#b5452b;margin-top:4px}.doc h3{font:700 12px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#7a3524;margin:12px 0 4px}
+.doc ol,.doc ul{padding-left:22px;margin:4px 0}.doc li{margin:4px 0}
+.sello{display:inline-block;background:#b5452b;color:#fff;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:middle}
+@page{size:A4;margin:13mm 13mm 14mm}
+@media print{html,body{background:#fff}.barra{display:none}.hoja{box-shadow:none;margin:0;max-width:none;padding:0;background:#fff}
+ pre,.esc,h2 .n,.pn,.ok,.nota,.alerta,.preg,.doc,.sello{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:700px){.hoja{padding:22px 16px;margin:0}.meta{grid-template-columns:1fr}header.cab{grid-template-columns:1fr}.num{display:none}}
+</style></head>
+<body>
+<div class="barra"><a href="index.html">← Prácticas</a><a href="../index.html">Portal</a><span>/</span><span>U6 · Máquinas virtuales</span><span class="sp"></span><a href="c23-practica.pdf" download>Descargar PDF</a><button type="button" onclick="try{window.print()}catch(_){}">Imprimir</button></div>
+<main class="hoja">
+<header class="cab"><div class="kicker">Práctica guiada · U6 · Máquinas virtuales</div>
+<div class="num">C23</div>
+<h1>¿Dónde estoy corriendo? Medir la virtualización</h1>
+<div class="sub">Clase 23 · Virtualización: ideas fundamentales · Administración de Sistemas Operativos · 3.º BT TI Bilingüe · 2027</div></header>
+<div class="esc"><b class="t">La situación</b>Antes de recomendarle a la dirección cuántos servidores comprar (el estudio de caso de hoy), conviene ver la virtualización con datos: cómo se nota desde adentro, qué reserva el hipervisor y cómo crece un disco virtual.</div>
+
+<div class="meta"><div class="caja"><h3>Objetivos</h3><ul><li>Detectar desde el sistema invitado que se está en una máquina virtual.</li><li>Distinguir recursos asignados de recursos usados.</li><li>Observar el comportamiento de un disco de reserva dinámica.</li><li>Dimensionar un servidor de virtualización con datos de uso.</li></ul></div>
+<div class="caja"><h3>Antes de empezar</h3><ul><li>VirtualBox en el anfitrión y la VM Debian del curso.</li><li>Acceso al administrador de tareas (o <code>top</code>) del anfitrión.</li></ul></div></div>
+<div class="caja"><h3>Tiempo y momento · 60 min</h3><p>Práctica guiada para los bloques de teoría (0:15–1:30): cada paso se hace en la VM justo después de la diapositiva del tema, con el docente circulando. Después del recreo, el reto de la presentación, «Estudio de caso: 20 o 2», aplica lo practicado; esta práctica no lo repite.</p><ul class="tiempos"><li><b>15′</b>Delatar al hipervisor desde adentro</li><li><b>10′</b>Asignado frente a usado</li><li><b>15′</b>Un disco que crece pero no se achica</li><li><b>20′</b>Dimensionar con datos</li></ul></div>
+<h2><span class="n">1</span>Delatar al hipervisor desde adentro<span class="min">15 min</span></h2><pre>systemd-detect-virt
+lscpu | grep -Ei &#x27;hypervisor|virtualization&#x27;
+cat /sys/class/dmi/id/product_name /sys/class/dmi/id/sys_vendor
+sudo dmesg | grep -i hypervisor | head -n 3
+lspci | grep -Ei &#x27;vga|ethernet|virtualbox&#x27;</pre><div class="preg"><span class="pn">P1</span><div>¿Qué respondió cada comando? ¿Qué hardware «falso» presenta VirtualBox a la VM (placa de video, red)?<div class="resp">Respuesta:</div></div></div><h2><span class="n">2</span>Asignado frente a usado<span class="min">10 min</span></h2><p>Con la VM encendida y sin hacer nada, mirá en el anfitrión cuánta memoria usa el proceso de VirtualBox (<i>VirtualBoxVM</i> o <i>VBoxHeadless</i>). En la VM:</p><pre>free -m
+nproc</pre><p>Ahora generá carga dentro de la VM y volvé a mirar el anfitrión:</p><pre>sudo apt install -y stress-ng
+stress-ng --vm 1 --vm-bytes 1G --cpu 2 --timeout 60s</pre><div class="preg"><span class="pn">P2</span><div>Completá una tabla: memoria asignada a la VM, usada dentro de la VM y usada por el proceso en el anfitrión, en reposo y con carga. ¿Qué es la sobreasignación (<i>overcommit</i>) y por qué funciona casi siempre?<div class="resp">Respuesta:</div></div></div><h2><span class="n">3</span>Un disco que crece pero no se achica<span class="min">15 min</span></h2><p>En el anfitrión, mirá el tamaño real del archivo <code>.vdi</code> de la VM (o con <code>VBoxManage showmediuminfo disk RUTA.vdi</code>: <i>Capacity</i> frente a <i>Size on disk</i>). Después, dentro de la VM:</p><pre>df -h /
+dd if=/dev/urandom of=~/relleno bs=1M count=1024 status=progress
+sync</pre><p>Volvé a mirar el tamaño del <code>.vdi</code>. Ahora borrá el relleno y mirá otra vez:</p><pre>rm ~/relleno &amp;&amp; sync &amp;&amp; df -h /</pre><div class="preg"><span class="pn">P3</span><div>Anotá el tamaño del <code>.vdi</code> antes, con el relleno y después de borrarlo. ¿Por qué no volvió a achicarse?<div class="resp">Respuesta:</div></div></div><h2><span class="n">4</span>Dimensionar con datos<span class="min">20 min</span></h2><p>La escuela tiene estos servidores físicos. Calculá cuántos núcleos y cuánta RAM necesita un único anfitrión para virtualizarlos todos, dejando un 30 % de margen. Suponé que cada núcleo físico puede repartirse entre 4 núcleos virtuales (vCPU 4:1).</p><table><thead><tr><th>Servidor</th><th>vCPU</th><th>RAM asignada</th><th>Uso medio de CPU</th><th>Uso medio de RAM</th></tr></thead><tbody><tr><td>Web del liceo</td><td>2</td><td>4 GB</td><td>15 %</td><td>1,5 GB</td></tr><tr><td>Moodle</td><td>4</td><td>8 GB</td><td>35 %</td><td>5 GB</td></tr><tr><td>Base de datos</td><td>4</td><td>8 GB</td><td>40 %</td><td>6 GB</td></tr><tr><td>Archivos (Samba)</td><td>2</td><td>4 GB</td><td>10 %</td><td>2 GB</td></tr><tr><td>Impresión</td><td>1</td><td>2 GB</td><td>5 %</td><td>0,5 GB</td></tr><tr><td>Cámaras</td><td>2</td><td>4 GB</td><td>50 %</td><td>3 GB</td></tr><tr><td>Laboratorio (x 4)</td><td>2 c/u</td><td>4 GB c/u</td><td>20 %</td><td>2 GB c/u</td></tr></tbody></table><div class="preg"><span class="pn">P4</span><div>Total de vCPU y núcleos físicos necesarios; RAM asignada total y RAM a comprar con margen. ¿Qué pasaría si se cae ese único anfitrión? ¿Qué proponés?<div class="resp">Respuesta:</div></div></div>
+<div class="entrega"><h3>Entregable</h3>Las tres tablas (detección, memoria, disco) y el cálculo de dimensionamiento en la bitácora; el cálculo se usa en la recomendación del estudio de caso.</div>
+<div class="rub"><h3>Criterios de evaluación · lista de cotejo</h3><table><thead><tr><th></th><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td class="c">☐</td><td>Detecta la virtualización con al menos tres comandos</td><td class="p">2</td></tr><tr><td class="c">☐</td><td>Tabla asignado/usado e idea de sobreasignación</td><td class="p">3</td></tr><tr><td class="c">☐</td><td>Experimento del disco dinámico y explicación</td><td class="p">3</td></tr><tr><td class="c">☐</td><td>Dimensionamiento correcto con margen</td><td class="p">3</td></tr><tr><td class="c">☐</td><td>Identifica el punto único de falla y propone algo</td><td class="p">1</td></tr></tbody>
+<tfoot><tr><td></td><td>Total (escala de 1 a 12)</td><td class="p">12</td></tr></tfoot></table></div>
+<div class="extra"><h3>Para ir más allá (opcional)</h3><ul><li>Investigá qué hace <code>VBoxManage modifymedium disk RUTA.vdi --compact</code> y qué hay que hacer antes dentro de la VM (<code>zerofree</code> o llenar con ceros).</li></ul></div>
+<div class="mas">Material de la clase: <a href="../u6/clases/c23-virtualizacion-ideas-fundamentales.html">presentación de la clase</a> · <a href="../resumenes/c23-resumen.html">resumen</a> · <a href="../esquemas/c23.html">esquema de pizarrón</a>. Trabajá siempre en la VM del laboratorio (con instantánea) y anotá todo en tu bitácora. Práctica redactada por el docente para el curso 2027 · Prof. Andrés del Valle · UTU.</div>
+</main>
+</body></html>
