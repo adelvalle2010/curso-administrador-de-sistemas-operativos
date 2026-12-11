@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programa oficial y reglamento</title>
+<meta name="claude:search" content="Programa oficial de Administración de Sistemas Operativos (DGETP, Plan EMS 2023, 3.º BT TI Bilingüe): fundamentación, competencias CET1 y CET2, contenidos, criterios de logro y evaluación. Reglamento de evaluación REEMS para tramo 8: asistencia (75 %), escala 1 a 10, tutorías, pruebas de acreditación en febrero, calendario reglamentario 2027 y preguntas frecuentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#191a23;--sup:#21222e;--sup2:#282a37;--linea:#32343f;--txt:#e9e6df;--txt2:#a19e96;--ac:#ffb545;--ac2:#ff7b54;--ok:#4fd18b;--mal:#ff6b7a;--azul:#7cc7ff;
+--f-txt:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--f-txt);overflow-x:clip}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--linea);font-size:14px;color:var(--txt2);background:var(--sup)}
+.top a{text-decoration:none}.top .sep{opacity:.4}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;border-bottom:1px solid var(--linea);background:radial-gradient(900px 340px at 95% -30%,color-mix(in srgb,var(--uc,#ffb545) 22%,transparent),transparent 70%)}
+.hero .u{font-family:var(--f-mono);font-size:13px;color:var(--uc,var(--ac))}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--txt2);max-width:760px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:48px 0 12px;letter-spacing:-.01em;scroll-margin-top:70px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--ac)}
+p{margin:10px 0;max-width:75ch} li{max-width:75ch;margin:4px 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sup);border:1px solid var(--linea);border-radius:5px;padding:1px 6px;color:var(--ac);overflow-wrap:anywhere}
+pre{position:relative;background:#14151d;border:1px solid var(--linea);border-radius:12px;padding:40px 18px 16px;overflow-x:auto;font:14.5px/1.6 var(--f-mono);margin:14px 0}
+pre::before{content:'';position:absolute;top:14px;left:16px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+pre code{background:none;border:0;padding:0;color:var(--txt)}
+pre .et{color:var(--ac)}pre .st{color:#a5e075}pre .co{color:#7d7a73;font-style:italic}pre .nu{color:var(--azul)}pre .pr{color:var(--ok)}
+.copiar{position:absolute;top:8px;right:8px;font:600 12px var(--f-mono);background:var(--sup2);color:var(--txt2);border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{color:var(--ac);border-color:var(--ac)}
+.callout{border-left:4px solid var(--ac);background:var(--sup);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout.alerta{border-color:var(--mal)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--azul)}
+.callout b:first-child{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.callout.alerta b:first-child{color:var(--mal)}.callout.ok b:first-child{color:var(--ok)}.callout.info b:first-child{color:var(--azul)}
+.cita{color:var(--txt2);font-size:.88em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--txt)}
+.toc a:hover{border-color:var(--ac);color:var(--ac)}
+.btn{font:600 15px var(--f-txt);background:var(--ac);color:#191a23;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.refs li{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.refs i{color:var(--txt)}
+.fig{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:18px;margin:18px 0}
+.fig figcaption{font-size:13px;color:var(--txt2);margin-top:8px}
+pre,code,.term,input{font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}.top,.copiar,.no-print{display:none!important}.hero{background:none}
+ pre{background:#f5f5f5;color:#111;border-color:#ccc}pre code{color:#111}.callout,.fig{background:#f7f7f7}
+ h2{break-after:avoid}pre,.callout,table{break-inside:avoid}code{background:#f0f0f0;color:#7a4b00}}
+
+.art{font:600 12px var(--f-mono);color:var(--azul);white-space:nowrap;border:1px solid var(--linea);border-radius:6px;padding:1px 6px;margin-left:4px}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:14px 0}
+.caja{background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:16px 18px}
+.caja h3{margin-top:0}
+.cet{border-left:5px solid var(--ac)}.cet.b{border-left-color:#4d9bff}
+blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--linea);color:var(--txt2);font-style:italic}
+.escala td:first-child{font:700 15px var(--f-mono);color:var(--ac)}
+.flujo{display:grid;gap:10px;margin:16px 0}
+.paso{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;background:var(--sup);border:1px solid var(--linea);border-radius:12px;padding:12px 14px}
+.paso .n{font:700 18px var(--f-mono);color:var(--bg);background:var(--ac);border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
+.paso.ok .n{background:var(--ok)}.paso.mal .n{background:var(--mal)}.paso.inf .n{background:var(--azul)}
+.calc{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:12px 0}
+.calc label{display:grid;gap:4px;font-size:14px;color:var(--txt2)}
+.calc input{font:600 16px var(--f-mono);background:var(--bg);color:var(--txt);border:1px solid var(--linea);border-radius:8px;padding:8px 10px;width:120px}
+#res{font-size:17px;margin-top:6px}
+.barra{height:12px;border-radius:6px;background:var(--bg);border:1px solid var(--linea);overflow:hidden;margin:8px 0;max-width:520px}
+.barra i{display:block;height:100%;background:var(--ok);transition:width .2s}
+details{background:var(--sup);border:1px solid var(--linea);border-radius:10px;padding:10px 16px;margin:8px 0}
+details summary{cursor:pointer;font-weight:600}
+.fuente{font-size:14px;color:var(--txt2)}
+@media print{.caja,.paso,details{background:#f7f7f7}.calc{display:none}}
+</style></head>
+<body style="--uc:#ffb545">
+<nav class="top"><a href="../index.html">Portal del curso</a><span class="sep">/</span></nav>
+<header class="hero"><div class="u">Administración de Sistemas Operativos · 2027</div><h1>Programa oficial y reglamento</h1><p>Qué dice el programa de DGETP y qué dice el reglamento de evaluación vigente (REEMS) sobre asistencia, notas, aprobación y pruebas.</p></header>
+<main class="wrap">
+
+<p>Este apartado reúne dos cosas: el <b>programa oficial</b> de la unidad curricular (qué se enseña y cómo se evalúa según DGETP) y <b>lo reglamentario</b> (asistencia, calificación, aprobación, tutorías y pruebas), según el reglamento de evaluación vigente para el Plan EMS 2023. Lo que dicen los documentos oficiales lleva el número de artículo <span class="art">art. N</span>; las notas «En este curso» son la aplicación que propone el docente.</p>
+<p class="no-print"><a class="btn" href="programa-oficial-ASO-3BT-TI-bilingue.pdf" download>Descargar el programa oficial (PDF)</a> <button class="btn sec" onclick="try{print()}catch(e){}">Imprimir esta página</button></p>
+<ul class="toc"><li><a href="#programa">1. Programa oficial</a></li><li><a href="#competencias">2. Competencias</a></li><li><a href="#contenidos">3. Contenidos y criterios de logro</a></li><li><a href="#metodologia">4. Orientaciones metodológicas</a></li><li><a href="#eval-programa">5. Evaluación según el programa</a></li><li><a href="#cual">6. ¿Qué reglamento rige?</a></li><li><a href="#asistencia">7. Asistencia</a></li><li><a href="#evaluacion">8. Evaluación y calificación</a></li><li><a href="#aprobacion">9. Aprobación del curso</a></li><li><a href="#calendario">10. Calendario reglamentario 2027</a></li><li><a href="#faq">11. Preguntas frecuentes</a></li><li><a href="#pendiente">12. Lo que no está definido</a></li><li><a href="#fuentes">Fuentes</a></li></ul>
+
+<h2 id="programa">1. Programa oficial</h2>
+<div class="dos">
+<div class="caja"><h3>Ficha</h3><table><tbody>
+<tr><td>Unidad curricular</td><td><b>Administración de Sistemas Operativos</b></td></tr>
+<tr><td>Plan</td><td>Plan para la Educación Media Superior 2023 (EMS 2023)</td></tr>
+<tr><td>Dirección</td><td>DGETP (UTU)</td></tr>
+<tr><td>Tramo y grado</td><td>Tramo 8 · Grado 3.º</td></tr>
+<tr><td>Espacio</td><td>Técnico-Tecnológico</td></tr>
+<tr><td>Navegabilidad</td><td>Específico</td></tr>
+<tr><td>Orientación</td><td>Tecnologías de la Información – Bilingüe</td></tr>
+</tbody></table></div>
+<div class="caja"><h3>Fundamentación (síntesis)</h3>
+<p>El programa se enmarca en la Transformación Curricular Integral de la ANEP y en el Plan EMS 2023. Toma como hilo conductor las diez competencias generales del Marco Curricular Nacional, las Progresiones de Aprendizaje y el perfil del tramo 8. Pertenece al <b>Espacio Curricular Tecnológico</b>, donde se incorporan las competencias tecnológicas de la orientación.</p></div>
+</div>
+<p>Sobre esta unidad curricular en particular, el programa dice:</p>
+<blockquote>«La unidad curricular Administración de Sistemas Operativos está diseñada para que el estudiante adquiera competencias técnicas avanzadas en la gestión de máquinas virtuales y contenedores, esenciales en la infraestructura de TI moderna. Los estudiantes aprenderán a analizar y evaluar estas tecnologías, comprendiendo sus beneficios, desafíos y casos de uso. Además, el curso profundiza en la administración de servicios del sistema operativo, el diseño de aplicaciones y la automatización de tareas rutinarias a través del scripting en bash y otros lenguajes. Estas habilidades son críticas para implementar soluciones eficientes y realizar despliegues de aplicaciones de manera efectiva.» (ANEP–DGETP, programa, pp. 2–3)</blockquote>
+<blockquote>«En este contexto, la unidad curricular se centra en brindar una formación integral que combine teoría y práctica, asegurando que los estudiantes dominen tanto los conceptos fundamentales como las técnicas avanzadas de administración de sistemas operativos.» (p. 3)</blockquote>
+
+<h2 id="competencias">2. Competencias</h2>
+<h3>Competencias tecnológicas del tramo 8 (orientación TI)</h3>
+<p>El programa indica que la unidad curricular promueve estas cuatro (p. 6); en negrita, la que se vincula más directamente con esta asignatura:</p>
+<ul>
+<li>Diseña, desarrolla y publica sitios web funcionales y estéticos, utilizando tecnologías apropiadas y modernas para garantizar una experiencia responsive, fácil de usar y con accesibilidad universal.</li>
+<li>Desarrolla aplicaciones de escritorio y web interactivas, para resolver situaciones problema de las tecnologías de la información y ofrecer soluciones efectivas, trabajando de forma autónoma o integrando equipos de trabajo.</li>
+<li><b>Utiliza y configura sistemas operativos y bases de datos en un entorno informático eficiente, para lograr una mejor gestión de la información bajo estándares de calidad.</b></li>
+<li>Modifica el hardware y software disponible para solucionar problemas de implementación de software en equipos y redes que operan.</li>
+</ul>
+<h3>Competencias específicas tecnológicas de la unidad curricular</h3>
+<div class="dos">
+<div class="caja cet"><h3>CET1</h3><p>«Implementa la administración de servicios del sistema operativo para diseñar aplicaciones, mediante la terminal bash y lenguajes de programación orientados al scripting, automatizando las diferentes tareas rutinarias del sistema, desde el lado del servidor.»</p><p class="fuente">Contribuye a las competencias generales del MCN con énfasis en: pensamiento crítico, computacional, científico y creativo.</p></div>
+<div class="caja cet b"><h3>CET2</h3><p>«Analiza y evalúa la gestión de máquinas virtuales y contenedores para brindar soluciones eficientes y realizar el despliegue de aplicaciones.»</p><p class="fuente">Contribuye a las competencias generales del MCN con énfasis en: pensamiento crítico, computacional, científico y creativo.</p></div>
+</div>
+
+<h2 id="contenidos">3. Contenidos y criterios de logro</h2>
+<p>Tabla del programa (p. 7), con la unidad del curso 2027 donde se trabaja cada contenido.</p>
+<div class="scroll"><table><thead><tr><th>Competencia</th><th>Contenido estructurante y desglose</th><th>Criterios de logro</th></tr></thead><tbody>
+<tr><td><b>CET1</b></td><td><b>1. Administración de servicios del sistema operativo</b><br>1.1 Terminal bash → <a href="../u1/manual-teorico.html">U1</a><br>1.2 Estructuras de control en lenguajes de scripting → <a href="../u2/manual-teorico.html">U2</a><br>1.3 Manejo de servicios del sistema operativo → <a href="../u3/manual-teorico.html">U3</a><br>1.4 Automatización de tareas administrativas → <a href="../u4/manual-teorico.html">U4</a><br>1.5 Seguridad y gestión de permisos → <a href="../u5/manual-teorico.html">U5</a></td>
+<td><b>CL1.</b> Desarrolla scripts funcionales que permiten administrar diferentes servicios del sistema operativo, mediante ejercitación práctica en la terminal bash.<br>Utiliza de manera efectiva los comandos básicos de bash y las estructuras de control, en lenguajes de scripting, diseñando aplicaciones.<br>Configura permisos y gestiona la seguridad del sistema, a través de scripts, asegurando un entorno seguro y funcional.</td></tr>
+<tr><td><b>CET2</b></td><td><b>2. Máquinas virtuales y contenedores</b><br>2.1 Conceptos fundamentales e implementación de máquinas virtuales → <a href="../u6/manual-teorico.html">U6</a><br>2.2 Gestión y administración de contenedores → <a href="../u7/manual-teorico.html">U7</a><br>2.3 Estrategias de despliegue de aplicaciones → <a href="../u8/manual-teorico.html">U8</a><br>2.4 Optimización de recursos y escalabilidad → <a href="../u9/manual-teorico.html">U9</a></td>
+<td><b>CL2.</b> Administra entornos virtuales de manera eficiente, utilizando herramientas de gestión de máquinas virtuales.<br>Implementa contenedores de forma efectiva, utilizando herramientas de gestión de contenedores, incluyendo la configuración de redes, volúmenes y variables de entorno.<br>Asegura el funcionamiento adecuado y óptimo de los recursos disponibles en el servidor, mediante la implementación de aplicaciones, en entornos virtuales y de contenedores.</td></tr>
+</tbody></table></div>
+
+<h2 id="metodologia">4. Orientaciones metodológicas</h2>
+<p>El programa sugiere metodologías activas: aprendizaje cooperativo, a través de situaciones auténticas, por centro de interés vinculante a proyectos, por indagación, basado en proyectos, basado en problemas, pensamiento sistémico y estudio de casos, además del trabajo integrado en STEAM (p. 8). Para esta unidad curricular sugiere en particular (p. 9):</p>
+<ul>
+<li>Plantear ejercicios simples y de resolución inmediata en clase, evitar ejercicios de extensa resolución y largos repartidos de problemas, y trabajar con base en el proyecto integrador.</li>
+<li>Comenzar cada clase con una instancia movilizadora a partir de un estudio de caso problema, con la asociación teórica respectiva, y luego ejercicios que apliquen los nuevos conceptos.</li>
+<li>Resolver los ejercicios en la terminal bash, con cualquier lenguaje de scripting, de preferencia shellscript.</li>
+<li>Como la asignatura es parte del proyecto integrador, realizar una evaluación en conjunto.</li>
+</ul>
+<div class="callout info"><b>En este curso</b>Cada presentación de clase abre con un caso movilizador, la práctica guiada se resuelve en la terminal de la máquina virtual y el <a href="../proyecto/index.html">proyecto integrador</a> recorre todo el año.</div>
+
+<h2 id="eval-programa">5. Evaluación según el programa</h2>
+<p>«Orientaciones para la evaluación» (pp. 9–10), en resumen fiel:</p>
+<div class="scroll"><table><thead><tr><th>El programa pide</th><th>En este curso</th></tr></thead><tbody>
+<tr><td><b>Evaluaciones de diagnóstico</b> que permitan organizar los tiempos de cada unidad según la realidad del grupo.</td><td><a href="../u0/diagnostico.html">Diagnóstico de U0</a> en el módulo de inicio y diagnóstico al comenzar cada unidad.</td></tr>
+<tr><td><b>Evaluación permanente por observación directa</b> de la organización y actitud frente al trabajo, el respeto por el trabajo ajeno, el trabajo cooperativo y los aspectos que influyen en las relaciones interpersonales y laborales.</td><td>Pauta de observación mensual en <a href="../recursos/index.html">Recursos docentes</a>.</td></tr>
+<tr><td><b>Escritos y trabajos obligatorios</b> durante el curso para evaluar la adquisición de contenidos y el manejo de procedimientos.</td><td>Un <a href="../index.html#escritos">escrito por mes</a> y una práctica guiada por clase con entregable.</td></tr>
+<tr><td><b>Buen manejo de consola</b>, perfil de administrador; ejercitación práctica y autónoma indispensable.</td><td>Prácticas en terminal, manuales interactivos y autoevaluaciones por unidad.</td></tr>
+<tr><td><b>Proyecto al finalizar el curso</b>, realizado por equipos y <b>defendido de forma grupal e individual, de acuerdo al reglamento vigente</b>; presentado con tiempo suficiente, integrador de las asignaturas tecnológicas del área informática y con <b>entregas parciales</b> que el docente corrige con devolución.</td><td><a href="../proyecto/index.html">Proyecto integrador</a>: lanzamiento, tres entregas parciales, entrega final y defensa en noviembre.</td></tr>
+</tbody></table></div>
+<p>Bibliografía del programa (p. 10): Tanenbaum (2015) <i>Modern Operating Systems</i>; Bic y Shaw (2003) <i>Operating Systems Principles</i>; Rosen, Host, Klee y Rosinski (2006) <i>UNIX: The Complete Reference</i>; Tackett y Burnett (2006) <i>Linux</i>; Silberschatz, Galvin y Gagne (2018) <i>Operating System Concepts</i>.</p>
+
+<h2 id="cual">6. ¿Qué reglamento rige este curso?</h2>
+<div class="callout alerta"><b>No es el REDE</b>El <b>REDE</b> (Reglamento de Evaluación del Estudiante de la Educación Básica Integrada, Res. Codicen n.º 3305, Acta 45, 21/12/2022) abarca Educación Inicial, Primaria y Media Básica (7.º a 9.º). No se aplica a 3.º de Bachillerato. <a href="https://planeamientoeducativo.utu.edu.uy/sites/planeamientoeducativo.utu.edu.uy/files/2023-07/REDE_2022_v4.pdf" target="_blank" rel="noopener">Ver el REDE</a></div>
+<p>Para el Plan EMS 2023, de DGES y de DGETP, rige el <b>Reglamento de Evaluación del Estudiante del Plan para la Educación Media Superior 2023 (REEMS)</b>. Su Sección III regula <b>2.º y 3.er grado (tramo 8)</b>, que es el caso de este curso.</p>
+<div class="scroll"><table><thead><tr><th>Documento</th><th>Qué es</th><th>¿Aplica a 3.º BT EMS 2023?</th></tr></thead><tbody>
+<tr><td><a href="https://anep.edu.uy/sites/default/files/images/Archivos/doc-curriculares/generales/2025/ems/REEMS%202024%2030_11.pdf" target="_blank" rel="noopener">REEMS 2024</a> (portada «Octubre 2024», archivo «REEMS 2024 30_11»)</td><td>Versión publicada hoy en la página oficial <a href="https://anep.edu.uy/documentos-curriculares/ems" target="_blank" rel="noopener">Documentos curriculares EMS</a> de ANEP. Junto a ella se publica la <a href="https://anep.edu.uy/sites/default/files/images/Archivos/doc-curriculares/generales/2025/ems/RES_2678-024_A_38.pdf" target="_blank" rel="noopener">Res. n.º 2678/024, Acta 38</a>.</td><td><b>Sí.</b> Es la versión que se cita en esta página.</td></tr>
+<tr><td><a href="https://www.anep.edu.uy/422024" target="_blank" rel="noopener">Circular n.º 42/2024</a></td><td>«Versión final del REEMS» enviada por circular. Tiene la misma estructura pero <b>otra numeración</b> de artículos (por ejemplo, el 75 % de asistencia es el art. 91 allí y el art. 89 en la versión 30_11).</td><td>Misma norma, otra numeración.</td></tr>
+<tr><td><a href="https://soporteportafolio.anep.edu.uy/manuales/plan-2023-ems/reems" target="_blank" rel="noopener">Manual del Portafolio Docente</a></td><td>Indica que el REEMS se aprobó por Res. n.º 3682/023, Acta Extraordinaria 16, del 22/12/2023 (la primera versión, de 1.er grado).</td><td>Antecedente.</td></tr>
+<tr><td><a href="https://planeamientoeducativo.utu.edu.uy/sites/planeamientoeducativo.utu.edu.uy/files/2024-06/Reglamento_BTP_Preliminar.pdf" target="_blank" rel="noopener">REPA</a></td><td>Reglamento de Evaluación, Promoción y Acreditación del <b>Bachillerato Técnico Profesional Plan 2022</b>.</td><td><b>No.</b> Es de otro plan.</td></tr>
+</tbody></table></div>
+<p class="fuente">La resolución 2678/024 está publicada como imagen escaneada y no se pudo leer su fecha ni su texto. Consultado el 11 de diciembre de 2026.</p>
+
+<h2 id="asistencia">7. Asistencia</h2>
+<ul>
+<li>La asistencia a clases y actividades es <b>obligatoria</b>; si hay impedimentos, se buscan formatos accesibles. <span class="art">art. 18</span></li>
+<li>En 2.º y 3.er grado las inasistencias se computan <b>por hora clase en cada unidad curricular</b>. <span class="art">art. 19</span> <i>En este curso: faltar a una clase de 3 horas son 3 inasistencias.</i></li>
+<li><b>Inasistencias fictas</b> = injustificadas + 50 % de las justificadas, sin contar fracciones. <span class="art">art. 20</span></li>
+<li>El estudiante y sus padres o representantes son responsables de la asistencia. Ante inasistencias persistentes, se activa el protocolo del Sistema de Protección de Trayectorias Educativas. <span class="art">art. 21</span> <span class="art">art. 22</span></li>
+<li>Las inasistencias se pueden <b>justificar dentro de los 15 días</b> posteriores al reintegro. <span class="art">art. 23</span></li>
+<li>Por fallecimiento de un familiar directo no se computan hasta 10 inasistencias desde el deceso. <span class="art">art. 24</span></li>
+<li>Para <b>acreditar la unidad curricular</b> hay que asistir como mínimo al <b>75 % de las clases dictadas</b>; por debajo, se habilita la prueba de acreditación a partir de febrero. <span class="art">art. 89</span></li>
+</ul>
+<div class="caja"><h3>Calculadora de asistencia</h3>
+<p class="fuente">Calcula el 75 % sobre las horas dictadas. El art. 89 habla de clases dictadas y el art. 20 define las fictas; si hay inasistencias justificadas, consultá en la dirección cómo se cuentan para este límite.</p>
+<div class="calc"><label>Clases dictadas en el año<input id="cl" type="number" min="1" value="34"></label><label>Horas por clase<input id="hs" type="number" min="1" value="3"></label><label>Horas de falta<input id="fa" type="number" min="0" value="0"></label></div>
+<div class="barra"><i id="bar"></i></div><div id="res" aria-live="polite"></div>
+<p class="fuente">Según el día de la semana, en 2027 hay entre 32 y 36 clases (ver <a href="../cronograma-2027.html">cronograma</a>).</p></div>
+
+<h2 id="evaluacion">8. Evaluación y calificación</h2>
+<ul>
+<li>La evaluación orienta la planificación. Se ofrecen retroalimentación, autoevaluación y coevaluación, en formatos presenciales o virtuales. <span class="art">art. 30</span></li>
+<li>La planificación anual incluye evaluación formativa y continua. <span class="art">art. 31</span></li>
+<li>Cada docente sintetiza el proceso en un <b>juicio conceptual personalizado</b> junto con una <b>calificación</b>. <span class="art">art. 32</span></li>
+<li>Instrumentos posibles: portafolios, listas de cotejo, rúbricas, diarios de aprendizaje y otros. <span class="art">art. 33</span></li>
+<li>Tramo 8: <b>evaluación diagnóstica</b> en el Módulo de Inicio (dos semanas), expresada solo con juicios conceptuales, y <b>dos evaluaciones semestrales</b>. <span class="art">art. 78</span> <span class="art">art. 79</span> <span class="art">art. 81</span></li>
+<li>Las semestrales se definen por cada subsistema, con enfoque inter o multidisciplinario recomendado: la <b>primera en julio</b>; la <b>segunda en la primera quincena de noviembre</b>, con la tercera semana para devolver resultados. <span class="art">art. 83</span> <span class="art">art. 84</span></li>
+<li>Por fuerza mayor acreditada se puede rendir en otra fecha o modalidad. <span class="art">art. 85</span></li>
+<li>Durante el curso se entrega un <b>Informe de Actuación del Estudiante</b> seis veces. <span class="art">art. 37</span></li>
+</ul>
+<h3>Escala <span class="art">art. 34.A</span></h3>
+<p>El juicio considera tres dimensiones: procesos cognitivos, contenidos y actitud. La calificación numérica es la síntesis de la valoración en el nivel elegido.</p>
+<div class="scroll"><table class="escala"><thead><tr><th>Calificación</th><th>Nivel de avance</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>10 – 9</td><td>Avance destacado</td><td>Acredita</td></tr>
+<tr><td>8 – 7</td><td>Avance significativo</td><td>Acredita</td></tr>
+<tr><td>6 – 5</td><td>Avance moderado</td><td>Acredita</td></tr>
+<tr><td>4 – 3</td><td>Avance escaso</td><td>Tutorías académicas</td></tr>
+<tr><td>2 – 1</td><td>Avance mínimo</td><td>Tutorías académicas</td></tr>
+</tbody></table></div>
+<p>Si el estudiante está inscripto pero no asiste, puede registrarse «Sin evidencias de actuación», sin calificación. <span class="art">art. 34.B</span></p>
+
+<h2 id="aprobacion">9. Aprobación del curso</h2>
+<p>En tramo 8 la acreditación es <b>por unidad curricular</b>: Administración de Sistemas Operativos se aprueba sola, aunque el estudiante tenga otras pendientes. <span class="art">art. 87</span></p>
+<div class="flujo">
+<div class="paso ok"><span class="n">1</span><div><b>Al cierre de cursos, con avance moderado o superior (5 o más) y al menos 75 % de asistencia:</b> acredita la unidad curricular. <span class="art">art. 88</span> <span class="art">art. 89</span></div></div>
+<div class="paso"><span class="n">2</span><div><b>Con avance escaso o mínimo (1 a 4):</b> sigue en <b>tutorías académicas</b> desde la última semana de noviembre, durante tres semanas. Si en las tutorías llega a moderado o más, acredita. <span class="art">art. 88</span> <span class="art">art. 91</span></div></div>
+<div class="paso mal"><span class="n">3</span><div><b>Si no llega en las tutorías, o si tiene menos de 75 % de asistencia:</b> rinde <b>prueba de acreditación a partir de febrero</b>. <span class="art">art. 89</span> <span class="art">art. 91</span></div></div>
+<div class="paso inf"><span class="n">4</span><div><b>Febrero:</b> desde el primer día hábil, una semana de <b>consultorías</b> con los docentes para quienes deben rendir; después, las pruebas, respetando la correlatividad. Luego se registran los resultados. <span class="art">art. 93</span> <span class="art">art. 94</span></div></div>
+<div class="paso ok"><span class="n">5</span><div><b>Egreso:</b> quien acredita todas las unidades de su trayecto completa la educación media obligatoria y recibe la constancia. Quien tenga una sola unidad pendiente para terminar puede rendir prueba en cualquier momento, pidiéndola con 15 días de anticipación. <span class="art">art. 95</span> <span class="art">art. 96</span></div></div>
+</div>
+<p>En la tercera semana de diciembre hay un cierre administrativo preliminar. <span class="art">art. 92</span> La dirección organiza tutorías y pruebas. <span class="art">art. 90</span></p>
+<details><summary>Para inscribirse en 3.º (DGETP)</summary><p>Hay que tener acreditada la mitad o más de las unidades curriculares de 2.º (al menos una del espacio Técnico Tecnológico) y hasta 3 de 1.er grado pendientes fuera de ese espacio, o tener equivalencias. <span class="art">art. 76</span> Se puede reinscribir solo en las unidades pendientes. <span class="art">art. 77</span> Quien cursa 3.º con una unidad pendiente de 1.º tiene dispositivos de acompañamiento y tutorías virtuales. <span class="art">art. 86</span></p></details>
+
+<h2 id="calendario">10. Calendario reglamentario 2027</h2>
+<p>Lo que fija el REEMS para tramo 8, ubicado en el año lectivo 2027. Las fechas exactas las define cada centro y la ANEP; las de inicio y fin de cursos son las informadas por prensa (no se encontró la resolución de calendario 2027).</p>
+<div class="scroll"><table><thead><tr><th>Cuándo</th><th>Qué</th><th>Artículo</th><th>En este curso</th></tr></thead><tbody>
+<tr><td>Inicio de cursos (2–3 de marzo) + 2 semanas</td><td>Módulo de Inicio con evaluación diagnóstica</td><td><span class="art">art. 79</span></td><td>U0: puesta en marcha y diagnóstico.</td></tr>
+<tr><td>1.ª quincena de mayo</td><td>1.ª reunión de profesores (diagnósticos y antecedentes) · 1.er informe de actuación</td><td><span class="art">art. 37</span> <span class="art">art. 40</span> <span class="art">art. 41</span></td><td>Llevar el diagnóstico y el escrito de abril.</td></tr>
+<tr><td>2.ª quincena de junio</td><td>2.º informe de actuación</td><td><span class="art">art. 37</span></td><td></td></tr>
+<tr><td>Julio (después de las vacaciones de invierno)</td><td>1.ª evaluación semestral</td><td><span class="art">art. 84</span></td><td>Puede coincidir con el escrito de julio.</td></tr>
+<tr><td>1.ª quincena de agosto</td><td>3.er informe de actuación</td><td><span class="art">art. 37</span></td><td></td></tr>
+<tr><td>Setiembre</td><td>2.ª reunión de profesores (análisis del proceso y estudiantes en riesgo)</td><td><span class="art">art. 40</span> <span class="art">art. 41</span></td><td></td></tr>
+<tr><td>1.ª quincena de octubre</td><td>4.º informe de actuación</td><td><span class="art">art. 37</span></td><td></td></tr>
+<tr><td>1.ª quincena de noviembre; 3.ª semana, devolución</td><td>2.ª evaluación semestral</td><td><span class="art">art. 84</span></td><td>Puede coincidir con el escrito de noviembre o la defensa del proyecto.</td></tr>
+<tr><td>Fin de cursos (26 de noviembre) · desde la última semana de noviembre, 3 semanas</td><td>Cierre y tutorías académicas</td><td><span class="art">art. 88</span></td><td></td></tr>
+<tr><td>Diciembre (3.ª semana: cierre administrativo preliminar)</td><td>5.º informe de actuación</td><td><span class="art">art. 37</span> <span class="art">art. 92</span></td><td></td></tr>
+<tr><td>Febrero 2028: 1.ª semana consultorías; 3.ª semana informe y escolaridad</td><td>Pruebas de acreditación · 6.º informe · actualización de escolaridad</td><td><span class="art">art. 37</span> <span class="art">art. 43</span> <span class="art">art. 93</span></td><td></td></tr>
+</tbody></table></div>
+
+<h2 id="faq">11. Preguntas frecuentes de estudiantes</h2>
+<details><summary>¿Con qué nota apruebo?</summary><p>Con 5 o más (avance moderado o superior) al cierre de cursos y al menos 75 % de asistencia. <span class="art">art. 34.A</span> <span class="art">art. 88</span> <span class="art">art. 89</span></p></details>
+<details><summary>¿Cuántas faltas puedo tener?</summary><p>Hasta el 25 % de las clases dictadas. Con clases de 3 horas, cada clase a la que faltás son 3 inasistencias. Usá la <a href="#asistencia">calculadora</a>. <span class="art">art. 19</span> <span class="art">art. 89</span></p></details>
+<details><summary>¿Qué pasa si tengo menos de 5 al final?</summary><p>Vas a tutorías académicas desde la última semana de noviembre, durante tres semanas. Si ahí llegás a 5 o más, aprobás. Si no, rendís prueba de acreditación a partir de febrero. <span class="art">art. 88</span> <span class="art">art. 91</span></p></details>
+<details><summary>¿Hay examen?</summary><p>En el Plan EMS 2023 se llama <b>prueba de acreditación</b>. Es para quien no acreditó en el curso ni en las tutorías, o no llegó al 75 % de asistencia. En febrero hay una semana de consultorías antes. <span class="art">art. 89</span> <span class="art">art. 91</span> <span class="art">art. 93</span></p></details>
+<details><summary>¿Cómo justifico una falta?</summary><p>Presentando la justificación en la dirección dentro de los 15 días posteriores a volver a clase. Las justificadas cuentan la mitad en las inasistencias fictas. <span class="art">art. 20</span> <span class="art">art. 23</span></p></details>
+<details><summary>¿Me pierdo la semestral por enfermedad, qué hago?</summary><p>Con fuerza mayor acreditada se puede rendir en otra fecha o modalidad. <span class="art">art. 85</span></p></details>
+<details><summary>¿Si pierdo otra asignatura, pierdo esta?</summary><p>No. En 3.º cada unidad curricular se acredita por separado. <span class="art">art. 87</span></p></details>
+
+<h2 id="pendiente">12. Lo que no está definido en los documentos encontrados</h2>
+<div class="callout alerta"><b>Pendiente de confirmar con la dirección o la inspección</b>
+<ul>
+<li><b>Defensa del proyecto.</b> El programa dice que el proyecto se defiende «de forma grupal e individual, de acuerdo al reglamento vigente». El REEMS no menciona la palabra «defensa» ni regula el proyecto integrador.</li>
+<li><b>Disposiciones específicas de DGETP.</b> El REEMS dice que cada subsistema elaborará disposiciones que lo complementan, y una nota aclara que el anexo estaba en elaboración. Al 11 de diciembre de 2026 no se encontró en utu.edu.uy ni en anep.edu.uy un anexo de DGETP para tramo 8 del Bachillerato Tecnológico.</li>
+<li><b>Peso de cada instancia en la nota.</b> Ni el programa ni el REEMS fijan porcentajes para escritos, trabajos, proyecto o semestrales. La rúbrica del proyecto (1 a 4 por criterio) debe traducirse a la escala 1–10 del art. 34.</li>
+<li><b>Características de las evaluaciones semestrales</b> en DGETP. El art. 83 deja su definición a cada subsistema.</li>
+<li><b>Calendario oficial 2027.</b> No se encontró la resolución; las fechas de inicio y fin vienen de la prensa.</li>
+</ul>
+<p>El REPA (Bachillerato Técnico Profesional Plan 2022) sí regula la defensa del proyecto final, pero es de otro plan y no se aplica a este curso.</p></div>
+
+<h2 id="fuentes">Fuentes</h2>
+<ul class="refs">
+<li>ANEP–DGETP. <i>Programa de Administración de Sistemas Operativos. Tramo 8, Grado 3.º, Técnico-Tecnológico, Tecnologías de la Información – Bilingüe</i>. Plan EMS 2023. <a href="programa-oficial-ASO-3BT-TI-bilingue.pdf">PDF</a>.</li>
+<li>ANEP (2024). <i>Reglamento de Evaluación del Estudiante del Plan para la Educación Media Superior 2023 (REEMS)</i>, octubre 2024. <a href="https://anep.edu.uy/sites/default/files/images/Archivos/doc-curriculares/generales/2025/ems/REEMS%202024%2030_11.pdf" target="_blank" rel="noopener">PDF en anep.edu.uy</a> · <a href="https://anep.edu.uy/documentos-curriculares/ems" target="_blank" rel="noopener">Documentos curriculares EMS</a> · <a href="https://anep.edu.uy/sites/default/files/images/Archivos/doc-curriculares/generales/2025/ems/RES_2678-024_A_38.pdf" target="_blank" rel="noopener">Res. 2678/024, Acta 38</a>. Consultado el 11 de diciembre de 2026.</li>
+<li>ANEP. Circular n.º 42/2024, «Versión final del Reglamento de Evaluación del Estudiante de la Educación Media Superior (REEMS)». <a href="https://www.anep.edu.uy/422024" target="_blank" rel="noopener">anep.edu.uy/422024</a>. Consultado el 11 de diciembre de 2026.</li>
+<li>ANEP. Soporte Portafolio Docente, «REEMS». <a href="https://soporteportafolio.anep.edu.uy/manuales/plan-2023-ems/reems" target="_blank" rel="noopener">soporteportafolio.anep.edu.uy</a>. Consultado el 11 de diciembre de 2026.</li>
+<li>ANEP (2022). <i>Reglamento de Evaluación del Estudiante (REDE) de la Educación Básica Integrada</i>. Res. 3305, Acta 45, 21/12/2022. <a href="https://planeamientoeducativo.utu.edu.uy/sites/planeamientoeducativo.utu.edu.uy/files/2023-07/REDE_2022_v4.pdf" target="_blank" rel="noopener">PDF</a>. Consultado el 11 de diciembre de 2026.</li>
+<li>DGETP. <i>Reglamento de Evaluación, Promoción y Acreditación (REPA), Bachillerato Técnico Profesional Plan 2022</i>. <a href="https://planeamientoeducativo.utu.edu.uy/sites/planeamientoeducativo.utu.edu.uy/files/2024-06/Reglamento_BTP_Preliminar.pdf" target="_blank" rel="noopener">PDF</a>. Consultado el 11 de diciembre de 2026.</li>
+<li>ANEP (2023). <i>Plan para la Educación Media Superior 2023</i>. <a href="https://anep.edu.uy/sites/default/files/images/Archivos/doc-curriculares/generales/2025/ems/Plan%20EMS%202023%20v3.pdf" target="_blank" rel="noopener">PDF</a>.</li>
+</ul>
+</main>
+<script>{document.querySelectorAll('pre').forEach(p=>{if(!p.querySelector('code')||p.closest('.fig'))return;const b=document.createElement('button');b.className='copiar';b.textContent='Copiar';
+b.onclick=()=>{const t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1400)}).catch(()=>{b.textContent='Seleccioná y copiá'})};p.appendChild(b)});
+
+const $=s=>document.querySelector(s);
+function calc(){const c=+$('#cl').value||0,h=+$('#hs').value||0,f=+$('#fa').value||0,tot=c*h;
+ if(!tot){$('#res').textContent='';return}
+ const max=Math.floor(tot*0.25),pct=Math.max(0,100*(tot-f)/tot);
+ $('#bar').style.width=Math.min(100,pct)+'%';$('#bar').style.background=pct>=75?'var(--ok)':'var(--mal)';
+ $('#res').innerHTML=`Horas de clase dictadas: <b>${tot}</b>. Para llegar al 75 % se puede faltar como máximo a <b>${max} horas</b> (unas ${Math.floor(max/h)} clases completas). Con ${f} horas de falta la asistencia es <b style="color:${pct>=75?'var(--ok)':'var(--mal)'}">${pct.toFixed(1)} %</b>.`}
+['#cl','#hs','#fa'].forEach(s=>$(s).addEventListener('input',calc));calc();
+}</script>
+</body></html>
